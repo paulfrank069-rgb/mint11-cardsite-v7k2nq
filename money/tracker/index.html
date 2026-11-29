@@ -224,6 +224,16 @@ h2.sec { margin: 2.4rem 0 .2rem; font-size: 1.35rem; }
 .alt-link { font-weight: 700; color: var(--lavender-ink); }
 .alt-pending { color: var(--muted); font-weight: 600; }
 
+/* Alt sold history box: same look as the Cards tab .history-btn */
+.card-actions { display: grid; gap: .5rem; padding: 0 .3rem 1rem; }
+.history-btn {
+  display: flex; align-items: center; justify-content: flex-start; width: 100%; min-height: 48px;
+  padding: .65rem 1rem; border-radius: 14px; border: 2px solid var(--gold-deep); background: var(--cream-2);
+  color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.05rem; box-sizing: border-box;
+}
+a.history-btn:hover { background: var(--panel); }
+.history-btn.is-off { cursor: default; }
+
 /* sold list */
 .srow { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 22px; gap: .9rem; align-items: start; }
 .sold-list .lhead { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 22px; }
@@ -261,6 +271,7 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   .srow .c-pnl { grid-column: 1; }
   .row-ls { padding: 0 .5rem .9rem; flex-direction: column; }
   .row-ls .ml-ls { align-self: flex-start; }
+  .card-actions { padding: 0 .5rem 1rem; }
   .sold-kv div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ml { display: block; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
   .totals { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem .9rem; padding: 1rem .5rem; }
@@ -504,6 +515,7 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
         <span class="c-cue"><span class="cue">${cue}</span></span>
       </button>
       ${lsStrip(c)}
+      ${altHistory(c)}
       <div class="panel-wrap" id="${id}" role="region" aria-label="${esc(shortName(c.card))} details"><div class="panel-inner"><div class="panel"></div></div></div>
     </div>`;
   }
@@ -694,7 +706,8 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
     if (!x || typeof x !== "object") return "";
     const txt = lsText(x);
     const g = blank(x.grade) ? "" : `<span class="ls-g">${t(x.grade)}</span>`;
-    const body = txt ? `<span class="ls-txt num">${compLink(x, txt)}</span>` : `<span class="ls-none">none on record</span>`;
+    // Always plain text: last_solds[].url is never an href (see the Alt sold history box instead).
+    const body = txt ? `<span class="ls-txt num">${txt}</span>` : `<span class="ls-none">none on record</span>`;
     return `<span class="ls">${g}${body}${lsChips(x)}</span>`;
   }
   const lsArr = (c) => (Array.isArray(c.last_solds) ? c.last_solds : []).filter((x) => x && typeof x === "object");
@@ -705,6 +718,24 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   function lsPanel(c) {
     const L = lsArr(c);
     return L.length ? `<ul class="ls-list">${L.map((x) => `<li>${lsOne(x)}</li>`).join("")}</ul>` : `<p class="full">None on record.</p>`;
+  }
+
+  // ---------- Alt sold history box (like the Cards tab history-btn) ----------
+  // alt_history = { label, url, grade, grades: [{grade, url}] }; href only for a confirmed url.
+  function histBtn(label, url) {
+    const u = safeUrl(url);
+    return u ? `<a class="history-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+             : `<span class="history-btn is-off">${label}</span>`;
+  }
+  function altHistory(c) {
+    const ah = c.alt_history && typeof c.alt_history === "object" ? c.alt_history : null;
+    if (!ah) return "";
+    const label = t(blank(ah.label) ? "Alt sold history" : ah.label);
+    const graded = (Array.isArray(ah.grades) ? ah.grades : []).filter((g) => g && safeUrl(g.url));
+    const btns = graded.length > 1
+      ? graded.map((g) => histBtn(`${label}${blank(g.grade) ? "" : ` · ${t(g.grade)}`}`, g.url)).join("")
+      : histBtn(`${label}${blank(ah.grade) ? "" : ` · ${t(ah.grade)}`}`, ah.url);
+    return `<div class="card-actions">${btns}</div>`;
   }
 
   function panelHtml(c) {

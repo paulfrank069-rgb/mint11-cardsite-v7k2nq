@@ -197,6 +197,8 @@ h2.sec { margin: 2.4rem 0 .2rem; font-size: 1.35rem; }
 .sales .d { color: var(--ink-soft); white-space: nowrap; }
 .sales .vn { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sales .pr { font-weight: 600; text-align: right; white-space: nowrap; }
+.sales a { color: inherit; text-decoration: underline; text-decoration-color: var(--lavender); text-underline-offset: 2px; }
+.sales a:hover { color: var(--gold-dark); text-decoration-color: var(--gold); }
 .realres { color: var(--muted); font-size: .92rem; }
 .realres .slot { display: inline-block; min-width: 8rem; border-bottom: 1px dashed var(--lavender); }
 .notes { margin: 2.6rem 0 0; padding-top: 1rem; border-top: 1px solid var(--gold); }
@@ -495,6 +497,10 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
     </div>`;
   }
 
+  // Sold comp link: only when the payload gives a real http(s) URL; otherwise plain text.
+  const compUrl = (x) => (x && typeof x.url === "string" && /^https?:\/\//i.test(x.url.trim())) ? x.url.trim() : null;
+  const compLink = (x, html) => { const u = compUrl(x); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${html}</a>` : html; };
+
   function comps(cmp) {
     const entries = cmp && typeof cmp === "object" ? Object.entries(cmp) : [];
     if (!entries.length) return `<p class="full">No last solds recorded.</p>`;
@@ -517,7 +523,7 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
       return `<div class="grade">
         <div class="gh"><span>${t(grade)}${old ? chip("OLD COMP") : ""}</span></div>
         ${stat.length ? `<p class="stat num">${stat.join(" · ")}</p>` : ""}${guide}
-        ${sales.length ? `<ul class="sales">${sales.map((s) => `<li class="num"><span class="d">${esc(dateTxt(s.date))}</span><span class="vn">${t(s.venue)}${isNum(s.age_days) ? ` · ${s.age_days} d ago` : ""}</span><span class="pr">${usd(s.price)}</span></li>`).join("")}</ul>` : ""}
+        ${sales.length ? `<ul class="sales">${sales.map((s) => `<li class="num"><span class="d">${compLink(s, esc(dateTxt(s.date)))}</span><span class="vn">${t(s.venue)}${isNum(s.age_days) ? ` · ${s.age_days} d ago` : ""}</span><span class="pr">${compLink(s, usd(s.price))}</span></li>`).join("")}</ul>` : ""}
       </div>`;
     }).join("")}</div>`;
   }

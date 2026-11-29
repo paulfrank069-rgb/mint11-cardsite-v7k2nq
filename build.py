@@ -40,11 +40,16 @@ CARDS_PATH = HERE / "cards.json"
 OUT_PATH = HERE / "index.html"
 PAGES_DIR = HERE / "pages"
 PAGES_IMG = PAGES_DIR / "images"
+PAGES_THUMBS = PAGES_IMG / "thumbs"
 # Static extras copied as-is into pages/ (the password-protected Money page and
 # its encrypted data file). Plaintext money data never goes in the repo.
 STATIC_EXTRAS = ("money", "data")
 MAX_WIDTH = 1400
 JPEG_QUALITY = 80
+# Grid thumbnails (hosted pages/ only): the gallery shows these, the lightbox
+# opens the full image. Same file name under pages/images/thumbs/.
+THUMB_MAX_WIDTH = 480
+THUMB_JPEG_QUALITY = 72
 ICT = ZoneInfo("Asia/Bangkok")
 
 STATUS_LABEL = {
@@ -218,6 +223,21 @@ def prepare_image(path: Path) -> tuple[bytes, int, int]:
             im = im.resize((w, h), Image.Resampling.LANCZOS)
         buf = io.BytesIO()
         im.save(buf, format="JPEG", quality=JPEG_QUALITY, optimize=True)
+    return buf.getvalue(), w, h
+
+
+def make_thumb(jpeg: bytes) -> tuple[bytes, int, int]:
+    """Return (jpeg_bytes, width, height) of a grid thumbnail made from a
+    prepared full image: at most THUMB_MAX_WIDTH wide, JPEG THUMB_JPEG_QUALITY."""
+    with Image.open(io.BytesIO(jpeg)) as im:
+        im = im.convert("RGB")
+        w, h = im.size
+        if w > THUMB_MAX_WIDTH:
+            h = max(1, round(h * (THUMB_MAX_WIDTH / w)))
+            w = THUMB_MAX_WIDTH
+            im = im.resize((w, h), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, format="JPEG", quality=THUMB_JPEG_QUALITY, optimize=True)
     return buf.getvalue(), w, h
 
 
@@ -780,14 +800,21 @@ def render_gallery(card: dict, images: list[dict], start_index: int) -> str:
     figs: list[str] = []
     idx = start_index
     for img in images:
+        # Hosted pages show the thumbnail in the grid and keep the full image
+        # on the button for the lightbox; the offline file has no thumbs.
+        thumb = img.get("thumb")
+        full_attr = f" data-full='{img['uri']}'" if thumb else ""
+        src = thumb or img["uri"]
+        w = img.get("thumb_width") if thumb else img["width"]
+        h = img.get("thumb_height") if thumb else img["height"]
         figs.append(
             "<figure class='shot' data-kind='"
             + e(img.get("kind") or "photo")
             + "'>"
-            f"<button type='button' class='shot-btn' data-idx='{idx}' "
+            f"<button type='button' class='shot-btn' data-idx='{idx}'{full_attr} "
             f"aria-label='Enlarge: {e(img.get('caption') or img.get('alt') or 'photo')}'>"
-            f"<img src='{img['uri']}' alt='{e(img.get('alt') or '')}' "
-            f"width='{img['width']}' height='{img['height']}' loading='lazy'>"
+            f"<img src='{src}' alt='{e(img.get('alt') or '')}' "
+            f"width='{w}' height='{h}' loading='lazy'>"
             "</button>"
             f"<figcaption>{e(img.get('caption') or '')}</figcaption>"
             "</figure>"
@@ -1546,7 +1573,7 @@ JS = r"""
     cur = i;
     const img = btn.querySelector("img");
     const cap = btn.parentElement.querySelector("figcaption");
-    lbImg.src = img.src;
+    lbImg.src = btn.dataset.full || img.src;
     lbImg.alt = img.alt || "";
     lbCap.textContent = cap ? cap.textContent : "";
     if (typeof dialog.showModal === "function") dialog.showModal();
@@ -2077,6 +2104,7 @@ def build() -> None:
     if PAGES_DIR.exists():
         shutil.rmtree(PAGES_DIR)
     PAGES_IMG.mkdir(parents=True)
+    PAGES_THUMBS.mkdir(parents=True)
 
     embedded_articles: list[str] = []
     pages_articles: list[str] = []
@@ -2105,7 +2133,15 @@ def build() -> None:
             ready_embedded.append({**meta, "uri": data_uri_from_jpeg(jpeg)})
             dest_name = page_image_name(card, img_index, meta["kind"])
             (PAGES_IMG / dest_name).write_bytes(jpeg)
-            ready_pages.append({**meta, "uri": f"images/{dest_name}"})
+            tjpeg, tw, th = make_thumb(jpeg)
+            (PAGES_THUMBS / dest_name).write_bytes(tjpeg)
+            ready_pages.append({
+                **meta,
+                "uri": f"images/{dest_name}",
+                "thumb": f"images/thumbs/{dest_name}",
+                "thumb_width": tw,
+                "thumb_height": th,
+            })
             img_index += 1
         start = gallery_count
         gallery_count += len(ready_embedded)
@@ -2124,7 +2160,8 @@ def build() -> None:
         np_embed[lid] = data_uri_from_jpeg(jpeg)
         name = "needsphotos_" + re.sub(r"[^A-Za-z0-9]+", "_", lid) + ".jpg"
         (PAGES_IMG / name).write_bytes(jpeg)
-        np_pages[lid] = f"images/{name}"
+        (PAGES_THUMBS / name).write_bytes(make_thumb(jpeg)[0])
+        np_pages[lid] = f"images/thumbs/{name}"
     np_html_embed = needs_photos.render_section(np_entries, np_embed)
     np_html_pages = needs_photos.render_section(np_entries, np_pages)
     print(f"Needs photos: {len(np_entries)} listed "
@@ -2160,10 +2197,13 @@ def build() -> None:
     pages_size = pages_index.stat().st_size
     img_bytes = sum(p.stat().st_size for p in PAGES_IMG.glob("*.jpg"))
     img_count = len(list(PAGES_IMG.glob("*.jpg")))
+    thumb_bytes = sum(p.stat().st_size for p in PAGES_THUMBS.glob("*.jpg"))
+    thumb_count = len(list(PAGES_THUMBS.glob("*.jpg")))
     print(f"Wrote {OUT_PATH} ({size} bytes, {size/1024/1024:.2f} MB)")
     print(
         f"Wrote {pages_index} ({pages_size} bytes) and "
-        f"{img_count} images ({img_bytes/1024/1024:.2f} MB)"
+        f"{img_count} images ({img_bytes/1024/1024:.2f} MB) and "
+        f"{thumb_count} thumbnails ({thumb_bytes/1024/1024:.2f} MB)"
     )
     print(f"Cards: {len(cards)}; images: {gallery_count}")
     if skipped_missing:

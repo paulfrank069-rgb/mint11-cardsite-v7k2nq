@@ -88,7 +88,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 .btn:hover { border-color: var(--gold-deep); color: var(--gold-dark); }
 .btn:active { transform: translateY(1px); }
 .head-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
-body.masked :is(.tile .v, .tile .s, .meter-cap, td.num, .pill, .hl .amt, .hbar .pl, .legend-list .am, #donut svg text, #donut-sub, #sold-sub, #mon-total, #mon-sub, .trend-v, .trend-d) {
+body.masked :is(.tile .v, .tile .s, .meter-cap, td.num, .pill, .hl .amt, .hbar .pl, .legend-list .am, #donut svg text, #donut-sub, #sold-sub, #mon-total, #mon-sub, .trend-v, .trend-d, #trend svg text) {
   filter: blur(7px); user-select: none;
 }
 
@@ -214,6 +214,17 @@ body.masked :is(.tile .v, .tile .s, .meter-cap, td.num, .pill, .hl .amt, .hbar .
 .months .bar { transition: opacity .2s; cursor: pointer; }
 .months svg:hover .bar:not(:hover) { opacity: .6; }
 .axis { font-size: 11px; fill: var(--muted); }
+
+/* trend */
+.trend svg { width: 100%; height: auto; display: block; overflow: visible; }
+.trend .dot { cursor: pointer; }
+.trend-legend { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.trend-legend li { border: 1px solid var(--champagne); border-radius: 12px; background: var(--cream-3); padding: .5rem .65rem; min-width: 0; }
+.trend-legend .tk { display: flex; align-items: center; gap: .35rem; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.trend-legend .tk i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.trend-legend .trend-v { display: block; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: .15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trend-legend .trend-d { display: block; font-size: .76rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .trend-legend { grid-template-columns: minmax(0, 1fr); } .trend-legend li { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; } .trend-legend .trend-v { margin: 0; } }
 
 /* winners / losers */
 .podium { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
@@ -414,6 +425,13 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
 
     <main id="app" hidden>
       <section aria-label="Overview" class="tiles" id="tiles"></section>
+
+      <section class="panel trend" aria-labelledby="trend-h" id="trend-sec" hidden>
+        <div class="section-title"><h2 id="trend-h">Trend</h2><span class="sub" id="trend-days" style="margin:0"></span></div>
+        <p class="sub" id="trend-sub"></p>
+        <div id="trend"></div>
+        <ul class="trend-legend" id="trend-legend"></ul>
+      </section>
 
       <section class="panel" aria-labelledby="hl-h">
         <div class="section-title"><h2 id="hl-h">Winners &amp; losers</h2></div>
@@ -771,11 +789,55 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
         d.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }) + " Asia/Bangkok (ICT)");
     }
     renderTiles(D, s);
+    renderTrend(data.history);
     renderHighlights(D);
     renderDonut(D);
     renderBars(D);
     renderMonths(D);
     renderTables(D);
+  }
+
+  // Trend from the encrypted payload's history only (one entry per real Asia/Bangkok day).
+  // Nothing is interpolated or recomputed: one day shows as one point per series.
+  const TREND = [
+    { k: "held_value", label: "Held value", color: "#D9A12E" },
+    { k: "net_cash", label: "Net cash", color: "#7C6BA3" },
+    { k: "realized", label: "Realized", color: "#3E8456" },
+  ];
+  const dayTxt = (d) => { const t = new Date(d + "T00:00:00Z"); return isNaN(t) ? d : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+  function renderTrend(history) {
+    const H = (Array.isArray(history) ? history : [])
+      .filter((h) => h && typeof h.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(h.date) && TREND.some((t) => isNum(h[t.k])))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    $("trend-sec").hidden = !H.length;
+    if (!H.length) return;
+    const n = H.length, first = H[0], last = H[n - 1];
+    $("trend-days").textContent = n === 1 ? "1 day so far" : `${n} days`;
+    $("trend-sub").textContent = n === 1
+      ? `${dayTxt(last.date)} is the only day recorded so far. A line appears once a second day is added.`
+      : `${dayTxt(first.date)} – ${dayTxt(last.date)}, one point per recorded day.`;
+    const vals = H.flatMap((h) => TREND.map((t) => h[t.k]).filter(isNum));
+    const maxV = Math.max(0, ...vals), minV = Math.min(0, ...vals), span = (maxV - minV) || 1;
+    const W = 360, Ht = 170, padL = 50, padR = 14, padT = 12, padB = 26;
+    const x = (i) => n === 1 ? padL + (W - padL - padR) / 2 : padL + (i / (n - 1)) * (W - padL - padR);
+    const y = (v) => padT + ((maxV - v) / span) * (Ht - padT - padB);
+    let svg = [maxV, minV].filter((v, i, a) => a.indexOf(v) === i)
+      .map((t) => `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="#EAD7B4" stroke-dasharray="3 4"/><text class="axis" x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${esc(usdK.format(t))}</text>`).join("");
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(0)}" y2="${y(0)}" stroke="#D9A12E" stroke-width="1.1"/>`;
+    TREND.forEach((t, ti) => {
+      const nudge = n === 1 ? (ti - 1) * 16 : 0; // one day: keep the three dots side by side, not stacked
+      const pts = H.map((h, i) => isNum(h[t.k]) ? [x(i) + nudge, y(h[t.k]), h] : null).filter(Boolean);
+      if (pts.length > 1) svg += `<path d="${pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ")}" fill="none" stroke="${t.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      for (const [cx, cy, h] of pts) svg += `<circle class="dot" tabindex="0" cx="${cx}" cy="${cy}" r="${n === 1 ? 6 : 4}" fill="${t.color}" stroke="#FFF8EE" stroke-width="2" data-tip="${esc(`${t.label} · ${dayTxt(h.date)}\n${t.k === "held_value" ? money(h[t.k]) : signed(h[t.k])}`)}"/>`;
+    });
+    const xl = n === 1 ? [[x(0), "middle", last.date]] : [[x(0), "start", first.date], [x(n - 1), "end", last.date]];
+    svg += xl.map(([cx, a, d]) => `<text class="axis" x="${cx}" y="${Ht - 6}" text-anchor="${a}">${esc(dayTxt(d))}</text>`).join("");
+    $("trend").innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Held value, net cash and realized profit by day">${svg}</svg>`;
+    $("trend-legend").innerHTML = TREND.map((t) => {
+      const v = last[t.k], f = first[t.k];
+      const delta = n > 1 && isNum(v) && isNum(f) ? `${signed(v - f)} since ${dayTxt(first.date)}` : dayTxt(last.date);
+      return `<li><span class="tk"><i style="background:${t.color}"></i>${esc(t.label)}</span><span><span class="trend-v ${t.k === "held_value" ? "" : cls(v)}">${isNum(v) ? (t.k === "held_value" ? money(v) : signed(v)) : "—"}</span><span class="trend-d">${esc(delta)}</span></span></li>`;
+    }).join("");
   }
 
   function renderTiles(D, s) {
@@ -989,7 +1051,8 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
     clearTimeout(idleTimer); idleTimer = null; setMasked(false); $("mask-btn").hidden = true;
     ss.clear(); hideTip();
     $("app").classList.remove("shown"); $("app").hidden = true; $("lock-btn").hidden = true; $("lock-view").hidden = false;
-    for (const id of ["tiles", "inv", "sold", "txn", "inv-sub", "sold-sub", "txn-sub", "winners", "losers", "donut", "donut-legend", "hbars", "months", "loc-chips", "mon-sub", "mon-total", "donut-sub"]) $(id).textContent = "";
+    for (const id of ["tiles", "inv", "sold", "txn", "inv-sub", "sold-sub", "txn-sub", "winners", "losers", "donut", "donut-legend", "hbars", "months", "loc-chips", "mon-sub", "mon-total", "donut-sub", "trend", "trend-legend", "trend-sub", "trend-days"]) $(id).textContent = "";
+    $("trend-sec").hidden = true;
     $("generated").textContent = "Private. Unlock with the password to view.";
     $("pw").value = ""; showError(""); if (auto !== true) $("pw").focus();
   }

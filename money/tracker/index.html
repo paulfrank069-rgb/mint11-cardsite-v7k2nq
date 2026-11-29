@@ -287,7 +287,7 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   if (!/\/$|\.html$/.test(location.pathname)) { location.replace(location.pathname + "/" + location.search); return; }
 
   const DATA_URL = "tracker.enc.json";
-  const SS_KEY = "mint11.tracker.session";
+  const SS_KEY = "mint11-money-key-v1"; // shared by /money/ and /money/tracker/
   const $ = (id) => document.getElementById(id);
 
   // ---------- crypto: same scheme and flow as /money/ (PBKDF2-SHA256 -> AES-256-GCM) ----------
@@ -300,22 +300,31 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
     if (enc.v !== 1 || enc.kdf !== "PBKDF2-SHA256") throw new Error("Unsupported data format.");
     return enc;
   }
-  async function deriveRawKey(enc, password) {
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
-    const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64d(enc.salt_b64), iterations: enc.iter }, base, 256);
-    return new Uint8Array(bits);
+  // One unlock for /money/ and /money/tracker/: both blobs share the same salt and iteration
+  // count, so one derived AES-256-GCM key opens both. Only that key (never the password or the
+  // data) is kept, in sessionStorage (this tab only), with the salt/iter it was derived for.
+  async function deriveKey(enc, password) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64d(enc.salt_b64), iterations: enc.iter },
+      base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
   }
-  async function decryptWithRaw(enc, raw) {
-    const key = await crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["decrypt"]);
+  async function decryptWith(enc, key) {
     const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(enc.iv_b64) }, key, b64d(enc.ct_b64));
     return JSON.parse(new TextDecoder().decode(pt));
   }
-  // Tab-only session key (never the password or the data), bound to this file's salt.
   const ss = {
-    get() { try { return JSON.parse(sessionStorage.getItem(SS_KEY) || "null"); } catch { return null; } },
-    set(v) { try { sessionStorage.setItem(SS_KEY, JSON.stringify(v)); } catch { /* memory only */ } },
+    get() { try { const v = JSON.parse(sessionStorage.getItem(SS_KEY) || "null"); return v && v.key_b64 ? v : null; } catch { return null; } },
+    async save(enc, key) {
+      try {
+        const raw = new Uint8Array(await crypto.subtle.exportKey("raw", key));
+        sessionStorage.setItem(SS_KEY, JSON.stringify({ key_b64: b64e(raw), salt_b64: enc.salt_b64, iter: enc.iter }));
+        raw.fill(0);
+      } catch { /* private mode: this page only */ }
+    },
+    load(s) { return crypto.subtle.importKey("raw", b64d(s.key_b64), { name: "AES-GCM" }, false, ["decrypt"]); },
     clear() { try { sessionStorage.removeItem(SS_KEY); } catch { /* ignore */ } },
   };
+  try { sessionStorage.removeItem("mint11.money.session"); sessionStorage.removeItem("mint11.tracker.session"); } catch { /* ignore */ }
 
   // ---------- formatting ----------
   const isNum = (v) => typeof v === "number" && Number.isFinite(v);
@@ -592,29 +601,28 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   async function unlock(password) {
     if (!window.crypto || !crypto.subtle) { showError("This page needs a secure (https) connection to decrypt."); return; }
     setBusy(true, "Deriving key… (this takes a second)"); showError("");
-    let raw;
     try {
       const enc = await fetchEnc();
-      raw = await deriveRawKey(enc, password);
+      const key = await deriveKey(enc, password);
       setBusy(true, "Decrypting…");
       let D;
-      try { D = await decryptWithRaw(enc, raw); }
+      try { D = await decryptWith(enc, key); }
       catch { showError("Wrong password. Try again."); return; }
-      ss.set({ salt: enc.salt_b64, k: b64e(raw) });
+      await ss.save(enc, key);
       $("pw").value = "";
       showUnlocked(D);
     } catch (err) {
       showError(err && err.message ? err.message : "Could not unlock.");
-    } finally { if (raw) raw.fill(0); setBusy(false); }
+    } finally { setBusy(false); }
   }
   async function resume() {
     const sess = ss.get();
-    if (!sess || !sess.k || !window.crypto || !crypto.subtle) return;
+    if (!sess || !window.crypto || !crypto.subtle) return;
     setBusy(true, "Unlocking…");
     try {
       const enc = await fetchEnc();
-      if (enc.salt_b64 !== sess.salt) { ss.clear(); showError("The data was updated. Enter the password again."); return; }
-      showUnlocked(await decryptWithRaw(enc, b64d(sess.k)));
+      if (enc.salt_b64 !== sess.salt_b64 || enc.iter !== sess.iter) { ss.clear(); showError("The data was updated. Enter the password again."); return; }
+      showUnlocked(await decryptWith(enc, await ss.load(sess)));
     } catch { ss.clear(); } finally { setBusy(false); }
   }
   $("unlock-form").addEventListener("submit", (ev) => { ev.preventDefault(); if (busy) return; const pw = $("pw").value; if (pw) unlock(pw); });

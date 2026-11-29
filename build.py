@@ -1851,9 +1851,12 @@ def render_page(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F8F1E4">
   <meta name="color-scheme" content="light">
-  <link rel="manifest" href="money/manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="money/icons/icon-192.png">
-  <link rel="apple-touch-icon" href="money/icons/apple-touch-icon.png">
+  <link rel="manifest" href="money/manifest.webmanifest?v=20261130">
+  <link rel="icon" type="image/png" sizes="192x192" href="money/icons/icon-192.png?v=20261130">
+  <link rel="icon" type="image/png" sizes="32x32" href="money/icons/favicon-32.png?v=20261130">
+  <link rel="icon" type="image/png" sizes="16x16" href="money/icons/favicon-16.png?v=20261130">
+  <link rel="icon" type="image/x-icon" href="money/icons/favicon.ico?v=20261130">
+  <link rel="apple-touch-icon" href="money/icons/apple-touch-icon.png?v=20261130">
   <meta name="apple-mobile-web-app-title" content="Mint 11">
   <title>Mint 11 – Verified Cards</title>
   <style>{CSS}{needs_photos.CSS}</style>

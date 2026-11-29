@@ -83,6 +83,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
 }
 .btn:hover { border-color: var(--gold-deep); color: var(--gold-dark); }
 .btn:active { transform: translateY(1px); }
+.head-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+body.masked :is(.tile .v, .tile .s, .meter-cap, td.num, .pill, .hl .amt, .hbar .pl, .legend-list .am, #donut svg text, #donut-sub, #sold-sub, #mon-total, #mon-sub, .trend-v, .trend-d) {
+  filter: blur(7px); user-select: none;
+}
+
 .btn svg { width: 16px; height: 16px; }
 
 /* ---------- unlock ---------- */
@@ -322,7 +327,7 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
   .donut-wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .legend-list { width: 100%; }
   .head-row > div:last-child { width: 100%; }
-  #lock-btn { width: 100%; justify-content: center; }
+  .head-btns #lock-btn, .head-btns #mask-btn { flex: 1; justify-content: center; }
   /* held inventory as stacked cards */
   .tools select { display: block; flex: 1 1 140px; }
   .inv .scroll { max-height: none; overflow: visible; border: 0; background: transparent; }
@@ -358,7 +363,7 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
       <nav class="site-nav" aria-label="Site">
         <a href="../">Cards</a>
         <a href="./" aria-current="page">Money</a>
-        <a href="tracker/">Tracker</a>
+        <a href="tracker/" data-sibling>Tracker</a>
       </nav>
       <div class="head-row">
         <div>
@@ -366,7 +371,7 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
           <h1>Money</h1>
           <p class="updated" id="generated">Private. Unlock with the password to view.</p>
         </div>
-        <div><button type="button" class="btn" id="lock-btn" hidden>
+        <div class="head-btns"><button type="button" class="btn" id="mask-btn" hidden aria-pressed="false" title="Blur all amounts on screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl-t">Hide amounts</span></button><button type="button" class="btn" id="lock-btn" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           Lock</button></div>
       </div>
@@ -557,7 +562,7 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
   const tip = $("tip");
   let tipOwner = null;
   function showTip(el, x, y) {
-    tip.textContent = el.dataset.tip || "";
+    tip.textContent = document.body.classList.contains("masked") ? "Amounts hidden" : (el.dataset.tip || "");
     tip.classList.add("on");
     const w = tip.offsetWidth, h = tip.offsetHeight;
     let left = x + 12, top = y - h - 12;
@@ -971,17 +976,18 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
     render(data);
     const go = () => {
       $("lock-view").hidden = true; $("lock-view").classList.remove("leaving");
-      $("app").hidden = false; $("lock-btn").hidden = false;
+      $("app").hidden = false; $("lock-btn").hidden = false; $("mask-btn").hidden = false; armIdle();
       requestAnimationFrame(() => requestAnimationFrame(() => $("app").classList.add("shown")));
     };
     if (animate && !reduceMotion) { $("lock-view").classList.add("leaving"); setTimeout(go, 330); } else go();
   }
-  function lock() {
+  function lock(auto) {
+    clearTimeout(idleTimer); idleTimer = null; setMasked(false); $("mask-btn").hidden = true;
     ss.clear(); hideTip();
     $("app").classList.remove("shown"); $("app").hidden = true; $("lock-btn").hidden = true; $("lock-view").hidden = false;
     for (const id of ["tiles", "inv", "sold", "txn", "inv-sub", "sold-sub", "txn-sub", "winners", "losers", "donut", "donut-legend", "hbars", "months", "loc-chips", "mon-sub", "mon-total", "donut-sub"]) $(id).textContent = "";
     $("generated").textContent = "Private. Unlock with the password to view.";
-    $("pw").value = ""; showError(""); $("pw").focus();
+    $("pw").value = ""; showError(""); if (auto !== true) $("pw").focus();
   }
 
   async function unlock(password) {
@@ -1024,7 +1030,30 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
     const pw = $("pw").value;
     if (pw) unlock(pw);
   });
-  $("lock-btn").addEventListener("click", lock);
+
+  // ---------- auto-lock (15 min idle, or when the tab is hidden / left) ----------
+  const IDLE_MS = 15 * 60 * 1000;
+  let idleTimer = null, toSibling = false;
+  const isOpen = () => !$("app").hidden;
+  function armIdle() { clearTimeout(idleTimer); idleTimer = isOpen() ? setTimeout(() => lock(true), IDLE_MS) : null; }
+  for (const t of ["pointerdown", "keydown", "touchstart", "scroll"]) addEventListener(t, () => { if (isOpen()) armIdle(); }, { passive: true, capture: true });
+  // Following the Money <-> Tracker link keeps the tab key (that is the single unlock);
+  // any other way of hiding or leaving the page locks it and deletes the key.
+  document.addEventListener("click", (ev) => {
+    if (ev.target.closest && ev.target.closest("a[data-sibling]")) { toSibling = true; setTimeout(() => { toSibling = false; }, 4000); }
+  }, true);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !toSibling && (isOpen() || ss.get())) lock(true); });
+  addEventListener("pagehide", () => { if (!toSibling) lock(true); });
+  addEventListener("pageshow", (ev) => { if (ev.persisted && isOpen() && !ss.get()) lock(true); });
+
+  // ---------- hide amounts (tap to blur / reveal; in memory only) ----------
+  function setMasked(on) {
+    document.body.classList.toggle("masked", on);
+    const b = $("mask-btn"); b.setAttribute("aria-pressed", String(on));
+    b.querySelector(".lbl-t").textContent = on ? "Show amounts" : "Hide amounts";
+  }
+  $("mask-btn").addEventListener("click", () => setMasked(!document.body.classList.contains("masked")));
+  $("lock-btn").addEventListener("click", () => lock());
   resume();
 })();
 </script>

@@ -74,6 +74,13 @@ h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; letter
   background: var(--panel); color: var(--ink); font-weight: 600; cursor: pointer; transition: border-color .2s, color .2s;
 }
 .btn:hover { border-color: var(--gold-deep); color: var(--gold-dark); }
+.head-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: .4rem; }
+.btn svg { width: 16px; height: 16px; }
+body.masked :is(.sum .v, .sum .thb, .sum .small b, .row-btn .r, .totals .r, .lines .amt, .out .p, .out .meta, .ev p:not(:first-child), .sales .pr, .grade .stat) {
+  filter: blur(7px); user-select: none;
+}
+
 
 /* lock */
 .lock { display: grid; place-items: center; padding: 3rem 0 1rem; }
@@ -228,6 +235,8 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   .totals .r { text-align: left; }
   .panel { padding: .3rem .5rem 1.6rem; }
   .kv div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .head-btns { width: 100%; }
+  .head-btns .btn { flex: 1; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
   </style>
@@ -237,7 +246,7 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
     <header class="top">
       <nav class="site-nav" aria-label="Site">
         <a href="../../">Cards</a>
-        <a href="../">Money</a>
+        <a href="../" data-sibling>Money</a>
         <a href="./" aria-current="page">Tracker</a>
       </nav>
       <div class="head-row">
@@ -247,7 +256,7 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
           <p class="quiet" id="meta">Private. Unlock with the Money password to view.</p>
           <p class="quiet" id="rule" hidden></p>
         </div>
-        <button type="button" class="btn" id="lock-btn" hidden>Lock</button>
+        <div class="head-btns"><button type="button" class="btn" id="mask-btn" hidden aria-pressed="false" title="Blur all amounts on screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl-t">Hide amounts</span></button><button type="button" class="btn" id="lock-btn" hidden>Lock</button></div>
       </div>
     </header>
 
@@ -587,16 +596,17 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   function showError(msg) { $("err").textContent = msg; $("err").hidden = !msg; }
   function showUnlocked(D) {
     render(D);
-    $("lock-view").hidden = true; $("app").hidden = false; $("lock-btn").hidden = false;
+    $("lock-view").hidden = true; $("app").hidden = false; $("lock-btn").hidden = false; $("mask-btn").hidden = false; armIdle();
     requestAnimationFrame(() => requestAnimationFrame(() => $("app").classList.add("shown")));
   }
-  function lock() {
+  function lock(auto) {
+    clearTimeout(idleTimer); idleTimer = null; setMasked(false); $("mask-btn").hidden = true;
     ss.clear(); state = null;
     $("app").classList.remove("shown"); $("app").hidden = true; $("lock-btn").hidden = true; $("lock-view").hidden = false;
     for (const id of ["summary", "list", "notes"]) $(id).textContent = "";
     $("notes-sec").hidden = true; $("rule").hidden = true; $("rule").textContent = "";
     $("title").textContent = "Owned cards tracker"; $("meta").textContent = "Private. Unlock with the Money password to view.";
-    $("pw").value = ""; showError(""); $("pw").focus();
+    $("pw").value = ""; showError(""); if (auto !== true) $("pw").focus();
   }
   async function unlock(password) {
     if (!window.crypto || !crypto.subtle) { showError("This page needs a secure (https) connection to decrypt."); return; }
@@ -626,7 +636,30 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
     } catch { ss.clear(); } finally { setBusy(false); }
   }
   $("unlock-form").addEventListener("submit", (ev) => { ev.preventDefault(); if (busy) return; const pw = $("pw").value; if (pw) unlock(pw); });
-  $("lock-btn").addEventListener("click", lock);
+
+  // ---------- auto-lock (15 min idle, or when the tab is hidden / left) ----------
+  const IDLE_MS = 15 * 60 * 1000;
+  let idleTimer = null, toSibling = false;
+  const isOpen = () => !$("app").hidden;
+  function armIdle() { clearTimeout(idleTimer); idleTimer = isOpen() ? setTimeout(() => lock(true), IDLE_MS) : null; }
+  for (const t of ["pointerdown", "keydown", "touchstart", "scroll"]) addEventListener(t, () => { if (isOpen()) armIdle(); }, { passive: true, capture: true });
+  // Following the Money <-> Tracker link keeps the tab key (that is the single unlock);
+  // any other way of hiding or leaving the page locks it and deletes the key.
+  document.addEventListener("click", (ev) => {
+    if (ev.target.closest && ev.target.closest("a[data-sibling]")) { toSibling = true; setTimeout(() => { toSibling = false; }, 4000); }
+  }, true);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !toSibling && (isOpen() || ss.get())) lock(true); });
+  addEventListener("pagehide", () => { if (!toSibling) lock(true); });
+  addEventListener("pageshow", (ev) => { if (ev.persisted && isOpen() && !ss.get()) lock(true); });
+
+  // ---------- hide amounts (tap to blur / reveal; in memory only) ----------
+  function setMasked(on) {
+    document.body.classList.toggle("masked", on);
+    const b = $("mask-btn"); b.setAttribute("aria-pressed", String(on));
+    b.querySelector(".lbl-t").textContent = on ? "Show amounts" : "Hide amounts";
+  }
+  $("mask-btn").addEventListener("click", () => setMasked(!document.body.classList.contains("masked")));
+  $("lock-btn").addEventListener("click", () => lock());
   resume();
 })();
 </script>

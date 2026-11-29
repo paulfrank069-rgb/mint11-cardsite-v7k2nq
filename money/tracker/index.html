@@ -250,7 +250,7 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
     <header class="top">
       <nav class="site-nav" aria-label="Site">
         <a href="../../">Cards</a>
-        <a href="../" data-sibling>Money</a>
+        <a href="../">Money</a>
         <a href="./" aria-current="page">Tracker</a>
       </nav>
       <div class="head-row">
@@ -600,12 +600,12 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   function showError(msg) { $("err").textContent = msg; $("err").hidden = !msg; }
   function showUnlocked(D) {
     render(D);
-    $("lock-view").hidden = true; $("app").hidden = false; $("lock-btn").hidden = false; $("mask-btn").hidden = false; armIdle();
+    $("lock-view").hidden = true; $("app").hidden = false; $("lock-btn").hidden = false; $("mask-btn").hidden = false; touch();
     requestAnimationFrame(() => requestAnimationFrame(() => $("app").classList.add("shown")));
   }
   function lock(auto) {
-    clearTimeout(idleTimer); idleTimer = null; setMasked(false); $("mask-btn").hidden = true;
-    ss.clear(); state = null;
+    clearTimeout(idleTimer); idleTimer = null; maskedBeforeHide = null; setMasked(false); $("mask-btn").hidden = true;
+    ss.clear(); try { sessionStorage.removeItem(ACT_KEY); } catch { /* ignore */ } state = null;
     $("app").classList.remove("shown"); $("app").hidden = true; $("lock-btn").hidden = true; $("lock-view").hidden = false;
     for (const id of ["summary", "list", "notes"]) $(id).textContent = "";
     $("notes-sec").hidden = true; $("rule").hidden = true; $("rule").textContent = "";
@@ -632,6 +632,7 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   async function resume() {
     const sess = ss.get();
     if (!sess || !window.crypto || !crypto.subtle) return;
+    if (idleExpired()) { ss.clear(); try { sessionStorage.removeItem(ACT_KEY); } catch { /* ignore */ } showError(IDLE_MSG); return; }
     setBusy(true, "Unlocking…");
     try {
       const enc = await fetchEnc();
@@ -641,20 +642,37 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   }
   $("unlock-form").addEventListener("submit", (ev) => { ev.preventDefault(); if (busy) return; const pw = $("pw").value; if (pw) unlock(pw); });
 
-  // ---------- auto-lock (15 min idle, or when the tab is hidden / left) ----------
-  const IDLE_MS = 15 * 60 * 1000;
-  let idleTimer = null, toSibling = false;
+  // ---------- auto-lock: 15 minutes without activity (time spent hidden counts) ----------
+  // The key survives reloads and Money <-> Tracker; only real idle time deletes it. The last
+  // activity time is shared by both pages in this tab (a timestamp only, nothing secret).
+  const IDLE_MS = 15 * 60 * 1000, ACT_KEY = "mint11-money-active-at";
+  const IDLE_MSG = "Locked after 15 minutes without activity.";
+  let idleTimer = null, maskedBeforeHide = null, lastTouch = 0;
   const isOpen = () => !$("app").hidden;
-  function armIdle() { clearTimeout(idleTimer); idleTimer = isOpen() ? setTimeout(() => lock(true), IDLE_MS) : null; }
-  for (const t of ["pointerdown", "keydown", "touchstart", "scroll"]) addEventListener(t, () => { if (isOpen()) armIdle(); }, { passive: true, capture: true });
-  // Following the Money <-> Tracker link keeps the tab key (that is the single unlock);
-  // any other way of hiding or leaving the page locks it and deletes the key.
-  document.addEventListener("click", (ev) => {
-    if (ev.target.closest && ev.target.closest("a[data-sibling]")) { toSibling = true; setTimeout(() => { toSibling = false; }, 4000); }
-  }, true);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && !toSibling && (isOpen() || ss.get())) lock(true); });
-  addEventListener("pagehide", () => { if (!toSibling) lock(true); });
-  addEventListener("pageshow", (ev) => { if (ev.persisted && isOpen() && !ss.get()) lock(true); });
+  const lastActive = () => { try { return Number(sessionStorage.getItem(ACT_KEY)) || 0; } catch { return 0; } };
+  const idleExpired = () => { const t = lastActive(); return t > 0 && Date.now() - t >= IDLE_MS; };
+  function touch() { lastTouch = Date.now(); try { sessionStorage.setItem(ACT_KEY, String(lastTouch)); } catch { /* ignore */ } armIdle(); }
+  function armIdle() {
+    clearTimeout(idleTimer);
+    idleTimer = isOpen() ? setTimeout(checkIdle, Math.max(1000, IDLE_MS - (Date.now() - lastActive()))) : null;
+  }
+  function idleLock() { lock(true); showError(IDLE_MSG); }
+  function checkIdle() { if (idleExpired()) { if (isOpen() || ss.get()) idleLock(); } else armIdle(); }
+  for (const t of ["pointerdown", "keydown", "touchstart", "scroll"]) {
+    addEventListener(t, () => { if (isOpen() && Date.now() - lastTouch > 1000) touch(); }, { passive: true, capture: true });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      // Hide the figures while the tab is in the background (app switcher previews).
+      if (isOpen() && maskedBeforeHide === null) { maskedBeforeHide = document.body.classList.contains("masked"); setMasked(true); }
+    } else if (idleExpired()) {
+      maskedBeforeHide = null;
+      if (isOpen() || ss.get()) idleLock();
+    } else if (maskedBeforeHide !== null) {
+      setMasked(maskedBeforeHide); maskedBeforeHide = null; armIdle();
+    }
+  });
+  addEventListener("pageshow", (ev) => { if (ev.persisted) checkIdle(); });
 
   // ---------- hide amounts (tap to blur / reveal; in memory only) ----------
   function setMasked(on) {

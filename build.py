@@ -1028,7 +1028,8 @@ a { color: var(--ink); }
   padding-right: 0.75rem;
   border-bottom: 1px solid var(--line);
 }
-.filters p {
+.filters p,
+.fsheet p {
   margin: 0 0 0.35rem;
   font-size: 0.78rem;
   letter-spacing: 0.08em;
@@ -1042,7 +1043,8 @@ a { color: var(--ink); }
   gap: 0.45rem;
   margin-bottom: 0.55rem;
 }
-.filters button {
+.filters button,
+.fsheet button {
   appearance: none;
   border: 1px solid var(--champagne);
   background: var(--panel);
@@ -1095,12 +1097,14 @@ a { color: var(--ink); }
   font-size: 0.85rem;
   color: var(--muted);
 }
-.filters button[aria-pressed="true"] {
+.filters button[aria-pressed="true"],
+.fsheet button[aria-pressed="true"] {
   background: var(--ink);
   color: var(--cream);
   border-color: var(--ink);
 }
 .filters button:focus-visible,
+.fsheet button:focus-visible,
 .open-btn:focus-visible,
 .shot-btn:focus-visible,
 .lb-nav:focus-visible {
@@ -1418,10 +1422,109 @@ dialog.lightbox::backdrop {
   cursor: pointer;
 }
 .filters .ended-hint,
-.filters .era-hint {
+.filters .era-hint,
+.fsheet .ended-hint,
+.fsheet .era-hint {
   margin: 0.35rem 0 0;
   font-size: 0.88rem;
   color: var(--ink-soft);
+}
+/* Phone filters: one Filters button + active chips; the groups live in a bottom sheet. */
+.fbar { display: none; }
+dialog.fsheet {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 86vh;
+  padding: 0;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 -12px 40px rgba(46, 26, 71, 0.18);
+}
+dialog.fsheet::backdrop { background: rgb(46 26 71 / 0.45); }
+dialog.fsheet[open] { animation: fsheet-up 0.22s ease-out; }
+@keyframes fsheet-up { from { transform: translateY(32px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+.fsheet-in { display: flex; flex-direction: column; max-height: 86vh; }
+.fsheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 1rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+.fsheet-head::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 40px;
+  height: 4px;
+  margin-left: -20px;
+  border-radius: 99px;
+  background: var(--champagne);
+}
+.fsheet-head h2 {
+  margin: 0.35rem 0 0;
+  font-family: Palatino, "Palatino Linotype", "Iowan Old Style", serif;
+  font-size: 1.25rem;
+}
+.fsheet-body { overflow-y: auto; padding: 0.85rem 1rem 0.4rem; overscroll-behavior: contain; }
+.fsheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.fsheet .fsheet-done { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+@media (max-width: 640px) {
+  .fbar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 0.2rem;
+  }
+  .fbar::-webkit-scrollbar { display: none; }
+  .filters .fbtn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .fbtn-n {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.35rem;
+    height: 1.35rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--gold-2);
+    color: var(--ink);
+    font-size: 0.78rem;
+  }
+  .fchips { display: flex; gap: 0.4rem; flex: none; }
+  .filters .fchip {
+    flex: none;
+    min-height: 38px;
+    padding: 0.2rem 0.75rem;
+    background: var(--lavender-soft);
+    border-color: var(--lavender);
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .filters .fchip::after { content: "\00d7"; margin-left: 0.45rem; font-size: 1.05rem; line-height: 1; color: var(--muted); }
 }
 @media (max-width: 520px) {
   .kv { grid-template-columns: 1fr; gap: 0.1rem; }
@@ -1600,6 +1703,73 @@ JS = r"""
     if (ev.key === "ArrowLeft") openAt((cur - 1 + shots.length) % shots.length);
     if (ev.key === "ArrowRight") openAt((cur + 1) % shots.length);
   });
+
+  // Phone filters: one Filters button opens a bottom sheet holding the same
+  // filter groups (same buttons, counts and logic); active filters show as
+  // chips that clear on tap. Wide screens keep the groups in the bar.
+  const fgroups = document.getElementById("fgroups");
+  const fsheet = document.getElementById("fsheet");
+  if (fgroups && fsheet && typeof fsheet.showModal === "function") {
+    const fnav = fgroups.parentElement;
+    const fbody = document.getElementById("fsheet-body");
+    const fbtn = document.getElementById("fbtn");
+    const fbtnN = document.getElementById("fbtn-n");
+    const fchips = document.getElementById("fchips");
+    const fcount = document.getElementById("fsheet-count");
+    const narrow = window.matchMedia("(max-width: 640px)");
+    const GROUPS = [["Status", statusBtns, "filterStatus"], ["Venue", venueBtns, "filterVenue"],
+      ["Era", eraBtns, "filterEra"], ["Lane", laneBtns, "filterLane"]];
+    const allBtn = (btns, key) => btns.find((b) => b.dataset[key] === "ALL");
+    const label = (b) => b.textContent.replace(/\s*\(\d+\)\s*$/, "");
+    function placeGroups() {
+      if (narrow.matches) {
+        if (fgroups.parentElement !== fbody) fbody.appendChild(fgroups);
+      } else {
+        if (fsheet.open) fsheet.close();
+        if (fgroups.parentElement !== fnav) fnav.appendChild(fgroups);
+      }
+    }
+    function renderChips() {
+      fchips.textContent = "";
+      let n = 0;
+      for (const [name, btns, key] of GROUPS) {
+        const on = btns.find((b) => b.getAttribute("aria-pressed") === "true");
+        const all = allBtn(btns, key);
+        if (!on || !all || on === all) continue;
+        n += 1;
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "fchip";
+        chip.textContent = name + ": " + label(on);
+        chip.setAttribute("aria-label", "Clear " + name + " filter: " + label(on));
+        chip.addEventListener("click", () => all.click());
+        fchips.appendChild(chip);
+      }
+      fbtnN.textContent = String(n);
+      fbtnN.hidden = n === 0;
+      fcount.textContent = qCount.textContent;
+    }
+    fbtn.addEventListener("click", () => {
+      placeGroups();
+      fsheet.showModal();
+      fbtn.setAttribute("aria-expanded", "true");
+    });
+    fsheet.addEventListener("close", () => fbtn.setAttribute("aria-expanded", "false"));
+    document.getElementById("fsheet-done").addEventListener("click", () => fsheet.close());
+    fsheet.addEventListener("click", (ev) => { if (ev.target === fsheet) fsheet.close(); });
+    document.getElementById("fsheet-reset").addEventListener("click", () => {
+      for (const [, btns, key] of GROUPS.slice().reverse()) {
+        const all = allBtn(btns, key);
+        if (all && all.getAttribute("aria-pressed") !== "true") all.click();
+      }
+    });
+    new MutationObserver(renderChips).observe(fgroups, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    new MutationObserver(renderChips).observe(qCount, { childList: true, characterData: true, subtree: true });
+    if (narrow.addEventListener) narrow.addEventListener("change", placeGroups);
+    else narrow.addListener(placeGroups);
+    placeGroups();
+    renderChips();
+  }
 })();
 """
 
@@ -1714,6 +1884,11 @@ def render_page(
         <button type="button" class="search-clear" id="q-clear" aria-label="Clear search" hidden>&times;</button>
       </div>
       <p class="search-count" id="q-count" aria-live="polite"></p>
+      <div class="fbar" id="fbar">
+        <button type="button" class="fbtn" id="fbtn" aria-haspopup="dialog" aria-controls="fsheet" aria-expanded="false">Filters<span class="fbtn-n" id="fbtn-n" hidden></span></button>
+        <div class="fchips" id="fchips" aria-label="Active filters"></div>
+      </div>
+      <div class="fgroups" id="fgroups">
       <p>Status</p>
       <div class="row">{''.join(status_btns)}</div>
       <p>Venue</p>
@@ -1724,6 +1899,7 @@ def render_page(
       <p>Lane</p>
       <div class="row">{''.join(lane_btns)}</div>
       <p class="ended-hint" id="ended-hint" hidden>ENDED cards stay on the site for 7 days after the auction closes. Pick a lane to view that lane&rsquo;s ended cards.</p>
+      </div>
     </nav>
 
     <main id="list">
@@ -1737,6 +1913,14 @@ def render_page(
       <p>{footer}</p>
     </footer>
   </div>
+
+  <dialog class="fsheet" id="fsheet" aria-labelledby="fsheet-h">
+    <div class="fsheet-in">
+      <div class="fsheet-head"><h2 id="fsheet-h">Filters</h2><button type="button" class="fsheet-done" id="fsheet-done">Done</button></div>
+      <div class="fsheet-body" id="fsheet-body"></div>
+      <div class="fsheet-foot"><span id="fsheet-count" aria-live="polite"></span><button type="button" id="fsheet-reset">Clear all</button></div>
+    </div>
+  </dialog>
 
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
     <div class="lb-frame">

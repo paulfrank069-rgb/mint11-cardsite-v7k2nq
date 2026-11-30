@@ -473,7 +473,14 @@ td.notes { color: var(--b4-text-2); }
   .inv tbody tr:nth-child(even) { background: #2A1E45; }
   .inv tbody tr:hover { box-shadow: inset 3px 0 0 var(--b4-gold), 0 4px 14px rgba(12, 7, 26, 0.35); }
   .inv td[data-label]::before { text-transform: none; letter-spacing: 0.01em; font-size: 0.75rem; color: var(--b4-muted); }
+  /* phone: held-inventory cards wrap long names, notes and locations instead of widening the page */
+  .inv .scroll, .inv table, .inv tbody { max-width: 100%; }
+  .inv tbody tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inv td { min-width: 0; overflow-wrap: anywhere; }
+  .inv .loc { max-width: 100%; }
+  .sub, .updated, .hl .nm, .legend-list .nm, .site-footer { overflow-wrap: anywhere; }
 }
+main, .panel, .grid-2 > * { min-width: 0; }
   </style>
 </head>
 <body>

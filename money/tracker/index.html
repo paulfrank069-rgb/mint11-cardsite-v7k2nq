@@ -458,6 +458,9 @@ a.trk { text-decoration-color: var(--b4-violet); }
 .steps li.cur { color: var(--b4-text); }
 .legs li { border-top-color: var(--b4-line); }
 footer { color: var(--b4-muted); }
+/* long notes, labels and file names wrap instead of widening the page on phones */
+main, .ship, .list, .parcel .pl { min-width: 0; }
+.ship-foot, footer, .sec-sub, .quiet, .parcel .cards, .legs li, .kv dd, .stage-note, .full, .note { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>

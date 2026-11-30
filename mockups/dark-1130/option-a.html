@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Mint 11 – Option A, Vault ledger (mockup)</title>
+<style>
+/* Option A: Vault ledger. Warm umber base, champagne text, gold numerals. Sample data only. */
+:root {
+  --vault: #1C1814;      /* page */
+  --case: #251F19;       /* surface */
+  --case-2: #2F271F;     /* raised */
+  --seam: #4A3D2C;       /* gold-brown hairline */
+  --text: #EFE3CC;       /* warm ivory body text */
+  --champagne: #EAD7B4;
+  --muted: #B3A189;
+  --gold: #D9A12E;
+  --gold-2: #F2C14E;
+  --gold-deep: #A87818;
+  --lavender: #C9B5EC;
+  --ruby: #9E1A36;
+  --ruby-hi: #C7304E;
+  --ruby-text: color-mix(in srgb, #C7304E 58%, #EAD7B4);
+  --gain: #8FC79E;
+  --serif: Palatino, "Palatino Linotype", "Iowan Old Style", "Times New Roman", serif;
+  --sans: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--vault); color: var(--text); font: 16px/1.6 var(--sans); }
+:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 2px; }
+a { color: var(--champagne); text-underline-offset: 3px; text-decoration-color: var(--gold-deep); }
+.wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 20px 0 64px; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.gain { color: var(--gain); } .loss { color: var(--ruby-text); }
+.mock { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 14px; border: 1px dashed var(--seam); border-radius: 12px; color: var(--muted); font-size: .86rem; margin-bottom: 24px; }
+.mock a { min-height: 48px; display: inline-flex; align-items: center; }
+
+/* header */
+nav.site { display: flex; gap: 8px; margin-bottom: 20px; }
+nav.site a { min-height: 48px; display: inline-flex; align-items: center; padding: 0 18px; border-radius: 999px; border: 1px solid var(--seam); color: var(--text); text-decoration: none; font-weight: 600; }
+nav.site a[aria-current] { background: var(--gold); color: var(--vault); border-color: var(--gold); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--champagne); margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; }
+.updated { margin: 6px 0 0; color: var(--muted); }
+.rule { margin: 14px 0 0; max-width: 64ch; color: var(--muted); font-size: .92rem; }
+.tally { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 22px 0 0; padding: 14px 0; border-top: 1px solid var(--seam); border-bottom: 1px solid var(--seam); }
+.tally div { display: grid; }
+.tally b { font: 600 1.6rem/1.1 var(--serif); color: var(--gold-2); }
+.tally span { color: var(--muted); font-size: .85rem; }
+
+/* filters */
+.tools { display: grid; gap: 12px; margin: 22px 0 8px; }
+.search { min-height: 48px; width: 100%; padding: 0 16px; border-radius: 999px; border: 1px solid var(--seam); background: var(--case); color: var(--text); font: inherit; }
+.search::placeholder { color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--seam); background: transparent; color: var(--text); font: 600 .92rem var(--sans); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--case-2); border-color: var(--gold); color: var(--gold-2); }
+.more { color: var(--muted); font-size: .88rem; }
+
+/* ledger list */
+h2.sec { font-size: 1.5rem; margin: 40px 0 12px; }
+.ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--gold-deep); }
+.row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 180px 200px; gap: 20px; align-items: center; padding: 18px 8px; border-bottom: 1px solid var(--seam); }
+.row:hover { background: var(--case); }
+.score { font: 600 2.6rem/1 var(--serif); color: var(--gold-2); }
+.score small { display: block; font: 400 .78rem/1.3 var(--sans); color: var(--muted); margin-top: 4px; }
+.name { font: 600 1.15rem/1.3 var(--serif); color: var(--text); }
+.facts { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+.ask { font-weight: 700; }
+.ask small, .pl small { display: block; color: var(--muted); font-weight: 400; font-size: .82rem; }
+.pl { text-align: right; }
+.pl div { font-weight: 700; }
+.status { display: inline-block; margin-top: 6px; padding: 1px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700; border: 1px solid; }
+.s-bid { color: var(--gain); border-color: #4F7A5B; }
+.s-watch { color: var(--gold-2); border-color: var(--gold-deep); }
+.s-owned { color: var(--lavender); border-color: #6F5E92; }
+.s-fail { color: var(--ruby-text); border-color: var(--ruby); }
+
+/* detail */
+.detail { margin-top: 18px; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; padding: 24px; background: var(--case); border: 1px solid var(--seam); border-radius: 18px; }
+.art { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.detail { align-items: start; }
+.slab { aspect-ratio: 63 / 88; border-radius: 10px; border: 1px solid var(--seam); background: linear-gradient(160deg, #3A2E22, #2A2119 55%, #3A2E22); display: grid; place-items: center; color: var(--muted); font-size: .85rem; position: relative; }
+.slab::before { content: ""; position: absolute; inset: 10%; border: 1px solid var(--gold-deep); border-radius: 6px; opacity: .6; }
+.art .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--gold-deep); }
+.verdict .score { font-size: 4rem; }
+.verdict p { margin: 0; color: var(--muted); }
+.verdict .big { font: 600 1.5rem/1.25 var(--serif); color: var(--text); }
+.book { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 18px 0 0; }
+.book div { padding: 6px 16px 6px 0; }
+.book div + div { padding-left: 16px; border-left: 1px solid var(--seam); }
+.book dt { color: var(--muted); font-size: .85rem; }
+.book dd { margin: 2px 0 0; font: 600 1.35rem/1.2 var(--serif); }
+.book dd small { display: block; font: 400 .82rem var(--sans); color: var(--muted); }
+.note { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+.detail h3 { font-size: 1.15rem; margin: 26px 0 8px; }
+.solds { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.solds th { text-align: left; font-weight: 600; color: var(--champagne); padding: 8px 12px 8px 0; vertical-align: top; white-space: nowrap; }
+.solds td { padding: 8px 0; border-top: 1px solid var(--seam); }
+.solds tr:first-child td, .solds tr:first-child th { border-top: 0; }
+.solds th { border-top: 1px solid var(--seam); }
+.flag { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; font-size: .75rem; font-weight: 700; color: var(--lavender); border: 1px solid #6F5E92; }
+ul.risks { margin: 0; padding-left: 1.1rem; color: var(--text); display: grid; gap: 4px; }
+.centering { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.centering div { padding: 12px 14px; border: 1px solid var(--seam); border-radius: 12px; }
+.centering b { display: block; font: 600 1.2rem var(--serif); }
+.centering span { color: var(--muted); font-size: .85rem; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.btn { min-height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 18px; border-radius: 14px; font-weight: 800; text-decoration: none; }
+.btn.primary { background: var(--gold); color: var(--vault); }
+.btn.quiet { border: 2px solid var(--gold-deep); color: var(--champagne); }
+
+/* money */
+.money { margin-top: 18px; }
+.sums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--gold-deep); border-bottom: 1px solid var(--seam); }
+.sums div { padding: 18px 18px 18px 0; }
+.sums div + div { padding-left: 18px; border-left: 1px solid var(--seam); }
+.sums dt { color: var(--muted); font-size: .88rem; }
+.sums dd { margin: 4px 0 0; font: 600 2rem/1.1 var(--serif); color: var(--gold-2); }
+.sums dd small { display: block; font: 400 .9rem var(--sans); color: var(--muted); margin-top: 4px; }
+.ship { margin-top: 26px; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; padding: 0; list-style: none; }
+.counts li { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--seam); font-size: .88rem; }
+.counts b { color: var(--gold-2); }
+.parcel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 18px; align-items: center; padding: 14px 0; border-top: 1px solid var(--seam); }
+.parcel .leg { font-weight: 700; }
+.parcel .sub { color: var(--muted); font-size: .88rem; }
+.carrier { display: inline-block; padding: 0 8px; border-radius: 6px; font-size: .74rem; font-weight: 800; background: var(--case-2); color: var(--champagne); border: 1px solid var(--seam); margin-right: 6px; }
+.pill { min-height: 48px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: .9rem; text-decoration: none; }
+.p-transit { background: #2B2440; color: var(--lavender); border: 1px solid #6F5E92; }
+.p-grader { background: #3A2E1A; color: var(--gold-2); border: 1px solid var(--gold-deep); }
+.p-await { background: var(--case-2); color: var(--muted); border: 1px solid var(--seam); }
+.checked { display: block; color: var(--muted); font-size: .8rem; text-align: right; }
+.steps { list-style: none; margin: 14px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.steps li { position: relative; display: grid; justify-items: center; gap: 8px; text-align: center; font-size: .78rem; color: var(--muted); }
+.steps li::before { content: ""; position: absolute; top: 9px; left: -50%; width: 100%; height: 2px; background: var(--seam); }
+.steps li:first-child::before { display: none; }
+.steps .dot { position: relative; z-index: 1; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--seam); background: var(--vault); }
+.steps .done .dot { background: var(--gold); border-color: var(--gold-deep); }
+.steps .done::before, .steps .cur::before { background: var(--gold); }
+.steps .cur .dot { background: var(--gold-2); border-color: var(--gold-deep); box-shadow: 0 0 0 3px var(--vault), 0 0 0 5px var(--ruby-hi); }
+.steps .cur { color: var(--text); font-weight: 700; }
+footer { margin-top: 40px; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 760px) {
+  .row { grid-template-columns: 64px minmax(0, 1fr); gap: 6px 14px; padding: 16px 4px; }
+  .score { font-size: 2rem; }
+  .row .ask, .row .pl { grid-column: 2; text-align: left; }
+  .row .pl div { display: inline; margin-right: 12px; }
+  .detail { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 20px; }
+  .art { grid-template-columns: 1fr 1fr; } .art .pair { display: contents; } .art .corners { display: none; }
+  .verdict .score { font-size: 3rem; }
+  .book { grid-template-columns: minmax(0, 1fr); }
+  .book div, .book div + div { padding: 10px 0; border-left: 0; border-top: 1px solid var(--seam); }
+  .solds th { display: block; padding-bottom: 0; border-top: 1px solid var(--seam); }
+  .solds td { display: block; border-top: 0; padding-top: 2px; }
+  .solds tr { display: block; }
+  .actions { grid-template-columns: minmax(0, 1fr); }
+  .sums { grid-template-columns: minmax(0, 1fr); }
+  .sums div, .sums div + div { padding: 14px 0; border-left: 0; border-top: 1px solid var(--seam); }
+  .parcel { grid-template-columns: minmax(0, 1fr); }
+  .checked { text-align: left; }
+  .steps li .sl { display: none; } .steps .cur .sl { display: block; position: absolute; top: 28px; white-space: nowrap; }
+  .steps { padding-bottom: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="mock">Mockup, option A: Vault ledger. Sample data only, not real prices. <a href="option-b.html">Option B</a> <a href="option-c.html">Option C</a></p>
+
+  <nav class="site" aria-label="Site"><a href="#" aria-current="page">Cards</a><a href="#money">Money</a></nav>
+  <header>
+    <h1>Mint 11 verified cards</h1>
+    <p class="updated">Last updated 30 Nov 2026, 16:00 Asia/Bangkok (ICT)</p>
+    <p class="rule">Prices are last solds — no max bid. Every card here passed a blind second check before it was listed.</p>
+    <div class="tally num">
+      <div><b>5</b><span>cards</span></div>
+      <div><b>1</b><span>worth a bid</span></div>
+      <div><b>2</b><span>watch</span></div>
+      <div><b>1</b><span>owned</span></div>
+      <div><b>1</b><span>fail</span></div>
+    </div>
+  </header>
+
+  <div class="tools">
+    <input class="search" type="search" placeholder="Search name, set, grade or venue" aria-label="Search cards">
+    <div class="chips" role="group" aria-label="Status">
+      <button class="chip" aria-pressed="true">All 5</button><button class="chip" aria-pressed="false">Worth a bid 1</button><button class="chip" aria-pressed="false">Watch 2</button><button class="chip" aria-pressed="false">Owned 1</button><button class="chip" aria-pressed="false">More filters</button>
+    </div>
+  </div>
+
+  <h2 class="sec">Cards</h2>
+  <ul class="ledger">
+    <li class="row">
+      <div class="score num">972<small>Lane 972, CT 981</small></div>
+      <div><div class="name">Jumpluff #7, Neo Genesis 1st Edition, PSA 9</div><div class="facts">Vintage 2000, Lane 1, Alt buy-now</div><span class="status s-bid">Worth a bid</span></div>
+      <div class="ask num">$1,180<small>buy-now, no end time</small></div>
+      <div class="pl num"><div class="gain">+$3,520 <small>if TAG 10</small></div><div class="loss">−$1,020 <small>if it stays PSA 9</small></div></div>
+    </li>
+    <li class="row">
+      <div class="score num">948<small>Lane 948, CT 955</small></div>
+      <div><div class="name">Mew #19, Expedition, PSA 8</div><div class="facts">Vintage 2002, Lane 2, Fanatics weekly</div><span class="status s-watch">Watch</span></div>
+      <div class="ask num">$640<small>current bid, closes 3 Dec</small></div>
+      <div class="pl num"><div class="gain">+$410 <small>if CGC 9.5</small></div><div class="loss">−$380 <small>if it stays PSA 8</small></div></div>
+    </li>
+    <li class="row">
+      <div class="score num">957<small>Lane 961, CT 957</small></div>
+      <div><div class="name">Alakazam H1, Skyridge, CGC 10</div><div class="facts">Vintage 2003, Lane 5, Goldin auction</div><span class="status s-watch">Watch</span></div>
+      <div class="ask num">$2,900<small>current bid, closes 5 Dec</small></div>
+      <div class="pl num"><div><small>No Pristine sale in 30 days</small></div></div>
+    </li>
+    <li class="row">
+      <div class="score num">964<small>Lane 964, CT 970</small></div>
+      <div><div class="name">Dark Charizard #4, Team Rocket 1st Edition, PSA 8</div><div class="facts">Vintage 2000, Lane 2</div><span class="status s-owned">Owned</span></div>
+      <div class="ask num">$1,450<small>paid</small></div>
+      <div class="pl num"><div><small>At grader</small></div></div>
+    </li>
+    <li class="row">
+      <div class="score num">881<small>Lane 881, CT 890</small></div>
+      <div><div class="name">Blastoise #2, Base Set, PSA 7</div><div class="facts">Vintage 1999, Alt auction</div><span class="status s-fail">Fail</span></div>
+      <div class="ask num">$520<small>ended</small></div>
+      <div class="pl num"><div class="loss"><small>Front centering 62/38</small></div></div>
+    </li>
+  </ul>
+
+  <h2 class="sec">Card detail</h2>
+  <article class="detail" aria-label="Jumpluff detail">
+    <div class="art">
+      <div class="slab">Front photo</div>
+      <div class="pair"><div class="slab">Back photo</div><div class="slab corners">Corners</div></div>
+    </div>
+    <div>
+      <div class="verdict">
+        <div class="score num">972</div>
+        <div><p class="big">Worth a bid at $1,180</p><p>Lane 972 and CT 981. The page shows the lower score.</p></div>
+      </div>
+      <dl class="book num">
+        <div><dt>Ask</dt><dd>$1,180<small>Alt buy-now, no buyer premium</small></dd></div>
+        <div><dt>If it hits TAG 10</dt><dd class="gain">+$3,520<small>sale $5,100, price uncertain (1 sale)</small></dd></div>
+        <div><dt>If it stays PSA 9</dt><dd class="loss">−$1,020<small>sale $190</small></dd></div>
+      </dl>
+      <p class="note">Prices are last solds — no max bid.</p>
+
+      <h3>Last solds, 30 days</h3>
+      <table class="solds num">
+        <tr><th>PSA 9</th><td>$190 Alt auction, 26 Nov; $255 eBay, 15 Nov; $230 Fanatics weekly, 14 Nov</td></tr>
+        <tr><th>PSA 10</th><td>$6,400 eBay, 15 Nov; $9,800 eBay, 1 Nov</td></tr>
+        <tr><th>TAG 10</th><td>No sale on record. Estimate $5,100<span class="flag">Estimate</span></td></tr>
+      </table>
+
+      <h3>Risks</h3>
+      <ul class="risks">
+        <li>No TAG 10 sale on record, so the hit price is an estimate.</li>
+        <li>Faint edge flecks on the back; the surface cannot be checked from photos.</li>
+      </ul>
+
+      <h3>Score and centering</h3>
+      <div class="centering num">
+        <div><b>49/51, 49/51</b><span>Front, left/right then top/bottom</span></div>
+        <div><b>50/50, 50/50</b><span>Back, left/right then top/bottom</span></div>
+      </div>
+
+      <div class="actions"><a class="btn primary" href="#">Open listing</a><a class="btn quiet" href="#">Alt sold history</a></div>
+    </div>
+  </article>
+
+  <h2 class="sec" id="money">Money and owned cards</h2>
+  <section class="money" aria-label="Owned cards tracker">
+    <dl class="sums num">
+      <div><dt>Total cost</dt><dd>$4,210<small>฿134,700, sample</small></dd></div>
+      <div><dt>Expected profit</dt><dd class="gain">+$1,940<small>probability-weighted, sample</small></dd></div>
+      <div><dt>Cards in play</dt><dd>4<small>1 sold</small></dd></div>
+    </dl>
+    <div class="ship">
+      <h3>Shipments</h3>
+      <ul class="counts"><li>In transit <b>1</b></li><li>At ShipMyCards <b>1</b></li><li>At grader <b>1</b></li><li>Delivered <b>0</b></li><li>Awaiting tracking <b>1</b></li></ul>
+      <div class="parcel"><div><div class="leg">Alt Vault to ShipMyCards</div><div class="sub"><span class="carrier">FedEx</span>7700 0000 0001, shipped 27 Nov, Jumpluff #7</div></div><div><a class="pill p-transit" href="#">In transit</a><span class="checked">checked 30 Nov, 08:55 ICT</span></div></div>
+      <div class="parcel"><div><div class="leg">ShipMyCards to PSA</div><div class="sub"><span class="carrier">UPS</span>1Z00 0000 0002, shipped 18 Nov, Dark Charizard #4</div></div><div><a class="pill p-grader" href="#">Delivered to grader</a><span class="checked">checked 30 Nov, 08:55 ICT</span></div></div>
+      <div class="parcel"><div><div class="leg">PSA to ShipMyCards</div><div class="sub"><span class="carrier">PSA</span>Mew #19</div></div><div><span class="pill p-await">Awaiting tracking</span><span class="checked">not checked yet</span></div></div>
+      <h3>Dark Charizard #4, where it is</h3>
+      <ol class="steps" aria-label="Shipping stage">
+        <li class="done"><span class="dot"></span><span class="sl">Bought</span></li>
+        <li class="done"><span class="dot"></span><span class="sl">Shipped to SMC</span></li>
+        <li class="done"><span class="dot"></span><span class="sl">At SMC</span></li>
+        <li class="cur" aria-current="step"><span class="dot"></span><span class="sl">At grader</span></li>
+        <li><span class="dot"></span><span class="sl">Shipped back</span></li>
+        <li><span class="dot"></span><span class="sl">Delivered</span></li>
+      </ol>
+    </div>
+  </section>
+  <footer>Mockup only. The live Money pages stay locked and blurred; this sample shows how they would look once unlocked.</footer>
+</div>
+</body>
+</html>

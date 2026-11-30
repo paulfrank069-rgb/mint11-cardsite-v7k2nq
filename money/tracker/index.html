@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8F1E4">
+  <meta name="theme-color" content="#1B1230">
   <link rel="manifest" href="../manifest.webmanifest?v=20261130">
   <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=20261130">
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png?v=20261130">
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/x-icon" href="../icons/favicon.ico?v=20261130">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261130">
   <meta name="apple-mobile-web-app-title" content="Mint 11">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Mint 11 – Owned Cards Tracker</title>
@@ -356,6 +356,108 @@ footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
   .head-btns .btn { flex: 1; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ===== Mint 11 B4 theme: deep plum; gold and champagne lead; lavender soft; teal good; ruby only for fail, exception and loss ===== */
+:root {
+  color-scheme: dark;
+  --b4-night: #1B1230; --b4-leaf: #251A3D; --b4-sleeve: #30224E; --b4-line: #4A3A6C;
+  --b4-text: #F2EAF8; --b4-text-2: #DCD0EA; --b4-muted: #BFB1D6;
+  --b4-lav: #D2C0F5; --b4-violet: #9F84DD; --b4-lav-fill: #3B2B5E;
+  --b4-champ: #EFDDB8; --b4-gold: #E2B04A; --b4-gold-2: #F3CF72; --b4-gold-deep: #A98228;
+  --b4-ruby-text: color-mix(in srgb, #C7304E 54%, #EAD7B4);
+  --b4-teal: #4DB8A0; --b4-gain: #8AD6C3;
+  --cream: var(--b4-night); --cream-2: var(--b4-sleeve); --cream-3: #2A1E45; --panel: var(--b4-leaf);
+  --champagne: var(--b4-line); --line: var(--b4-line);
+  --gold: var(--b4-gold); --gold-2: var(--b4-gold-2); --gold-deep: var(--b4-gold-deep); --gold-dark: var(--b4-gold-2);
+  --lavender: var(--b4-violet); --lavender-soft: var(--b4-lav-fill); --lavender-ink: var(--b4-lav);
+  --ink: var(--b4-text); --ink-soft: var(--b4-text-2); --muted: var(--b4-muted);
+  --gain: var(--b4-gain); --loss: var(--b4-ruby-text);
+  --ruby-soft: color-mix(in srgb, #9E1A36 30%, #1B1230);
+  --shadow: 0 12px 30px rgba(12, 7, 26, 0.45);
+}
+body {
+  background:
+    radial-gradient(1100px 480px at 0% -12%, rgba(159, 132, 221, 0.16), transparent 60%),
+    radial-gradient(900px 400px at 110% 0%, rgba(226, 176, 74, 0.10), transparent 55%),
+    var(--b4-night);
+  color: var(--b4-text);
+}
+h1, h2, h3 { color: var(--b4-gold-2); }
+h1 { color: var(--b4-champ); }
+.eyebrow { text-transform: none; letter-spacing: 0.02em; font-size: 0.85rem; color: var(--b4-gold-2); }
+.quiet span + span::before { color: var(--b4-line); }
+.site-nav a { min-height: 48px; padding: 0.25rem 1.1rem; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.site-nav a:hover { color: var(--b4-gold-2); border-color: var(--b4-gold-deep); }
+.site-nav a[aria-current="page"] { background: var(--b4-lav-fill); color: var(--b4-text); border-color: var(--b4-violet); }
+header.top { border-bottom-color: var(--b4-gold); }
+.btn { min-height: 48px; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.btn:hover { color: var(--b4-gold-2); border-color: var(--b4-gold-deep); }
+
+/* lock */
+.lock-card { background: linear-gradient(160deg, #2E2150, var(--b4-leaf) 60%, #2A1E45); border-color: var(--b4-line); }
+.lock-card h2 { color: var(--b4-champ); }
+.lock-card input { background: var(--b4-night); border-color: var(--b4-line); color: var(--b4-text); }
+.lock-card input::placeholder { color: var(--b4-muted); }
+.lock-card input:focus { border-color: var(--b4-gold); box-shadow: 0 0 0 4px rgba(226, 176, 74, 0.22); }
+.unlock { background: linear-gradient(180deg, var(--b4-gold-2), var(--b4-gold)); color: var(--b4-night); }
+.err { background: var(--ruby-soft); color: var(--b4-champ); }
+.spin { border-color: var(--b4-line); border-top-color: var(--b4-gold); }
+
+/* summary and lists */
+.sum, .ship { background: linear-gradient(180deg, #2A1E45, var(--b4-leaf)); border-color: var(--b4-line); }
+.sum .k { text-transform: none; letter-spacing: 0.01em; font-size: 0.85rem; color: var(--b4-muted); }
+.sum .v { color: var(--b4-champ); }
+.sum .v.gain { color: var(--b4-gain); } .sum .v.loss { color: var(--b4-ruby-text); }
+.list { border-top-color: var(--b4-gold); }
+.lhead { text-transform: none; letter-spacing: 0.01em; font-size: 0.8rem; color: var(--b4-muted); }
+.row-btn:hover { background: rgba(159, 132, 221, 0.12); }
+.item.open .row-btn { background: rgba(159, 132, 221, 0.18); }
+.name { color: var(--b4-champ); }
+.rr { background: var(--b4-lav-fill); color: var(--b4-lav); }
+.cue { background: var(--b4-lav-fill); color: var(--b4-lav); }
+.item.open .cue { background: var(--b4-violet); color: var(--b4-night); }
+.totals { border-top-color: var(--b4-gold); }
+.ml, .row-ls .ml-ls, .row-ship .ml-ls { text-transform: none; letter-spacing: 0.01em; font-size: 0.78rem; color: var(--b4-muted); }
+.ls-g { color: var(--b4-lav); }
+.lines li { border-bottom-color: var(--b4-line); }
+.lines li.tot { border-top-color: var(--b4-gold); }
+.chip { background: var(--b4-lav-fill); color: var(--b4-lav); }
+.out { background: var(--b4-sleeve); border-color: var(--b4-line); }
+.out.base { background: transparent; }
+.ev { border-left-color: var(--b4-violet); }
+.tagnote { background: rgba(159, 132, 221, 0.14); border-color: var(--b4-violet); }
+.tagnote h3 { color: var(--b4-lav); }
+.grade { background: var(--b4-sleeve); border-color: var(--b4-line); }
+.sales li, .realres .slot { border-color: var(--b4-line); }
+.sales a, .row-ls a, .ls-list a, .sold-kv a, .alt-link { text-decoration-color: var(--b4-violet); }
+.alt-link { color: var(--b4-lav); display: inline-flex; align-items: center; min-height: 48px; }
+.history-btn { background: var(--b4-lav-fill); border-color: var(--b4-violet); color: var(--b4-lav); }
+a.history-btn:hover { background: color-mix(in srgb, #9F84DD 30%, #1B1230); }
+.empty { color: var(--b4-text-2); border-bottom-color: var(--b4-line); }
+.notes { border-top-color: var(--b4-gold); }
+
+/* shipping */
+.st-delivered { background: color-mix(in srgb, #4DB8A0 24%, #1B1230); color: var(--b4-gain); border-color: var(--b4-teal); }
+.st-in_transit, .st-out_for_delivery { background: color-mix(in srgb, #9F84DD 28%, #1B1230); color: var(--b4-lav); border-color: var(--b4-violet); }
+.st-label_created, .st-unchecked { background: color-mix(in srgb, #E2B04A 18%, #1B1230); color: var(--b4-champ); border-color: var(--b4-gold-deep); }
+.st-exception { background: var(--ruby-soft); color: var(--b4-champ); border-color: var(--ruby-hi); }
+.st-awaiting_tracking, .st-other { background: var(--b4-sleeve); color: var(--b4-muted); border-color: var(--b4-line); }
+.carrier { color: var(--b4-champ); text-transform: none; letter-spacing: 0.02em; background: var(--b4-lav-fill); }
+.carrier.fedex { background: #4D148C; color: #EFE6FF; } .carrier.ups { background: #4A2E22; color: var(--b4-champ); } .carrier.usps { background: #333366; color: #E6E8FF; }
+a.trk { text-decoration-color: var(--b4-violet); }
+.parcel { border-bottom-color: var(--b4-line); }
+.parcels { border-top-color: var(--b4-line); }
+.fchip { min-height: 48px; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.fchip[aria-pressed="true"] { background: linear-gradient(180deg, #BCA6EE, var(--b4-violet)); border-color: var(--b4-violet); color: var(--b4-night); }
+.steps li::before { background: var(--b4-line); }
+.steps .dot { background: #2A1E45; border-color: var(--b4-line); }
+.steps li.done .dot { background: var(--b4-gold); border-color: var(--b4-gold-deep); }
+.steps li.done::before, .steps li.cur::before { background: var(--b4-gold); }
+/* current step: champagne ring with a lavender glow (ruby stays for fail and loss) */
+.steps li.cur .dot { background: var(--b4-gold-2); border-color: var(--b4-gold-deep); box-shadow: 0 0 0 3px var(--b4-night), 0 0 0 5px var(--b4-champ), 0 0 14px rgba(210, 192, 245, 0.55); }
+.steps li.cur { color: var(--b4-text); }
+.legs li { border-top-color: var(--b4-line); }
+footer { color: var(--b4-muted); }
   </style>
 </head>
 <body>

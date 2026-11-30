@@ -34,6 +34,7 @@ from PIL import Image
 
 import needs_photos
 import linkcheck
+import theme_b4
 
 HERE = Path(__file__).resolve().parent
 CARDS_PATH = HERE / "cards.json"
@@ -1849,8 +1850,8 @@ def render_page(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8F1E4">
-  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="{theme_b4.THEME_COLOR}">
+  <meta name="color-scheme" content="dark">
   <link rel="manifest" href="money/manifest.webmanifest?v=20261130">
   <link rel="icon" type="image/png" sizes="192x192" href="money/icons/icon-192.png?v=20261130">
   <link rel="icon" type="image/png" sizes="32x32" href="money/icons/favicon-32.png?v=20261130">
@@ -1859,7 +1860,7 @@ def render_page(
   <link rel="apple-touch-icon" href="money/icons/apple-touch-icon.png?v=20261130">
   <meta name="apple-mobile-web-app-title" content="Mint 11">
   <title>Mint 11 – Verified Cards</title>
-  <style>{CSS}{needs_photos.CSS}</style>
+  <style>{CSS}{needs_photos.CSS}{theme_b4.CSS}</style>
 </head>
 <body>
   <div class="wrap">

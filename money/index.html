@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F8F1E4">
+  <meta name="theme-color" content="#1B1230">
   <link rel="manifest" href="manifest.webmanifest?v=20261130">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261130">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261130">
@@ -11,7 +11,7 @@
   <link rel="icon" type="image/x-icon" href="icons/favicon.ico?v=20261130">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261130">
   <meta name="apple-mobile-web-app-title" content="Mint 11">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <title>Mint 11 – Money</title>
@@ -373,6 +373,107 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
   *, *::before, *::after { animation: none !important; transition: none !important; }
   #app { opacity: 1; transform: none; }
 }
+
+/* ===== Mint 11 B4 theme: deep plum; gold and champagne lead; lavender soft; teal good; ruby only for loss ===== */
+:root {
+  color-scheme: dark;
+  --b4-night: #1B1230; --b4-leaf: #251A3D; --b4-sleeve: #30224E; --b4-line: #4A3A6C;
+  --b4-text: #F2EAF8; --b4-text-2: #DCD0EA; --b4-muted: #BFB1D6;
+  --b4-lav: #D2C0F5; --b4-violet: #9F84DD; --b4-lav-fill: #3B2B5E;
+  --b4-champ: #EFDDB8; --b4-gold: #E2B04A; --b4-gold-2: #F3CF72; --b4-gold-deep: #A98228;
+  --b4-ruby: #9E1A36; --b4-ruby-hi: #C7304E; --b4-ruby-text: color-mix(in srgb, #C7304E 54%, #EAD7B4);
+  --b4-teal: #4DB8A0; --b4-gain: #8AD6C3;
+  --cream: var(--b4-night); --cream-2: var(--b4-sleeve); --cream-3: #2A1E45; --panel: var(--b4-leaf);
+  --champagne: var(--b4-line); --line: var(--b4-line);
+  --gold: var(--b4-gold); --gold-2: var(--b4-gold-2); --gold-deep: var(--b4-gold-deep); --gold-dark: var(--b4-gold-2);
+  --lavender: var(--b4-violet); --lavender-soft: var(--b4-lav-fill);
+  --ink: var(--b4-text); --ink-soft: var(--b4-text-2); --muted: var(--b4-muted);
+  --gain: var(--b4-gain); --gain-bg: color-mix(in srgb, #4DB8A0 24%, #1B1230); --gain-glow: rgba(77, 184, 160, 0.22);
+  --loss: var(--b4-ruby-text); --loss-bg: color-mix(in srgb, #9E1A36 30%, #1B1230); --loss-glow: rgba(199, 48, 78, 0.22);
+  --watch-bg: color-mix(in srgb, #E2B04A 18%, #1B1230); --watch-ink: var(--b4-champ);
+  --shadow: 0 12px 30px rgba(12, 7, 26, 0.45); --shadow-lift: 0 18px 40px rgba(12, 7, 26, 0.55);
+}
+body {
+  background:
+    radial-gradient(1100px 520px at 0% -10%, rgba(159, 132, 221, 0.16), transparent 60%),
+    radial-gradient(900px 420px at 110% 0%, rgba(226, 176, 74, 0.10), transparent 55%),
+    var(--b4-night);
+  color: var(--b4-text);
+}
+a { color: var(--b4-text); }
+h1, h2, h3 { color: var(--b4-champ); }
+.section-title h2 { color: var(--b4-gold-2); }
+.eyebrow { text-transform: none; letter-spacing: 0.02em; font-size: 0.85rem; color: var(--b4-gold-2); }
+.site-nav a { min-height: 48px; padding: 0.3rem 1.1rem; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.site-nav a:hover { color: var(--b4-gold-2); border-color: var(--b4-gold-deep); }
+.site-nav a[aria-current="page"] { background: var(--b4-lav-fill); color: var(--b4-text); border-color: var(--b4-violet); }
+.btn { min-height: 48px; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.btn:hover { color: var(--b4-gold-2); border-color: var(--b4-gold-deep); }
+
+/* lock */
+.lock-card { background: linear-gradient(160deg, #2E2150 0%, var(--b4-leaf) 55%, #2A1E45 100%); border-color: var(--b4-line); box-shadow: var(--shadow-lift), inset 0 1px 0 rgba(210, 192, 245, 0.12); }
+.wordmark { background: linear-gradient(100deg, var(--b4-gold-deep) 0%, var(--b4-gold) 30%, var(--b4-gold-2) 48%, var(--b4-champ) 52%, var(--b4-gold) 70%, var(--b4-gold-deep) 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lock-sub { text-transform: none; letter-spacing: 0.04em; font-size: 0.9rem; color: var(--b4-muted); }
+.field svg { color: var(--b4-gold-2); }
+.field input { background: var(--b4-night); border-color: var(--b4-line); color: var(--b4-text); }
+.field input::placeholder { color: var(--b4-muted); }
+.field input:focus { border-color: var(--b4-gold); box-shadow: 0 0 0 4px rgba(226, 176, 74, 0.22); }
+.unlock { color: var(--b4-night); background: linear-gradient(180deg, var(--b4-gold-2), var(--b4-gold)); box-shadow: 0 8px 20px rgba(226, 176, 74, 0.22); }
+.unlock:hover { box-shadow: 0 10px 24px rgba(226, 176, 74, 0.3), 0 0 0 2px var(--b4-champ) inset; }
+.lock-note, .status { color: var(--b4-muted); }
+.spinner { border-color: var(--b4-line); border-top-color: var(--b4-gold); }
+
+/* tiles and panels */
+.tile, .panel { background: linear-gradient(180deg, #2A1E45, var(--b4-leaf)); border-color: var(--b4-line); }
+.tile:hover { border-color: var(--b4-gold-deep); }
+.tile.gain { box-shadow: var(--shadow), 0 0 0 1px rgba(77, 184, 160, 0.3), 0 6px 24px var(--gain-glow); }
+.tile.loss { box-shadow: var(--shadow), 0 0 0 1px rgba(199, 48, 78, 0.3), 0 6px 24px var(--loss-glow); }
+.tile .k { text-transform: none; letter-spacing: 0.01em; font-size: 0.8rem; color: var(--b4-muted); }
+.tile .v { color: var(--b4-champ); }
+.tile.gain .v { color: var(--b4-gain); }
+.tile.loss .v { color: var(--b4-ruby-text); }
+.ico { background: var(--b4-lav-fill); color: var(--b4-lav); }
+.meter, .track { background: var(--b4-sleeve); }
+.meter.gain > i, .track.val.gain > i { background: linear-gradient(90deg, #4DB8A0, #8AD6C3); }
+.meter.loss > i, .track.val.loss > i { background: linear-gradient(90deg, #9E1A36, #C7304E); }
+.track.cost > i { background: linear-gradient(90deg, #CDB990, #EFDDB8); }
+.hbar:hover, .hbar.on { background: var(--b4-sleeve); }
+.trend-legend li { background: var(--b4-sleeve); border-color: var(--b4-line); }
+.trend-legend .tk { text-transform: none; letter-spacing: 0.01em; font-size: 0.8rem; color: var(--b4-muted); }
+.hl li { background: var(--b4-sleeve); border-color: var(--b4-line); }
+.hl li:hover { border-color: var(--b4-gold-deep); }
+.kind { text-transform: none; letter-spacing: 0.01em; font-size: 0.72rem; background: var(--b4-lav-fill); color: var(--b4-lav); }
+.kind.sold { background: var(--watch-bg); color: var(--b4-champ); }
+
+/* chips and pills */
+.chip-btn { min-height: 48px; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.chip-btn:hover { color: var(--b4-gold-2); border-color: var(--b4-gold-deep); }
+.chip-btn[aria-pressed="true"] { background: linear-gradient(180deg, #BCA6EE, var(--b4-violet)); color: var(--b4-night); border-color: var(--b4-violet); }
+.loc.none { color: var(--b4-muted); border-color: var(--b4-line); }
+.pill.flat { background: var(--b4-sleeve); color: var(--b4-text-2); }
+.est { background: var(--watch-bg); color: var(--b4-champ); }
+
+/* tables */
+.tools input[type="search"], .tools select { min-height: 48px; background: var(--b4-night); border-color: var(--b4-line); color: var(--b4-text); }
+.tools input[type="search"]::placeholder { color: var(--b4-muted); }
+.scroll { background: #2A1E45; border-color: var(--b4-line); }
+th, td { border-bottom-color: var(--b4-sleeve); }
+thead th { background: var(--b4-lav-fill); box-shadow: inset 0 -1px 0 var(--b4-violet); }
+th button { text-transform: none; letter-spacing: 0.01em; font-size: 0.82rem; color: var(--b4-champ); min-height: 48px; }
+th button:hover { color: var(--b4-gold-2); }
+th[aria-sort="ascending"] button::after, th[aria-sort="descending"] button::after { color: var(--b4-gold-2); }
+tbody tr:nth-child(even) { background: rgba(48, 34, 78, 0.45); }
+tbody tr:hover { background: var(--b4-lav-fill); box-shadow: inset 3px 0 0 var(--b4-gold); }
+td.notes { color: var(--b4-text-2); }
+#tip { background: var(--b4-sleeve); color: var(--b4-text); border: 1px solid var(--b4-violet); box-shadow: 0 10px 24px rgba(12, 7, 26, 0.55); }
+#tip b { color: var(--b4-gold-2); }
+.site-footer { color: var(--b4-muted); border-top-color: var(--b4-line); }
+@media (max-width: 640px) {
+  .inv tbody tr { background: #2A1E45; border-color: var(--b4-line); box-shadow: 0 4px 14px rgba(12, 7, 26, 0.35); }
+  .inv tbody tr:nth-child(even) { background: #2A1E45; }
+  .inv tbody tr:hover { box-shadow: inset 3px 0 0 var(--b4-gold), 0 4px 14px rgba(12, 7, 26, 0.35); }
+  .inv td[data-label]::before { text-transform: none; letter-spacing: 0.01em; font-size: 0.75rem; color: var(--b4-muted); }
+}
   </style>
 </head>
 <body>
@@ -440,8 +541,8 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
         <div class="section-title"><h2 id="hl-h">Winners &amp; losers</h2></div>
         <p class="sub">Biggest gains and losses in dollars, across held (unrealized) and sold (realized) cards.</p>
         <div class="podium">
-          <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#2F6B42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Top 3 winners</h3><ol class="hl win" id="winners"></ol></div>
-          <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#9A3434" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>Top 3 losers</h3><ol class="hl lose" id="losers"></ol></div>
+          <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#8AD6C3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Top 3 winners</h3><ol class="hl win" id="winners"></ol></div>
+          <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#D97F86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>Top 3 losers</h3><ol class="hl lose" id="losers"></ol></div>
         </div>
       </section>
 
@@ -454,7 +555,7 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
         <section class="panel" aria-labelledby="bars-h">
           <div class="section-title"><h2 id="bars-h">Cost vs value</h2></div>
           <p class="sub">Each held card, best P/L first.</p>
-          <div class="key"><span><i style="background:linear-gradient(90deg,#E5CFA4,#D3B67E)"></i>Cost</span><span><i style="background:linear-gradient(90deg,#7DB28C,#3E8456)"></i>Value above cost</span><span><i style="background:linear-gradient(90deg,#E0A0A0,#B04D4D)"></i>Value below cost</span></div>
+          <div class="key"><span><i style="background:linear-gradient(90deg,#CDB990,#EFDDB8)"></i>Cost</span><span><i style="background:linear-gradient(90deg,#4DB8A0,#8AD6C3)"></i>Value above cost</span><span><i style="background:linear-gradient(90deg,#9E1A36,#C7304E)"></i>Value below cost</span></div>
           <div class="hbars" id="hbars"></div>
         </section>
       </div>
@@ -568,18 +669,19 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
   const isEstimate = (note) => ESTIMATE_RE.test(String(note || ""));
 
   // Location colours: Mint 11 palette, assigned by value share (largest first).
-  const LOC_COLORS = ["#D9A12E", "#9C84CF", "#6FA77F", "#D58C7A", "#5F8FA8", "#C7A86A", "#B07AA8", "#8A9A5B", "#E0B860", "#7C6BA3"];
+  const LOC_COLORS = ["#E2B04A", "#9F84DD", "#4DB8A0", "#EFDDB8", "#D2C0F5", "#8AD6C3", "#C9A55A", "#7C5FC4", "#B8A98A", "#6FA3C8"];
   const NO_LOC = "No location";
   let locColor = new Map();
   const locOf = (r) => { const l = maskText(String(r.location ?? "").trim()); return l || ""; };
   function locChip(loc) {
     if (!loc) return `<span class="loc none">—</span>`;
-    const c = locColor.get(loc) || "#C7A86A";
+    const c = locColor.get(loc) || "#C9A55A";
     return `<span class="loc" style="background:${c}22;border-color:${c}66;color:${shade(c)}" title="${esc(loc)}"><span style="width:7px;height:7px;border-radius:50%;background:${c};flex:none"></span>${esc(loc)}</span>`;
   }
-  function shade(hex) { // darker text tone of a chip colour for contrast
-    const n = parseInt(hex.slice(1), 16), f = 0.45;
-    const r = Math.round(((n >> 16) & 255) * f), g = Math.round(((n >> 8) & 255) * f), b = Math.round((n & 255) * f);
+  function shade(hex) { // lighter text tone of a chip colour for contrast on the dark base
+    const n = parseInt(hex.slice(1), 16), f = 0.55, L = [242, 234, 248];
+    const mix = (c, i) => Math.round(c + (L[i] - c) * f);
+    const r = mix((n >> 16) & 255, 0), g = mix((n >> 8) & 255, 1), b = mix(n & 255, 2);
     return `rgb(${r},${g},${b})`;
   }
 
@@ -765,7 +867,7 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
     for (const r of inv) { const k = r._loc || NO_LOC; byLoc.set(k, (byLoc.get(k) || 0) + (r._value || 0)); }
     const locs = [...byLoc.entries()].sort((a, b) => b[1] - a[1]);
     locColor = new Map(); let ci = 0;
-    for (const [k] of locs) locColor.set(k, k === NO_LOC ? "#B9AFC4" : LOC_COLORS[ci++ % LOC_COLORS.length]);
+    for (const [k] of locs) locColor.set(k, k === NO_LOC ? "#8C84A8" : LOC_COLORS[ci++ % LOC_COLORS.length]);
 
     // Monthly counted cash flows for sparklines.
     const mIn = new Map(), mOut = new Map();
@@ -803,9 +905,9 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
   // Trend from the encrypted payload's history only (one entry per real Asia/Bangkok day).
   // Nothing is interpolated or recomputed: one day shows as one point per series.
   const TREND = [
-    { k: "held_value", label: "Held value", color: "#D9A12E" },
-    { k: "net_cash", label: "Net cash", color: "#7C6BA3" },
-    { k: "realized", label: "Realized", color: "#3E8456" },
+    { k: "held_value", label: "Held value", color: "#E2B04A" },
+    { k: "net_cash", label: "Net cash", color: "#9F84DD" },
+    { k: "realized", label: "Realized", color: "#4DB8A0" },
   ];
   const dayTxt = (d) => { const t = new Date(d + "T00:00:00Z"); return isNaN(t) ? d : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
   function renderTrend(history) {
@@ -825,13 +927,13 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
     const x = (i) => n === 1 ? padL + (W - padL - padR) / 2 : padL + (i / (n - 1)) * (W - padL - padR);
     const y = (v) => padT + ((maxV - v) / span) * (Ht - padT - padB);
     let svg = [maxV, minV].filter((v, i, a) => a.indexOf(v) === i)
-      .map((t) => `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="#EAD7B4" stroke-dasharray="3 4"/><text class="axis" x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${esc(usdK.format(t))}</text>`).join("");
-    svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(0)}" y2="${y(0)}" stroke="#D9A12E" stroke-width="1.1"/>`;
+      .map((t) => `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="#4A3A6C" stroke-dasharray="3 4"/><text class="axis" x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${esc(usdK.format(t))}</text>`).join("");
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(0)}" y2="${y(0)}" stroke="#E2B04A" stroke-width="1.1"/>`;
     TREND.forEach((t, ti) => {
       const nudge = n === 1 ? (ti - 1) * 16 : 0; // one day: keep the three dots side by side, not stacked
       const pts = H.map((h, i) => isNum(h[t.k]) ? [x(i) + nudge, y(h[t.k]), h] : null).filter(Boolean);
       if (pts.length > 1) svg += `<path d="${pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ")}" fill="none" stroke="${t.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
-      for (const [cx, cy, h] of pts) svg += `<circle class="dot" tabindex="0" cx="${cx}" cy="${cy}" r="${n === 1 ? 6 : 4}" fill="${t.color}" stroke="#FFF8EE" stroke-width="2" data-tip="${esc(`${t.label} · ${dayTxt(h.date)}\n${t.k === "held_value" ? money(h[t.k]) : signed(h[t.k])}`)}"/>`;
+      for (const [cx, cy, h] of pts) svg += `<circle class="dot" tabindex="0" cx="${cx}" cy="${cy}" r="${n === 1 ? 6 : 4}" fill="${t.color}" stroke="#1B1230" stroke-width="2" data-tip="${esc(`${t.label} · ${dayTxt(h.date)}\n${t.k === "held_value" ? money(h[t.k]) : signed(h[t.k])}`)}"/>`;
     });
     const xl = n === 1 ? [[x(0), "middle", last.date]] : [[x(0), "start", first.date], [x(n - 1), "end", last.date]];
     svg += xl.map(([cx, a, d]) => `<text class="axis" x="${cx}" y="${Ht - 6}" text-anchor="${a}">${esc(dayTxt(d))}</text>`).join("");
@@ -856,12 +958,12 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
     const meter = (frac, t, l, r) => `<div class="meter ${t}"><i data-w="${Math.max(0, Math.min(1, frac || 0)) * 100}"></i></div><div class="meter-cap"><span>${l}</span><span>${r}</span></div>`;
 
     const tiles = [
-      { k: "Cash in", ic: "in", v: s.cash_in, f: money, sub: "counted transactions", viz: sparkline(inSeries, "#3E8456", "Cash in by month") },
-      { k: "Cash out", ic: "out", v: s.cash_out, f: money, sub: "counted transactions", viz: sparkline(outSeries, "#B04D4D", "Cash out by month") },
+      { k: "Cash in", ic: "in", v: s.cash_in, f: money, sub: "counted transactions", viz: sparkline(inSeries, "#4DB8A0", "Cash in by month") },
+      { k: "Cash out", ic: "out", v: s.cash_out, f: money, sub: "counted transactions", viz: sparkline(outSeries, "#C7304E", "Cash out by month") },
       { k: "Net cash", ic: "net", v: s.net, f: signed, sub: "cash in − cash out", tone: s.net,
         viz: cashRatio == null ? "" : meter(cashRatio, tone(s.net), "in " + usdK.format(s.cash_in), "out " + usdK.format(s.cash_out)) },
       { k: "Realized profit", ic: "realized", v: s.realized, f: signed, sub: `on ${soldN} sold cards`, tone: s.realized,
-        viz: sparkline(realSeries, (s.realized ?? 0) >= 0 ? "#3E8456" : "#B04D4D", "Cumulative realized profit by month") },
+        viz: sparkline(realSeries, (s.realized ?? 0) >= 0 ? "#4DB8A0" : "#C7304E", "Cumulative realized profit by month") },
       { k: "Held cost", ic: "cost", v: s.held_cost, f: money, sub: `${heldN} held cards` },
       { k: "Held value", ic: "value", v: s.held_value, f: money, sub: `${heldN} held cards`,
         viz: ratio == null ? "" : meter(Math.min(ratio, 1), ratio >= 1 ? "gain" : "loss", "value", (ratio * 100).toFixed(1) + "% of cost") },
@@ -950,8 +1052,8 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
     const y = (v) => padT + (maxV - v) / span * (H - padT - padB);
     const bw = Math.min(34, ((W - padL) / keys.length) * 0.6);
     const ticks = [maxV, (maxV + minV) / 2, minV].filter((v, i, a) => a.indexOf(v) === i);
-    let svg = ticks.map((t) => `<line x1="${padL}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#EAD7B4" stroke-dasharray="${t === 0 ? "0" : "3 4"}"/><text class="axis" x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${esc(usdK.format(t))}</text>`).join("");
-    svg += `<line x1="${padL}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#D9A12E" stroke-width="1.2"/>`;
+    let svg = ticks.map((t) => `<line x1="${padL}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#4A3A6C" stroke-dasharray="${t === 0 ? "0" : "3 4"}"/><text class="axis" x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${esc(usdK.format(t))}</text>`).join("");
+    svg += `<line x1="${padL}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#E2B04A" stroke-width="1.2"/>`;
     keys.forEach((k, i) => {
       const v = vals[i], cx = padL + ((W - padL) / keys.length) * (i + 0.5);
       const y0 = y(Math.max(v, 0)), h = Math.max(1.5, Math.abs(y(v) - y(0)));
@@ -960,8 +1062,8 @@ td.notes > div { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; 
       if (keys.length <= 14 || i % 2 === 0) svg += `<text class="axis" x="${cx}" y="${H - 8}" text-anchor="middle">${esc(monthLabel(k))}</text>`;
     });
     $("months").innerHTML = `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 640)}px" role="img" aria-label="Realized profit by month">
-      <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DB28C"/><stop offset="1" stop-color="#3E8456"/></linearGradient>
-      <linearGradient id="ml" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B04D4D"/><stop offset="1" stop-color="#E0A0A0"/></linearGradient></defs>${svg}</svg></div>`;
+      <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AD6C3"/><stop offset="1" stop-color="#4DB8A0"/></linearGradient>
+      <linearGradient id="ml" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9E1A36"/><stop offset="1" stop-color="#C7304E"/></linearGradient></defs>${svg}</svg></div>`;
   }
 
   let invTable = null;

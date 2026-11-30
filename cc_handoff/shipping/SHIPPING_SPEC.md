@@ -26,7 +26,8 @@ Copy `cc_handoff/shipping/tracker.enc.json` as-is over `money/tracker/tracker.en
 ### How CT sets the stage (fixed rules, from the card's latest leg: the active leg, else the newest past leg)
 | Leg | Status | stage |
 |---|---|---|
-| seller (Alt/Fanatics vault) -> SMC | not delivered | 1 |
+| seller (Alt/Fanatics vault/eBay) -> SMC | awaiting_tracking (bought, not shipped) | 0 |
+| seller (Alt/Fanatics vault/eBay) -> SMC | shipped, not delivered | 1 |
 | seller -> SMC | delivered | 2 |
 | SMC -> grader (PSA/CGC/TAG, or Fanatics for CGC grading) | delivered | 3 |
 | SMC -> grader | not delivered | **null** (between 2 and 3) |

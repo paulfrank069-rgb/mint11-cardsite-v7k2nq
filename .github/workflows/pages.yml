@@ -1,9 +1,22 @@
 name: Publish site
 
+# Two ways to ship the packed site (pages/ tarball), both on era-filter-1127 only:
+#   release (fast): CT uploads site.tar.gz as a GitHub Release asset, then commits
+#                   release/SITE_RELEASE.txt naming it. That push publishes from the asset.
+#   chunks (old):   CT commits chunks/chunk-*.txt (base64 parts) and chunks/MANIFEST.txt last.
+# The push decides: a change to release/SITE_RELEASE.txt -> release, to chunks/MANIFEST.txt
+# -> chunks. Any other push (money/, code) republishes whichever source was used last,
+# read from the published branch's commit message. Money/ and data/ are added as before.
+
 on:
   push:
     branches: [era-filter-1127]
   workflow_dispatch:
+    inputs:
+      source:
+        description: "auto (as for a push), release or chunks"
+        required: false
+        default: auto
 
 permissions:
   contents: write
@@ -17,18 +30,104 @@ jobs:
     # Publish only from era-filter-1127 (push or manual run on that branch).
     if: github.ref == 'refs/heads/era-filter-1127'
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Choose source
+        id: src
+        env:
+          FORCED: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess
+          ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+          forced = (os.environ.get("FORCED") or "auto").strip()
+          def touched(commit):
+              return set(commit.get("added", []) + commit.get("modified", []))
+          src, why = None, ""
+          if forced in ("release", "chunks"):
+              src, why = forced, "manual input"
+          else:
+              commits = ev.get("commits") or []
+              head = ev.get("head_commit") or {}
+              for group in ([head] if head else []) + list(reversed(commits)):
+                  t = touched(group)
+                  if "release/SITE_RELEASE.txt" in t:
+                      src, why = "release", "push changed release/SITE_RELEASE.txt"; break
+                  if "chunks/MANIFEST.txt" in t:
+                      src, why = "chunks", "push changed chunks/MANIFEST.txt"; break
+          if src is None:
+              msg = ""
+              try:
+                  msg = subprocess.run(["gh", "api", f"repos/{os.environ['GITHUB_REPOSITORY']}/commits/published",
+                                        "--jq", ".commit.message"], capture_output=True, text=True, timeout=60).stdout
+              except Exception:
+                  pass
+              src = "release" if "[source=release" in msg else "chunks"
+              why = "same source as the last publish"
+          print(f"source={src} ({why})")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"source={src}\n")
+          PY
+
+      # Release publishes never need the chunks/ payload (about 190 MB), so skip it.
+      - name: Check out (release source, without chunks)
+        if: steps.src.outputs.source == 'release'
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            money
+            data
+            release
+
+      - name: Check out (chunks source)
+        if: steps.src.outputs.source != 'release'
+        uses: actions/checkout@v4
 
       - name: Unpack site
+        env:
+          SOURCE: ${{ steps.src.outputs.source }}
         run: |
           set -euo pipefail
           mkdir -p _site
-          if [ -f pages/index.html ]; then
+          if [ "$SOURCE" = "release" ]; then
+            # release/SITE_RELEASE.txt: tag=, asset=, sha256=, bytes= (plain text, one per line)
+            P=release/SITE_RELEASE.txt
+            test -f "$P"
+            val() { sed -n "s/^$1=//p" "$P" | head -n1 | tr -d '\r'; }
+            TAG=$(val tag); ASSET=$(val asset); SHA=$(val sha256); BYTES=$(val bytes)
+            ASSET=${ASSET:-site.tar.gz}
+            [[ "$TAG" =~ ^site-[A-Za-z0-9._-]+$ ]] || { echo "Bad tag: $TAG" >&2; exit 1; }
+            [[ "$ASSET" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "Bad asset name" >&2; exit 1; }
+            [[ "$SHA" =~ ^[0-9a-f]{64}$ ]] || { echo "Bad sha256" >&2; exit 1; }
+            echo "Release $TAG / $ASSET  sha256=$SHA bytes=$BYTES"
+            mkdir -p /tmp/rel
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir /tmp/rel
+            GOT=$(sha256sum "/tmp/rel/$ASSET" | cut -c1-64)
+            SIZE=$(stat -c %s "/tmp/rel/$ASSET")
+            [ "$GOT" = "$SHA" ] || { echo "sha256 mismatch: got $GOT want $SHA" >&2; exit 1; }
+            [ -z "$BYTES" ] || [ "$SIZE" = "$BYTES" ] || { echo "size mismatch: got $SIZE want $BYTES" >&2; exit 1; }
+            # Only plain files and folders, inside the site root.
+            python3 - "/tmp/rel/$ASSET" <<'PY'
+          import sys, tarfile
+          with tarfile.open(sys.argv[1], "r:gz") as t:
+              for m in t.getmembers():
+                  n = m.name
+                  if n.startswith("/") or ".." in n.split("/") or not (m.isfile() or m.isdir()):
+                      sys.exit(f"Refusing tar member: {n!r}")
+          print("tar members OK")
+          PY
+            tar -xzf "/tmp/rel/$ASSET" -C _site --no-same-owner
+            echo "PUBLISH_NOTE=source=release tag=$TAG sha256=$SHA" >> "$GITHUB_ENV"
+          elif [ -f pages/index.html ]; then
             cp -a pages/. _site/
+            echo "PUBLISH_NOTE=source=pages" >> "$GITHUB_ENV"
           elif [ -d chunks ]; then
             cat $(ls chunks/chunk-*.txt | sort -V) | base64 -d > /tmp/site.tar.gz
             tar -xzf /tmp/site.tar.gz -C _site
+            MSHA=$(sed -n 's/^sha256=//p' chunks/MANIFEST.txt | head -n1)
+            echo "PUBLISH_NOTE=source=chunks sha256=$MSHA" >> "$GITHUB_ENV"
           else
             echo "No pages/ or chunks/ payload found" >&2
             exit 1
@@ -68,14 +167,32 @@ jobs:
       - name: Publish unpacked site to published branch
         run: |
           set -euo pipefail
+          # Commit from a separate folder (works for full and sparse checkouts alike) and
+          # force-push a single-commit published branch, as before.
+          AUTH=$(git config --local --get http.https://github.com/.extraheader || true)
+          mv _site /tmp/_site
+          cd /tmp/_site
+          git init -q
+          git checkout -q -b published
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp -a _site /tmp/_site
-          git checkout --orphan published-tmp
-          git rm -rf --quiet . || true
-          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
-          cp -a /tmp/_site/. .
           git add -A
-          git commit -m "Publish unpacked site"
-          git branch -M published
-          git push -f origin published
+          git commit -q -m "Publish unpacked site [${PUBLISH_NOTE}]"
+          if [ -n "$AUTH" ]; then
+            git -c "http.https://github.com/.extraheader=$AUTH" push -q -f "https://github.com/${GITHUB_REPOSITORY}.git" published
+          else
+            git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
+          fi
+          echo "Published tree $(git rev-parse HEAD^{tree}) [${PUBLISH_NOTE}]"
+
+      - name: Keep the newest 3 site releases
+        if: steps.src.outputs.source == 'release'
+        run: |
+          set -euo pipefail
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | startswith("site-"))] | sort_by(.createdAt) | reverse | .[3:] | .[].tagName' |
+          while read -r t; do
+            [ -n "$t" ] || continue
+            echo "Deleting old release $t"
+            gh release delete "$t" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          done

@@ -38,6 +38,8 @@ API = "https://api.github.com"
 def _req(method, url, token, data=None, headers=None, timeout=120):
     h = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
          "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "site-publisher"}
+    if data is not None and not callable(data):
+        h["Content-Type"] = "application/json"
     h.update(headers or {})
     for attempt in range(4):
         body = data() if callable(data) else data

@@ -1,0 +1,4 @@
+chunks=96
+sha256=785afe5c169f6246c28fd6030d444b074a52e7290a63d72d5a652c4a067adcee
+bytes=142639016
+repo=mint11-cardsite-v7k2nq

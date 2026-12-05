@@ -1,0 +1,14 @@
+213a214
+> .grade .stat.empty-alt { color: var(--lavender-ink); font-weight: 600; }
+855c856
+<       if (!sales.length) { if (g.last) sales.push(g.last); if (Array.isArray(g.other)) sales.push(...g.other); }
+---
+>       if (!sales.length && !(isNum(g.n_30d) && g.n_30d === 0)) { if (g.last) sales.push(g.last); if (Array.isArray(g.other)) sales.push(...g.other); }
+860c861
+<       const old = (last && last.old_comp === true) || noRecent;
+---
+>       const old = false; // Alt-only comps: an empty grade says so in words instead of an OLD COMP chip
+869c870
+<         ${stat.length ? `<p class="stat num">${stat.join(" · ")}</p>` : ""}${guide}
+---
+>         ${stat.length ? `<p class="stat num">${stat.join(" · ")}</p>` : ""}${g.n_30d === 0 ? `<p class="stat empty-alt">no Alt sale in 30 days${g.last ? ` · last Alt sale ${usd(g.last.price)} on ${esc(dateTxt(g.last.date))}` : ` · none in the last 90 days`}</p>` : ""}${guide}

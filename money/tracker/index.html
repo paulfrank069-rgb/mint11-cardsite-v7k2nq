@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B1230">
+  <link rel="manifest" href="../manifest.webmanifest?v=20261130">
+  <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=20261130">
+  <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png?v=20261130">
+  <link rel="icon" type="image/png" sizes="16x16" href="../icons/favicon-16.png?v=20261130">
+  <link rel="icon" type="image/x-icon" href="../icons/favicon.ico?v=20261130">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261130">
+  <meta name="apple-mobile-web-app-title" content="Mint 11">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Mint 11 – Owned Cards Tracker</title>
+  <style>
+:root {
+  --cream: #F8F1E4;
+  --cream-2: #F3E6D0;
+  --cream-3: #FFF8EE;
+  --champagne: #EAD7B4;
+  --panel: #FBF3E6;
+  --gold: #D9A12E;
+  --gold-2: #F2C14E;
+  --gold-deep: #A87818;
+  --gold-dark: #7A5610;
+  --lavender: #C9B5EC;
+  --lavender-soft: #E9DEFB;
+  --lavender-ink: #5B4590;
+  --ink: #2E1A47;
+  --ink-soft: #4A3563;
+  --muted: #6E5E7B;
+  --line: #E0C98A;
+  --gain: #3B7350;
+  --loss: #9C4545;
+  /* Ruby from the Mint 11 icon (web-design skill): use sparingly. */
+  --ruby: #9E1A36;
+  --ruby-hi: #C7304E;
+  --ruby-deep: #76102A;
+  --ruby-soft: color-mix(in srgb, var(--ruby-hi) 14%, var(--cream));
+  --shadow: 0 10px 30px rgba(46, 26, 71, 0.07);
+  --radius: 18px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --serif: Palatino, "Palatino Linotype", "Iowan Old Style", "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--ink);
+  background:
+    radial-gradient(1100px 480px at 8% -12%, #E9DEFB 0%, transparent 55%),
+    radial-gradient(900px 400px at 110% 0%, #F2C14E2a 0%, transparent 50%),
+    var(--cream);
+  font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  font-size: 17px; line-height: 1.6;
+}
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--gold-2); outline-offset: 2px; }
+button, input { font: inherit; }
+.wrap { width: min(960px, calc(100% - 2rem)); margin: 0 auto; padding: 1.25rem 0 4rem; }
+.num { font-variant-numeric: tabular-nums; }
+.gain { color: var(--gain); }
+.loss { color: var(--loss); }
+
+/* header */
+.site-nav { display: flex; gap: .4rem; flex-wrap: wrap; margin: 0 0 1rem; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: .25rem .9rem; border-radius: 999px;
+  border: 1px solid var(--champagne); background: var(--panel); color: var(--ink);
+  text-decoration: none; font-weight: 600; font-size: .9rem; transition: border-color .2s, color .2s;
+}
+.site-nav a:hover { border-color: var(--gold-deep); color: var(--gold-dark); }
+.site-nav a[aria-current="page"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+header.top { padding: .6rem 0 1.2rem; border-bottom: 1px solid var(--gold); }
+.head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.eyebrow { margin: 0 0 .25rem; letter-spacing: .16em; text-transform: uppercase; font-size: .72rem; color: var(--gold-deep); font-weight: 700; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; color: var(--gold-dark); }
+h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; letter-spacing: -.01em; }
+.quiet { margin: .45rem 0 0; color: var(--muted); font-size: .92rem; }
+.quiet span + span::before { content: "·"; margin: 0 .45rem; color: var(--champagne); }
+.btn {
+  min-height: 42px; padding: .3rem 1rem; border-radius: 999px; border: 1px solid var(--champagne);
+  background: var(--panel); color: var(--ink); font-weight: 600; cursor: pointer; transition: border-color .2s, color .2s;
+}
+.btn:hover { border-color: var(--gold-deep); color: var(--gold-dark); }
+.head-btns { display: flex; gap: .5rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: .4rem; }
+.btn svg { width: 16px; height: 16px; }
+body.masked :is(.sum .v, .sum .thb, .sum .small b, .row-btn .r, .totals .r, .lines .amt, .out .p, .out .meta, .ev p:not(:first-child), .sales .pr, .grade .stat, .ls-txt, .sold-kv dd) {
+  filter: blur(7px); user-select: none;
+}
+
+
+/* lock */
+.lock { display: grid; place-items: center; padding: 3rem 0 1rem; }
+.lock-card {
+  width: min(400px, 100%); background: linear-gradient(160deg, var(--cream-3), var(--panel) 60%, var(--cream-2));
+  border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 1.8rem 1.4rem 1.5rem; text-align: center;
+}
+.lock-card h2 { margin: 0 0 .2rem; font-size: 1.5rem; }
+.lock-card p { margin: 0 0 1.2rem; color: var(--muted); font-size: .92rem; }
+.lock-card form { display: grid; gap: .7rem; }
+.lock-card input {
+  width: 100%; min-height: 50px; padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--champagne);
+  background: var(--cream-3); color: var(--ink); font-size: 16px;
+}
+.lock-card input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(242,193,78,.22); }
+.unlock { min-height: 50px; border: 0; border-radius: 999px; background: var(--ink); color: var(--cream); font-weight: 700; cursor: pointer; }
+.unlock:disabled { opacity: .65; cursor: progress; }
+.err { margin: 0; padding: .5rem .8rem; border-radius: 12px; background: #F4DCDC; color: var(--loss); font-weight: 600; font-size: .9rem; }
+.busy { margin: 0; color: var(--muted); font-size: .88rem; display: flex; gap: .5rem; justify-content: center; align-items: center; }
+.spin { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--champagne); border-top-color: var(--gold-deep); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#app { opacity: 0; transition: opacity .5s var(--ease); }
+#app.shown { opacity: 1; }
+
+/* summary */
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.8rem 0 0; }
+.sum {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.1rem 1.2rem 1.15rem;
+}
+.sum .k { margin: 0; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; }
+.sum .v { margin: .35rem 0 0; font-size: 1.55rem; font-weight: 700; line-height: 1.2; }
+.sum .thb { margin: .1rem 0 0; color: var(--ink-soft); font-size: .95rem; }
+.sum .lbl { margin: .35rem 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.sum .small { margin: .8rem 0 0; padding-top: .7rem; border-top: 1px solid var(--champagne); display: grid; gap: .35rem; font-size: .84rem; color: var(--ink-soft); }
+.sum .small div { display: flex; justify-content: space-between; gap: .6rem; }
+.sum .small b { font-weight: 700; white-space: nowrap; }
+
+/* list */
+h2.sec { margin: 2.4rem 0 .2rem; font-size: 1.35rem; }
+.sec-sub { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+.list { border-top: 1px solid var(--gold); }
+.lhead, .row-btn {
+  display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.6fr) minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 22px;
+  gap: .9rem; align-items: start;
+}
+.lhead { padding: .6rem .3rem; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--champagne); }
+.lhead .r, .row-btn .r { text-align: right; }
+.item { border-bottom: 1px solid var(--champagne); }
+.row-btn {
+  width: 100%; padding: 1rem .3rem; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer;
+  border-radius: 12px; transition: background .2s;
+}
+.row-btn:hover { background: rgba(233, 222, 251, .45); }
+.item.open .row-btn { background: rgba(233, 222, 251, .55); }
+.name { font-weight: 700; line-height: 1.35; }
+.rr { display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem; padding: .05rem .55rem; border-radius: 999px; background: var(--lavender-soft); color: var(--lavender-ink); font-size: .78rem; font-weight: 600; }
+.plan { color: var(--ink-soft); font-size: .9rem; line-height: 1.4; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.call { font-weight: 600; white-space: nowrap; }
+.sub2 { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
+.cue {
+  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; margin-top: .1rem;
+  background: var(--lavender-soft); color: var(--lavender-ink); transition: transform .3s var(--ease), background .2s;
+}
+.cue svg { width: 12px; height: 12px; }
+.item.open .cue { transform: rotate(180deg); background: var(--lavender); }
+.ml { display: none; }
+.totals { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1.6fr) minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 22px; gap: .9rem; padding: 1rem .3rem; border-top: 2px solid var(--gold); font-weight: 700; }
+.totals .r { text-align: right; }
+
+/* panel */
+.panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+.item.open .panel-wrap { grid-template-rows: 1fr; }
+.panel-inner { overflow: hidden; }
+.panel { padding: .4rem .3rem 1.8rem; display: grid; gap: 1.6rem; }
+.panel h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.full { color: var(--muted); font-size: .88rem; margin: 0; }
+.kv { display: grid; gap: .25rem; margin: 0; font-size: .94rem; }
+.kv div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .6rem; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.lines { list-style: none; margin: 0; padding: 0; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .55rem 0; border-bottom: 1px dashed var(--champagne); }
+.lines li:last-child { border-bottom: 0; }
+.lines .it { font-weight: 600; }
+.lines .amt { text-align: right; white-space: nowrap; }
+.lines .basis { grid-column: 1 / -1; color: var(--muted); font-size: .84rem; }
+.lines li.excl { color: var(--muted); }
+.lines li.excl .it, .lines li.excl .amt { opacity: .7; }
+.lines li.tot { border-top: 1px solid var(--gold); border-bottom: 0; font-weight: 700; padding-top: .7rem; }
+.nit { display: inline-block; margin-left: .35rem; font-size: .72rem; font-style: italic; color: var(--muted); font-weight: 400; }
+.chip {
+  display: inline-block; margin-left: .35rem; padding: 0 .5rem; border-radius: 999px; background: var(--lavender-soft);
+  color: var(--lavender-ink); font-size: .68rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; vertical-align: 1px; white-space: nowrap;
+}
+.outs { display: grid; gap: .6rem; }
+.out {
+  border: 1px solid var(--champagne); border-radius: 14px; background: var(--cream-3); padding: .7rem .9rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem;
+}
+.out.base { background: transparent; border-style: dashed; }
+.out .o { font-weight: 700; }
+.out .p { text-align: right; font-weight: 700; white-space: nowrap; }
+.out .p small { display: block; font-weight: 600; font-size: .8rem; }
+.out .meta { grid-column: 1 / -1; color: var(--ink-soft); font-size: .86rem; display: flex; flex-wrap: wrap; gap: .15rem 1rem; }
+.out .meta span b { font-weight: 600; color: var(--muted); margin-right: .25rem; }
+.out .note { grid-column: 1 / -1; color: var(--muted); font-size: .82rem; }
+.ev { border-left: 3px solid var(--lavender); padding: .2rem 0 .2rem .9rem; }
+.ev p { margin: .15rem 0; }
+.ev .big { font-size: 1.15rem; font-weight: 700; }
+.tagnote { border: 1px solid var(--lavender); background: rgba(233, 222, 251, .45); border-radius: 14px; padding: .9rem 1rem; }
+.tagnote h3 { color: var(--lavender-ink); }
+.tagnote p { margin: .2rem 0 .6rem; font-size: .92rem; }
+.comps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .9rem; }
+.grade { border: 1px solid var(--champagne); border-radius: 14px; padding: .7rem .9rem; background: var(--cream-3); }
+.grade .gh { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-weight: 700; }
+.grade .stat { color: var(--muted); font-size: .8rem; margin: .1rem 0 .4rem; }
+.sales { list-style: none; margin: 0; padding: 0; font-size: .86rem; }
+.sales li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; padding: .25rem 0; border-top: 1px dashed var(--champagne); }
+.sales .d { color: var(--ink-soft); white-space: nowrap; }
+.sales .vn { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sales .pr { font-weight: 600; text-align: right; white-space: nowrap; }
+.sales a { color: inherit; text-decoration: underline; text-decoration-color: var(--lavender); text-underline-offset: 2px; }
+.sales a:hover { color: var(--gold-dark); text-decoration-color: var(--gold); }
+.realres { color: var(--muted); font-size: .92rem; }
+.realres .slot { display: inline-block; min-width: 8rem; border-bottom: 1px dashed var(--lavender); }
+/* last sold strip (closed row) and list (panel) */
+.row-ls { display: flex; flex-wrap: wrap; gap: .25rem .9rem; padding: 0 .3rem .9rem; margin-top: -.45rem; font-size: .84rem; color: var(--ink-soft); }
+.row-ls .ml-ls { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; align-self: center; }
+.ls { display: inline; }
+.ls-g { font-weight: 700; color: var(--lavender-ink); margin-right: .3rem; }
+.ls-none { color: var(--muted); font-style: italic; }
+.ls-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; font-size: .92rem; }
+.row-ls a, .ls-list a, .sold-kv a, .alt-link { color: inherit; text-decoration: underline; text-decoration-color: var(--lavender); text-underline-offset: 2px; }
+.row-ls a:hover, .ls-list a:hover, .sold-kv a:hover, .alt-link:hover { color: var(--gold-dark); text-decoration-color: var(--gold); }
+.alt-link { font-weight: 700; color: var(--lavender-ink); }
+.alt-pending { color: var(--muted); font-weight: 600; }
+
+/* Alt sold history box: same look as the Cards tab .history-btn */
+.card-actions { display: grid; gap: .5rem; padding: 0 .3rem 1rem; }
+.history-btn {
+  display: flex; align-items: center; justify-content: flex-start; width: 100%; min-height: 48px;
+  padding: .65rem 1rem; border-radius: 14px; border: 2px solid var(--gold-deep); background: var(--cream-2);
+  color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.05rem; box-sizing: border-box;
+}
+a.history-btn:hover { background: var(--panel); }
+.history-btn.is-off { cursor: default; }
+
+/* shipping: status pill (colour by status) */
+.st { display: inline-flex; align-items: center; gap: .35rem; min-height: 48px; padding: .3rem .95rem; border-radius: 999px;
+  border: 1px solid transparent; font-weight: 700; font-size: .88rem; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+a.st { cursor: pointer; }
+a.st::after { content: "↗"; font-size: .8em; opacity: .75; }
+a.st:hover { filter: brightness(.96); text-decoration: underline; text-underline-offset: 2px; }
+.st-delivered { background: #DCEBE0; color: var(--gain); border-color: #B9D6C2; }
+.st-in_transit, .st-out_for_delivery { background: var(--lavender-soft); color: var(--lavender-ink); border-color: var(--lavender); }
+.st-label_created, .st-unchecked { background: var(--champagne); color: var(--gold-dark); border-color: var(--line); }
+.st-exception { background: var(--ruby-soft); color: var(--ruby-deep); border-color: var(--ruby-hi); }
+.st-awaiting_tracking, .st-other { background: #ECE8EE; color: var(--muted); border-color: #DAD3DE; }
+.chk { color: var(--muted); font-size: .8rem; }
+.carrier { display: inline-block; padding: .05rem .5rem; border-radius: 6px; color: var(--cream-3); font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; background: #6E6A72; vertical-align: 1px; }
+.carrier.fedex { background: #4D148C; } .carrier.ups { background: #351C15; } .carrier.usps { background: #333366; }
+.trk { font-variant-numeric: tabular-nums; word-break: break-all; }
+a.trk { color: inherit; text-decoration: underline; text-decoration-color: var(--lavender); text-underline-offset: 2px; display: inline-flex; align-items: center; min-height: 48px; }
+a.trk:hover { color: var(--gold-dark); text-decoration-color: var(--gold); }
+.row-ship { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: 0 .3rem .9rem; margin-top: -.3rem; }
+.row-ship .ml-ls { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+/* shipments overview */
+.ship { margin: 1.8rem 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.2rem 1rem; }
+.ship h2 { margin: 0 0 .7rem; font-size: 1.25rem; }
+.counts { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .9rem; padding: 0; list-style: none; }
+.counts li { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 999px; font-size: .86rem; font-weight: 600; }
+.counts b { font-size: 1.05rem; }
+.parcels { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--champagne); }
+.parcel { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .75rem 0; border-bottom: 1px solid var(--champagne); align-items: center; }
+.parcel .pl { display: grid; gap: .1rem; min-width: 0; }
+.parcel .leg { font-weight: 700; }
+.parcel .cards { color: var(--ink-soft); font-size: .88rem; }
+.parcel .st-wrap { display: grid; justify-items: end; gap: .1rem; }
+.ship-foot { margin: .7rem 0 0; color: var(--muted); font-size: .8rem; }
+
+/* filter */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.fchip { min-height: 48px; padding: .3rem 1rem; border-radius: 999px; border: 1px solid var(--champagne); background: var(--panel); color: var(--ink); font-weight: 700; cursor: pointer; }
+.fchip[aria-pressed="true"] { background: var(--lavender-ink); border-color: var(--lavender-ink); color: var(--cream); }
+.list.filtered .totals { display: none; }
+.item.f-hide { display: none; }
+
+/* step bar */
+.steps { list-style: none; margin: .2rem 0 .4rem; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.steps li { position: relative; display: grid; justify-items: center; gap: .35rem; text-align: center; font-size: .74rem; color: var(--muted); line-height: 1.25; }
+.steps li::before { content: ""; position: absolute; top: 9px; left: -50%; width: 100%; height: 3px; background: var(--champagne); z-index: 0; }
+.steps li:first-child::before { display: none; }
+.steps .dot { position: relative; z-index: 1; width: 20px; height: 20px; border-radius: 50%; background: var(--cream-3); border: 2px solid var(--champagne); }
+.steps li.done .dot { background: var(--gold); border-color: var(--gold-deep); }
+.steps li.done::before, .steps li.cur::before { background: var(--gold); }
+.steps li.cur .dot { background: var(--gold-2); border-color: var(--gold-deep); box-shadow: 0 0 0 3px var(--cream-3), 0 0 0 6px var(--ruby); }
+.steps li.cur { color: var(--ink); font-weight: 700; }
+.stage-now { margin: .2rem 0 0; font-weight: 700; }
+.stage-note { margin: .2rem 0 0; color: var(--ink-soft); font-size: .9rem; }
+.legs { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; font-size: .9rem; }
+.legs li { border-top: 1px dashed var(--champagne); padding-top: .45rem; display: flex; flex-wrap: wrap; gap: .2rem .7rem; align-items: center; }
+
+/* sold list */
+.srow { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 22px; gap: .9rem; align-items: start; }
+.sold-list .lhead { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 22px; }
+.empty { margin: 0; padding: 1.1rem .3rem; color: var(--muted); border-bottom: 1px solid var(--champagne); }
+.sold-kv { display: grid; gap: .25rem; margin: 0; font-size: .94rem; }
+.sold-kv div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .6rem; }
+.sold-kv dt { color: var(--muted); }
+.sold-kv dd { margin: 0; }
+.notes { margin: 2.6rem 0 0; padding-top: 1rem; border-top: 1px solid var(--gold); }
+.notes h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.notes ul { margin: 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: .84rem; display: grid; gap: .3rem; }
+footer { margin-top: 2rem; color: var(--muted); font-size: .8rem; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .summary { grid-template-columns: minmax(0, 1fr); }
+  .lhead { display: none; }
+  .row-btn {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 22px; gap: .5rem .9rem; padding: 1rem .5rem;
+  }
+  .row-btn .c-name { grid-column: 1 / 3; }
+  .row-btn .c-cue { grid-column: 3; grid-row: 1; }
+  .row-btn .c-plan { grid-column: 1 / -1; }
+  .row-btn .c-call { grid-column: 1; }
+  .row-btn .c-cost { grid-column: 2; }
+  .row-btn .c-pnl { grid-column: 1; }
+  .row-btn .c-ev { grid-column: 2; }
+  .row-btn .r { text-align: left; }
+  .srow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 22px; gap: .5rem .9rem; }
+  .srow .c-name { grid-column: 1 / 3; }
+  .srow .c-cue { grid-column: 3; grid-row: 1; }
+  .srow .c-sale { grid-column: 1 / -1; }
+  .srow .c-pay { grid-column: 1; }
+  .srow .c-cost { grid-column: 2; }
+  .srow .c-pnl { grid-column: 1; }
+  .row-ls { padding: 0 .5rem .9rem; flex-direction: column; }
+  .row-ls .ml-ls { align-self: flex-start; }
+  .card-actions { padding: 0 .5rem 1rem; }
+  .row-ship { padding: 0 .5rem .9rem; }
+  .ship { padding: 1rem .9rem .9rem; }
+  .parcel { grid-template-columns: minmax(0, 1fr); }
+  .parcel .st-wrap { justify-items: start; }
+  .steps li .sl { display: none; }
+  .steps li.cur .sl { display: block; position: absolute; top: 28px; white-space: nowrap; }
+  .steps li:first-child.cur .sl { left: 0; } .steps li:last-child.cur .sl { right: 0; }
+  .steps { padding-bottom: 1.4rem; }
+  .sold-kv div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ml { display: block; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .totals { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem .9rem; padding: 1rem .5rem; }
+  .totals .t-label { grid-column: 1 / -1; }
+  .totals .t-gap { display: none; }
+  .totals .r { text-align: left; }
+  .panel { padding: .3rem .5rem 1.6rem; }
+  .kv div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .head-btns { width: 100%; }
+  .head-btns .btn { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* ===== Mint 11 B4 theme: deep plum; gold and champagne lead; lavender soft; teal good; ruby only for fail, exception and loss ===== */
+:root {
+  color-scheme: dark;
+  --b4-night: #1B1230; --b4-leaf: #251A3D; --b4-sleeve: #30224E; --b4-line: #4A3A6C;
+  --b4-text: #F2EAF8; --b4-text-2: #DCD0EA; --b4-muted: #BFB1D6;
+  --b4-lav: #D2C0F5; --b4-violet: #9F84DD; --b4-lav-fill: #3B2B5E;
+  --b4-champ: #EFDDB8; --b4-gold: #E2B04A; --b4-gold-2: #F3CF72; --b4-gold-deep: #A98228;
+  --b4-ruby-text: color-mix(in srgb, #C7304E 54%, #EAD7B4);
+  --b4-teal: #4DB8A0; --b4-gain: #8AD6C3;
+  --cream: var(--b4-night); --cream-2: var(--b4-sleeve); --cream-3: #2A1E45; --panel: var(--b4-leaf);
+  --champagne: var(--b4-line); --line: var(--b4-line);
+  --gold: var(--b4-gold); --gold-2: var(--b4-gold-2); --gold-deep: var(--b4-gold-deep); --gold-dark: var(--b4-gold-2);
+  --lavender: var(--b4-violet); --lavender-soft: var(--b4-lav-fill); --lavender-ink: var(--b4-lav);
+  --ink: var(--b4-text); --ink-soft: var(--b4-text-2); --muted: var(--b4-muted);
+  --gain: var(--b4-gain); --loss: var(--b4-ruby-text);
+  --ruby-soft: color-mix(in srgb, #9E1A36 30%, #1B1230);
+  --shadow: 0 12px 30px rgba(12, 7, 26, 0.45);
+}
+body {
+  background:
+    radial-gradient(1100px 480px at 0% -12%, rgba(159, 132, 221, 0.16), transparent 60%),
+    radial-gradient(900px 400px at 110% 0%, rgba(226, 176, 74, 0.10), transparent 55%),
+    var(--b4-night);
+  color: var(--b4-text);
+}
+h1, h2, h3 { color: var(--b4-gold-2); }
+h1 { color: var(--b4-champ); }
+.eyebrow { text-transform: none; letter-spacing: 0.02em; font-size: 0.85rem; color: var(--b4-gold-2); }
+.quiet span + span::before { color: var(--b4-line); }
+.site-nav a { min-height: 48px; padding: 0.25rem 1.1rem; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.site-nav a:hover { color: var(--b4-gold-2); border-color: var(--b4-gold-deep); }
+.site-nav a[aria-current="page"] { background: var(--b4-lav-fill); color: var(--b4-text); border-color: var(--b4-violet); }
+header.top { border-bottom-color: var(--b4-gold); }
+.btn { min-height: 48px; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.btn:hover { color: var(--b4-gold-2); border-color: var(--b4-gold-deep); }
+
+/* lock */
+.lock-card { background: linear-gradient(160deg, #2E2150, var(--b4-leaf) 60%, #2A1E45); border-color: var(--b4-line); }
+.lock-card h2 { color: var(--b4-champ); }
+.lock-card input { background: var(--b4-night); border-color: var(--b4-line); color: var(--b4-text); }
+.lock-card input::placeholder { color: var(--b4-muted); }
+.lock-card input:focus { border-color: var(--b4-gold); box-shadow: 0 0 0 4px rgba(226, 176, 74, 0.22); }
+.unlock { background: linear-gradient(180deg, var(--b4-gold-2), var(--b4-gold)); color: var(--b4-night); }
+.err { background: var(--ruby-soft); color: var(--b4-champ); }
+.spin { border-color: var(--b4-line); border-top-color: var(--b4-gold); }
+
+/* summary and lists */
+.sum, .ship { background: linear-gradient(180deg, #2A1E45, var(--b4-leaf)); border-color: var(--b4-line); }
+.sum .k { text-transform: none; letter-spacing: 0.01em; font-size: 0.85rem; color: var(--b4-muted); }
+.sum .v { color: var(--b4-champ); }
+.sum .v.gain { color: var(--b4-gain); } .sum .v.loss { color: var(--b4-ruby-text); }
+.list { border-top-color: var(--b4-gold); }
+.lhead { text-transform: none; letter-spacing: 0.01em; font-size: 0.8rem; color: var(--b4-muted); }
+.row-btn:hover { background: rgba(159, 132, 221, 0.12); }
+.item.open .row-btn { background: rgba(159, 132, 221, 0.18); }
+.name { color: var(--b4-champ); }
+.rr { background: var(--b4-lav-fill); color: var(--b4-lav); }
+.cue { background: var(--b4-lav-fill); color: var(--b4-lav); }
+.item.open .cue { background: var(--b4-violet); color: var(--b4-night); }
+.totals { border-top-color: var(--b4-gold); }
+.ml, .row-ls .ml-ls, .row-ship .ml-ls { text-transform: none; letter-spacing: 0.01em; font-size: 0.78rem; color: var(--b4-muted); }
+.ls-g { color: var(--b4-lav); }
+.lines li { border-bottom-color: var(--b4-line); }
+.lines li.tot { border-top-color: var(--b4-gold); }
+.chip { background: var(--b4-lav-fill); color: var(--b4-lav); }
+.out { background: var(--b4-sleeve); border-color: var(--b4-line); }
+.out.base { background: transparent; }
+.ev { border-left-color: var(--b4-violet); }
+.tagnote { background: rgba(159, 132, 221, 0.14); border-color: var(--b4-violet); }
+.tagnote h3 { color: var(--b4-lav); }
+.grade { background: var(--b4-sleeve); border-color: var(--b4-line); }
+.sales li, .realres .slot { border-color: var(--b4-line); }
+.sales a, .row-ls a, .ls-list a, .sold-kv a, .alt-link { text-decoration-color: var(--b4-violet); }
+.alt-link { color: var(--b4-lav); display: inline-flex; align-items: center; min-height: 48px; }
+.history-btn { background: var(--b4-lav-fill); border-color: var(--b4-violet); color: var(--b4-lav); }
+a.history-btn:hover { background: color-mix(in srgb, #9F84DD 30%, #1B1230); }
+.empty { color: var(--b4-text-2); border-bottom-color: var(--b4-line); }
+.notes { border-top-color: var(--b4-gold); }
+
+/* shipping */
+.st-delivered { background: color-mix(in srgb, #4DB8A0 24%, #1B1230); color: var(--b4-gain); border-color: var(--b4-teal); }
+.st-in_transit, .st-out_for_delivery { background: color-mix(in srgb, #9F84DD 28%, #1B1230); color: var(--b4-lav); border-color: var(--b4-violet); }
+.st-label_created, .st-unchecked { background: color-mix(in srgb, #E2B04A 18%, #1B1230); color: var(--b4-champ); border-color: var(--b4-gold-deep); }
+.st-exception { background: var(--ruby-soft); color: var(--b4-champ); border-color: var(--ruby-hi); }
+.st-awaiting_tracking, .st-other { background: var(--b4-sleeve); color: var(--b4-muted); border-color: var(--b4-line); }
+.carrier { color: var(--b4-champ); text-transform: none; letter-spacing: 0.02em; background: var(--b4-lav-fill); }
+.carrier.fedex { background: #4D148C; color: #EFE6FF; } .carrier.ups { background: #4A2E22; color: var(--b4-champ); } .carrier.usps { background: #333366; color: #E6E8FF; }
+a.trk { text-decoration-color: var(--b4-violet); }
+.parcel { border-bottom-color: var(--b4-line); }
+.parcels { border-top-color: var(--b4-line); }
+.fchip { min-height: 48px; background: var(--b4-leaf); border-color: var(--b4-line); color: var(--b4-text); }
+.fchip[aria-pressed="true"] { background: linear-gradient(180deg, #BCA6EE, var(--b4-violet)); border-color: var(--b4-violet); color: var(--b4-night); }
+.steps li::before { background: var(--b4-line); }
+.steps .dot { background: #2A1E45; border-color: var(--b4-line); }
+.steps li.done .dot { background: var(--b4-gold); border-color: var(--b4-gold-deep); }
+.steps li.done::before, .steps li.cur::before { background: var(--b4-gold); }
+/* current step: champagne ring with a lavender glow (ruby stays for fail and loss) */
+.steps li.cur .dot { background: var(--b4-gold-2); border-color: var(--b4-gold-deep); box-shadow: 0 0 0 3px var(--b4-night), 0 0 0 5px var(--b4-champ), 0 0 14px rgba(210, 192, 245, 0.55); }
+.steps li.cur { color: var(--b4-text); }
+.legs li { border-top-color: var(--b4-line); }
+footer { color: var(--b4-muted); }
+/* long notes, labels and file names wrap instead of widening the page on phones */
+main, .ship, .list, .parcel .pl { min-width: 0; }
+.ship-foot, footer, .sec-sub, .quiet, .parcel .cards, .legs li, .kv dd, .stage-note, .full, .note { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <nav class="site-nav" aria-label="Site">
+        <a href="../../">Cards</a>
+        <a href="../">Money</a>
+        <a href="./" aria-current="page">Tracker</a>
+      </nav>
+      <div class="head-row">
+        <div>
+          <p class="eyebrow">Mint 11 Hobby Hub</p>
+          <h1 id="title">Owned cards tracker</h1>
+          <p class="quiet" id="meta">Private. Unlock with the Money password to view.</p>
+          <p class="quiet" id="rule" hidden></p>
+        </div>
+        <div class="head-btns"><button type="button" class="btn" id="mask-btn" hidden aria-pressed="false" title="Blur all amounts on screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl-t">Hide amounts</span></button><button type="button" class="btn" id="lock-btn" hidden>Lock</button></div>
+      </div>
+    </header>
+
+    <section class="lock" id="lock-view" aria-labelledby="lock-h">
+      <div class="lock-card">
+        <h2 id="lock-h">Owned cards</h2>
+        <p>Same password as the Money page. Decrypted only in this tab.</p>
+        <form id="unlock-form" autocomplete="off">
+          <label for="pw" class="sr-only">Password</label>
+          <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button type="submit" class="unlock" id="unlock-btn">Unlock</button>
+          <p class="busy" id="busy" hidden><span class="spin" aria-hidden="true"></span><span id="busy-text">Decrypting…</span></p>
+          <p class="err" id="err" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <main id="app" hidden>
+      <section class="ship" aria-labelledby="ship-h" id="ship" hidden></section>
+
+      <section class="summary" aria-label="Summary" id="summary"></section>
+
+      <h2 class="sec">Cards</h2>
+      <p class="sec-sub">Tap a card for its costs, outcomes, last solds, shipping and result.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter cards" hidden></div>
+      <div class="list" id="list"></div>
+
+      <h2 class="sec" id="sold-h">Sold</h2>
+      <p class="sec-sub" id="sold-sub">Closed sales. Not counted in the in-play totals above.</p>
+      <div class="list sold-list" id="sold" aria-labelledby="sold-h"></div>
+
+      <section class="notes" aria-labelledby="notes-h" id="notes-sec" hidden>
+        <h2 id="notes-h">Notes and gaps</h2>
+        <ul id="notes"></ul>
+      </section>
+    </main>
+
+    <footer><p>A record, regenerated from new encrypted data (<code>money/tracker/tracker.enc.json</code>). Figures are as computed in that data; nothing on this page is live or editable.</p></footer>
+  </div>
+
+<script>
+(() => {
+  "use strict";
+  if (!/\/$|\.html$/.test(location.pathname)) { location.replace(location.pathname + "/" + location.search); return; }
+
+  const DATA_URL = "tracker.enc.json";
+  const SS_KEY = "mint11-money-key-v1"; // shared by /money/ and /money/tracker/
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- crypto: same scheme and flow as /money/ (PBKDF2-SHA256 -> AES-256-GCM) ----------
+  const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const b64e = (u8) => { let s = ""; for (const b of u8) s += String.fromCharCode(b); return btoa(s); };
+  async function fetchEnc() {
+    const res = await fetch(DATA_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load the data file (HTTP " + res.status + ").");
+    const enc = await res.json();
+    if (enc.v !== 1 || enc.kdf !== "PBKDF2-SHA256") throw new Error("Unsupported data format.");
+    return enc;
+  }
+  // One unlock for /money/ and /money/tracker/: both blobs share the same salt and iteration
+  // count, so one derived AES-256-GCM key opens both. Only that key (never the password or the
+  // data) is kept, in sessionStorage (this tab only), with the salt/iter it was derived for.
+  async function deriveKey(enc, password) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64d(enc.salt_b64), iterations: enc.iter },
+      base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+  }
+  async function decryptWith(enc, key) {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(enc.iv_b64) }, key, b64d(enc.ct_b64));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  const ss = {
+    get() { try { const v = JSON.parse(sessionStorage.getItem(SS_KEY) || "null"); return v && v.key_b64 ? v : null; } catch { return null; } },
+    async save(enc, key) {
+      try {
+        const raw = new Uint8Array(await crypto.subtle.exportKey("raw", key));
+        sessionStorage.setItem(SS_KEY, JSON.stringify({ key_b64: b64e(raw), salt_b64: enc.salt_b64, iter: enc.iter }));
+        raw.fill(0);
+      } catch { /* private mode: this page only */ }
+    },
+    load(s) { return crypto.subtle.importKey("raw", b64d(s.key_b64), { name: "AES-GCM" }, false, ["decrypt"]); },
+    clear() { try { sessionStorage.removeItem(SS_KEY); } catch { /* ignore */ } },
+  };
+  try { sessionStorage.removeItem("mint11.money.session"); sessionStorage.removeItem("mint11.tracker.session"); } catch { /* ignore */ }
+
+  // ---------- formatting ----------
+  const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+  const usdF = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const thbF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+  const usd = (v) => isNum(v) ? (v < 0 ? "−" : "") + "$" + usdF.format(Math.abs(v)) : "—";
+  const thb = (v) => isNum(v) ? (v < 0 ? "−" : "") + "฿" + thbF.format(Math.abs(Math.round(v))) : "";
+  const sUsd = (v) => isNum(v) ? (v > 0 ? "+" : "") + usd(v) : "—";
+  const sThb = (v) => isNum(v) ? (v > 0 ? "+" : "") + thb(v) : "";
+  const tone = (v) => isNum(v) && v !== 0 ? (v > 0 ? "gain" : "loss") : "";
+  const pct = (p) => isNum(p) ? ((p <= 1 ? p * 100 : p).toFixed(p <= 1 && p * 100 < 10 ? 1 : 0) + "%") : "";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Never show cert / tracking / item numbers that may sit in free text.
+  const clean = (s) => String(s ?? "")
+    .replace(/\b(cert(?:ificate)?|tracking|track(?:ing)? ?#|item(?: id| #)?)\.?\s*(?:#|no\.?|number)?\s*:?\s*[A-Z0-9-]{5,}/gi, "$1 [hidden]")
+    .replace(/\b\d{8,}\b/g, "[hidden]");
+  const t = (s) => esc(clean(s));
+  const blank = (s) => s == null || String(s).trim() === "";
+  const dateTxt = (s) => {
+    if (blank(s)) return "";
+    const d = new Date(s);
+    return isNaN(d) ? String(s) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  };
+  const FLAG_RE = /\b(UNVERIFIED|ESTIMATED?|ASSUMED|OLD COMP|PROXY|GUIDE)\b/i;
+  const chip = (txt) => blank(txt) ? "" : `<span class="chip">${esc(String(txt).toUpperCase())}</span>`;
+  const flagChips = (...texts) => {
+    const seen = new Set();
+    for (const x of texts) { const m = String(x || "").match(new RegExp(FLAG_RE, "gi")) || []; m.forEach((f) => seen.add(f.toUpperCase().replace(/^ESTIMATED$/, "ESTIMATE"))); }
+    return [...seen].map(chip).join("");
+  };
+  const cue = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>`;
+
+  // "Dark Charizard #4 Team Rocket 1st Ed Holo, PSA 8 (Alt buy-now copy)" -> "Dark Charizard #4 · Alt buy-now copy"
+  function shortName(full) {
+    const s = clean(full).trim();
+    const m = s.match(/^(.*?#\s*\d+[A-Za-z]?)/);
+    const head = m ? m[1].trim() : s.split(",")[0].trim();
+    const paren = s.match(/\(([^()]*)\)\s*$/);
+    const after = s.includes(",") ? s.slice(s.indexOf(",") + 1).replace(/\([^()]*\)\s*$/, "").trim() : "";
+    const tail = paren ? paren[1] : after;
+    return tail ? `${head} · ${tail}` : head;
+  }
+
+  // ---------- render ----------
+  let state = null;
+  function render(D) {
+    state = D;
+    const T = D.totals || {};
+    const cards = Array.isArray(D.cards) ? D.cards : [];
+    if (!blank(D.title)) $("title").textContent = clean(D.title);
+    const meta = [];
+    if (!blank(D.generated)) meta.push(`Generated ${esc(dateTxt(D.generated))}`);
+    if (isNum(T.fx_usd_thb)) meta.push(`FX ${esc(new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(T.fx_usd_thb))} THB/USD${blank(T.fx_note) ? "" : " (" + t(T.fx_note) + ")"}`);
+    $("meta").innerHTML = meta.map((m) => `<span>${m}</span>`).join("");
+    if (!blank(T.payout_rule)) {
+      const first = clean(T.payout_rule).split(/(?<=[.;])\s+/)[0];
+      $("rule").textContent = first; $("rule").title = clean(T.payout_rule); $("rule").hidden = false;
+    }
+
+    // Summary cards
+    const ev = T.ev_case || {}, call = T.call_case || {}, ex = T.call_case_ex_P7 || {};
+    const p7 = cards.find((c) => c.id === "P7");
+    const p7Name = p7 ? shortName(p7.card) : "the dominant card";
+    $("summary").innerHTML = `
+      <div class="sum">
+        <p class="k">Total cost</p>
+        <p class="v num">${usd(T.cost_all_usd)}</p>
+        <p class="thb num">${thb(T.cost_all_thb)}</p>
+        <p class="lbl">all ${cards.length} cards, every cost line in the totals</p>
+      </div>
+      <div class="sum">
+        <p class="k">Expected P&amp;L</p>
+        <p class="v num ${tone(ev.ev_pnl_usd)}">${sUsd(ev.ev_pnl_usd)}</p>
+        <p class="thb num ${tone(ev.ev_pnl_thb)}">${sThb(ev.ev_pnl_thb)}</p>
+        <p class="lbl">EV P&amp;L — probability-weighted, study rates, not a haircut${Array.isArray(ev.cards) ? ` · ${ev.cards.length} card${ev.cards.length === 1 ? "" : "s"} with EV` : ""}</p>
+        <div class="small">
+          <div><span>P&amp;L at our call</span><b class="num ${tone(call.pnl_usd)}">${sUsd(call.pnl_usd)}${isNum(call.pnl_thb) ? ` · ${sThb(call.pnl_thb)}` : ""}</b></div>
+          <div><span>At our call, without ${esc(p7Name)}</span><b class="num ${tone(ex.pnl_usd)}">${sUsd(ex.pnl_usd)}${isNum(ex.pnl_thb) ? ` · ${sThb(ex.pnl_thb)}` : ""}</b></div>
+        </div>
+      </div>
+      <div class="sum">
+        <p class="k">Cards in play</p>
+        <p class="v num">${cards.length}</p>
+        <p class="lbl">in play</p>
+      </div>`;
+
+    // Card list
+    $("list").innerHTML = `
+      <div class="lhead" aria-hidden="true"><span>Card</span><span>Plan</span><span>Our call</span><span class="r">Cost</span><span class="r">P&amp;L at call</span><span class="r">EV</span><span></span></div>
+      ${cards.map(cardItem).join("")}
+      <div class="totals">
+        <span class="t-label">Totals</span><span class="t-gap"></span><span class="t-gap"></span>
+        <span class="r num"><span class="ml">Cost</span>${usd(T.cost_all_usd)}<span class="sub2">${thb(T.cost_all_thb)}</span></span>
+        <span class="r num ${tone(call.pnl_usd)}"><span class="ml">P&amp;L at call</span>${sUsd(call.pnl_usd)}<span class="sub2">${sThb(call.pnl_thb)}</span></span>
+        <span class="r num ${tone(ev.ev_pnl_usd)}"><span class="ml">EV</span>${sUsd(ev.ev_pnl_usd)}<span class="sub2">${sThb(ev.ev_pnl_thb)}</span></span>
+        <span class="t-gap"></span>
+      </div>`;
+
+    renderSold(D);
+    renderShip(D);
+    renderFilters(cards);
+
+    const notes = (Array.isArray(D.notes) ? D.notes : []).filter((n) => !blank(n));
+    $("notes").innerHTML = notes.map((n) => `<li>${t(n)}</li>`).join("");
+    $("notes-sec").hidden = !notes.length;
+  }
+
+  function realResult(c) {
+    if (blank(c.real_result)) return "";
+    const rr = clean(c.real_result).trim();
+    const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9.]+/g, " ").trim();
+    const callTxt = norm(c.call_outcome || c.expected_grade);
+    const match = callTxt && (norm(rr).includes(callTxt) || callTxt.includes(norm(rr)));
+    return `<span class="rr">${esc(rr)} <span aria-label="${match ? "matches our call" : "differs from our call"}" title="${match ? "matches our call" : "differs from our call"}">${match ? "✓" : "✕"}</span></span>`;
+  }
+
+  function cardItem(c, i) {
+    const evObj = c.ev || {};
+    const evTxt = isNum(evObj.ev_pnl_usd)
+      ? `<span class="${tone(evObj.ev_pnl_usd)}">${sUsd(evObj.ev_pnl_usd)}</span><span class="sub2">${sThb(evObj.ev_pnl_thb)}</span>`
+      : `<span class="sub2" style="font-size:.88rem">not computed</span>`;
+    const callPnl = isNum(c.call_pnl_usd) ? `<span class="${tone(c.call_pnl_usd)}">${sUsd(c.call_pnl_usd)}</span>` : `<span class="sub2" style="font-size:.88rem">unknown</span>`;
+    const id = "card-" + i;
+    return `<div class="item" data-i="${i}">
+      <button type="button" class="row-btn" aria-expanded="false" aria-controls="${id}">
+        <span class="c-name"><span class="name">${esc(shortName(c.card))}</span>${realResult(c) ? `<br>${realResult(c)}` : ""}</span>
+        <span class="c-plan plan">${t(c.plan)}</span>
+        <span class="c-call call"><span class="ml">Our call</span>${t(c.call_outcome || c.expected_grade || "—")}</span>
+        <span class="c-cost r num"><span class="ml">Cost</span>${usd(c.cost_total_usd)}<span class="sub2">${thb(c.cost_total_thb)}</span></span>
+        <span class="c-pnl r num"><span class="ml">P&amp;L at call</span>${callPnl}</span>
+        <span class="c-ev r num"><span class="ml">EV</span>${evTxt}</span>
+        <span class="c-cue"><span class="cue">${cue}</span></span>
+      </button>
+      ${rowShip(c)}
+      ${lsStrip(c)}
+      ${altHistory(c)}
+      <div class="panel-wrap" id="${id}" role="region" aria-label="${esc(shortName(c.card))} details"><div class="panel-inner"><div class="panel"></div></div></div>
+    </div>`;
+  }
+
+  // ---------- sold ----------
+  // Figures are shown exactly as given in the data; nothing is recomputed here.
+  const firstNum = (...v) => v.find(isNum);
+  const obj = (v) => v && typeof v === "object" ? v : {};
+  const isAlt = (s) => /\balt\b/i.test(String(obj(s).platform || ""));
+  function soldFig(s) {
+    const sale = obj(s.sale), pay = obj(s.payout), real = obj(s.realized);
+    return {
+      sale, pay,
+      saleUsd: firstNum(sale.shown_sold_usd, sale.shown_sold, sale.sold_usd, sale.price_usd, sale.price),
+      payUsd: firstNum(pay.payout_usd, pay.usd, pay.net_usd, pay.amount_usd),
+      payThb: firstNum(pay.payout_thb, pay.thb, pay.net_thb),
+      pnlUsd: firstNum(s.realized_pnl_usd, real.pnl_usd, s.pnl_usd),
+      pnlThb: firstNum(s.realized_pnl_thb, real.pnl_thb, s.pnl_thb),
+    };
+  }
+  function altLine(sale) {
+    if (!isAlt(sale)) return "";
+    const u = safeUrl(sale.url);
+    return u ? `<a class="alt-link" href="${esc(u)}" target="_blank" rel="noopener">View on Alt</a>` : `<span class="alt-pending">Alt link pending</span>`;
+  }
+  function saleTxt(sale, usdV) {
+    const bits = [dateTxt(sale.date), sale.platform].filter((b) => !blank(b)).map(t);
+    const txt = `${isNum(usdV) ? usd(usdV) : "sale price unknown"}${bits.length ? ` (${bits.join(", ")})` : ""}`;
+    // Alt sales get their own "View on Alt" link; other platforms link the sale text when url is real.
+    return isAlt(sale) ? txt : compLink(sale, txt);
+  }
+  function soldItem(s, i) {
+    const F = soldFig(s), id = "sold-" + i, nm = shortName(s.card || s.name || "");
+    const estimate = String(F.pay.kind || "").toLowerCase() === "estimate" ? chip("ESTIMATE") : "";
+    const alt = altLine(F.sale);
+    return `<div class="item" data-i="${i}">
+      <button type="button" class="row-btn srow" aria-expanded="false" aria-controls="${id}">
+        <span class="c-name"><span class="name">${esc(nm)}</span>${blank(F.sale.grade_sold) ? "" : `<span class="sub2">Sold as ${t(F.sale.grade_sold)}</span>`}</span>
+        <span class="c-sale r num"><span class="ml">Sale</span>${saleTxtPlain(F.sale, F.saleUsd)}</span>
+        <span class="c-pay r num"><span class="ml">Payout</span>${usd(F.payUsd)}${estimate}<span class="sub2">${thb(F.payThb)}</span></span>
+        <span class="c-cost r num"><span class="ml">Cost</span>${usd(s.cost_total_usd)}<span class="sub2">${thb(s.cost_total_thb)}</span></span>
+        <span class="c-pnl r num"><span class="ml">Realized P&amp;L</span><span class="${tone(F.pnlUsd)}">${sUsd(F.pnlUsd)}</span><span class="sub2 ${tone(F.pnlThb)}">${sThb(F.pnlThb)}</span></span>
+        <span class="c-cue"><span class="cue">${cue}</span></span>
+      </button>
+      ${alt ? `<div class="row-ls"><span class="ml-ls">Alt sold</span>${alt}</div>` : ""}
+      ${rowShip(s)}
+      <div class="panel-wrap" id="${id}" role="region" aria-label="${esc(nm)} details"><div class="panel-inner"><div class="panel"></div></div></div>
+    </div>`;
+  }
+  // Inside the row button: text only (no nested links); the link sits in the strip and panel.
+  function saleTxtPlain(sale, usdV) {
+    const bits = [dateTxt(sale.date), sale.platform].filter((b) => !blank(b)).map(t);
+    return `${isNum(usdV) ? usd(usdV) : "unknown"}${bits.length ? `<span class="sub2">${bits.join(" · ")}</span>` : ""}`;
+  }
+  function soldPanel(s) {
+    const F = soldFig(s), ep = obj(F.pay.epicardz);
+    const kv = [];
+    if (!blank(F.sale.grade_sold)) kv.push(["Grade sold", t(F.sale.grade_sold)]);
+    kv.push(["Sale", saleTxt(F.sale, F.saleUsd)]);
+    const alt = altLine(F.sale);
+    if (alt) kv.push(["Alt sold", alt]);
+    kv.push(["Payout", `${usd(F.payUsd)}${isNum(F.payThb) ? ` · ${thb(F.payThb)}` : ""}${String(F.pay.kind || "").toLowerCase() === "estimate" ? chip("ESTIMATE") : ""}`]);
+    if (!blank(F.pay.source)) kv.push(["Payout source", t(F.pay.source)]);
+    if (!blank(ep.rate_label)) kv.push(["Epicardz rate", t(ep.rate_label)]);
+    kv.push(["Realized P&amp;L", `<span class="${tone(F.pnlUsd)}">${sUsd(F.pnlUsd)}</span>${isNum(F.pnlThb) ? ` · <span class="${tone(F.pnlThb)}">${sThb(F.pnlThb)}</span>` : ""}`]);
+    if (!blank(s.real_result)) kv.push(["Real result", t(s.real_result)]);
+    const outs = (Array.isArray(s.outcomes) ? s.outcomes : []).map((o) => outcome(o, false)).join("");
+    return `
+      <div>
+        <p class="full">${t(s.card || s.name)}</p>
+        <dl class="sold-kv" style="margin-top:.6rem">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      </div>
+      <div><h3>Cost breakdown</h3>${costLines(s.cost_lines, s.cost_total_usd, s.cost_total_thb)}</div>
+      ${shipPanel(s)}
+      ${Array.isArray(s.last_solds) ? `<div><h3>Last sold</h3>${lsPanel(s)}</div>` : ""}
+      <div><h3>Outcomes we expected</h3><div class="outs">${outs || `<p class="full">No outcomes recorded.</p>`}</div></div>`;
+  }
+  function renderSold(D) {
+    const sold = (Array.isArray(D.sold) ? D.sold : []).filter((s) => s && typeof s === "object");
+    const n = isNum(obj(obj(D.totals).sold).count) ? D.totals.sold.count : sold.length;
+    $("sold-sub").textContent = `${n} sold. Closed sales, not counted in the in-play totals above.`;
+    $("sold").innerHTML = sold.length
+      ? `<div class="lhead" aria-hidden="true"><span>Card</span><span class="r">Sale</span><span class="r">Payout</span><span class="r">Cost</span><span class="r">Realized P&amp;L</span><span></span></div>${sold.map(soldItem).join("")}`
+      : `<p class="empty">No sold cards yet.</p>`;
+  }
+
+  // ---------- expanded panel ----------
+  function costLines(lines, totalUsd, totalThb) {
+    const L = Array.isArray(lines) ? lines : [];
+    if (!L.length && !isNum(totalUsd)) return `<p class="full">No cost lines.</p>`;
+    return `<ul class="lines">${L.map((l) => {
+      const out = l.in_total === false;
+      const thbV = isNum(l.thb) ? l.thb : isNum(l.usd_thb) ? l.usd_thb : isNum(l.cost_thb) ? l.cost_thb : null;
+      return `<li class="${out ? "excl" : ""}">
+        <span class="it">${t(l.item || l.line)}${out ? `<span class="nit">not in total</span>` : ""}${flagChips(l.basis, l.item, l.flag)}</span>
+        <span class="amt num">${usd(l.usd)}${thbV != null ? `<span class="sub2">${thb(thbV)}</span>` : ""}</span>
+        ${blank(l.basis) ? "" : `<span class="basis">${t(l.basis)}</span>`}
+      </li>`;
+    }).join("")}
+      <li class="tot"><span class="it">Total</span><span class="amt num">${usd(totalUsd)}${isNum(totalThb) ? `<span class="sub2">${thb(totalThb)}</span>` : ""}</span></li></ul>`;
+  }
+
+  function outcome(o, base) {
+    if (!o) return "";
+    const pay = o.payout && typeof o.payout === "object" ? o.payout : null;
+    const meta = [];
+    if (isNum(o.probability)) meta.push(`<span><b>Chance</b>${pct(o.probability)}</span>`);
+    meta.push(`<span><b>Sale</b>${isNum(o.sale_usd) ? usd(o.sale_usd) : "unknown"}</span>`);
+    if (pay && !blank(pay.rate_label)) meta.push(`<span><b>Payout</b>${t(pay.rate_label)}</span>`);
+    const net = isNum(o.net_usd) ? o.net_usd : pay && isNum(pay.payout_usd) ? pay.payout_usd : null;
+    meta.push(`<span><b>Net</b>${isNum(net) ? usd(net) : "unknown"}</span>`);
+    return `<div class="out ${base ? "base" : ""}">
+      <span class="o">${base ? "Sell as is, no grading" : t(o.outcome)}${chip(o.flag)}</span>
+      <span class="p num ${tone(o.pnl_usd)}">${isNum(o.pnl_usd) ? sUsd(o.pnl_usd) : `<span style="color:var(--muted);font-weight:600">P&amp;L unknown</span>`}${isNum(o.pnl_thb) ? `<small>${sThb(o.pnl_thb)}</small>` : ""}</span>
+      <span class="meta num">${meta.join("")}</span>
+      ${base && !blank(o.outcome) ? `<span class="note">${t(o.outcome)}</span>` : ""}
+      ${blank(o.note) ? "" : `<span class="note">${t(o.note)}</span>`}
+    </div>`;
+  }
+
+  function evBlock(ev) {
+    if (!ev) return "";
+    const has = isNum(ev.ev_pnl_usd);
+    const r = ev.rates && typeof ev.rates === "object" ? ev.rates : null;
+    const rates = r ? [["10+", r.p10plus], ["9.5", r.p95], ["9", r.p9]].filter(([, v]) => isNum(v)).map(([k, v]) => `${k} ${pct(v)}`).join(" · ") : "";
+    return `<div class="ev">
+      ${blank(ev.label) ? "" : `<p style="font-weight:600">${t(ev.label)}</p>`}
+      ${has ? `<p class="big num ${tone(ev.ev_pnl_usd)}">EV P&amp;L ${sUsd(ev.ev_pnl_usd)}${isNum(ev.ev_pnl_thb) ? ` <span style="font-size:.9rem">· ${sThb(ev.ev_pnl_thb)}</span>` : ""}</p>
+             ${isNum(ev.ev_net_usd) ? `<p class="num">EV net ${usd(ev.ev_net_usd)}</p>` : ""}
+             ${rates ? `<p class="full">Rates: ${esc(rates)}${r && !blank(r.basis) ? " — " + t(r.basis) : ""}</p>` : ""}`
+          : `<p>${blank(ev.breakeven_text) ? "EV not computed." : t(ev.breakeven_text)}</p>`}
+    </div>`;
+  }
+
+  // Sold comp link: only when the payload gives a real http(s) URL; otherwise plain text.
+  // PriceCharting is never an href.
+  const safeUrl = (u) => {
+    if (typeof u !== "string") return null;
+    const s = u.trim();
+    if (!/^https?:\/\//i.test(s)) return null;
+    try { if (/(^|\.)pricecharting\.com$/i.test(new URL(s).hostname)) return null; } catch { return null; }
+    return s;
+  };
+  const compUrl = (x) => x ? safeUrl(x.url) : null;
+  const compLink = (x, html) => { const u = compUrl(x); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${html}</a>` : html; };
+
+  function comps(cmp) {
+    const entries = cmp && typeof cmp === "object" ? Object.entries(cmp) : [];
+    if (!entries.length) return `<p class="full">No last solds recorded.</p>`;
+    return `<div class="comps">${entries.map(([key, g]) => {
+      g = g || {};
+      const grade = g.grade || key.replace(/-/g, " ");
+      let sales = Array.isArray(g.sales) ? g.sales.slice() : [];
+      if (!sales.length) { if (g.last) sales.push(g.last); if (Array.isArray(g.other)) sales.push(...g.other); }
+      sales = sales.filter((s) => s && (isNum(s.price) || !blank(s.date)))
+        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      const last = g.last || sales[0] || null;
+      const noRecent = isNum(g.n_30d) ? g.n_30d === 0 : (last && isNum(last.age_days) ? last.age_days > 30 : false);
+      const old = (last && last.old_comp === true) || noRecent;
+      const stat = [];
+      if (isNum(g.n_30d)) stat.push(`${g.n_30d} sale${g.n_30d === 1 ? "" : "s"} in 30 days`);
+      if (isNum(g.median_30d)) stat.push(`median ${usd(g.median_30d)}`);
+      if (isNum(g.low_30d) && isNum(g.high_30d)) stat.push(`range ${usd(g.low_30d)}–${usd(g.high_30d)}`);
+      const guide = isNum(g.guide_usd) ? `<p class="stat">${blank(g.status) ? "" : t(g.status) + " · "}Guide ${usd(g.guide_usd)}${blank(g.guide_date) ? "" : " (" + esc(dateTxt(g.guide_date)) + ")"}${chip("GUIDE")}</p>`
+        : (!blank(g.status) ? `<p class="stat">${t(g.status)}</p>` : "");
+      return `<div class="grade">
+        <div class="gh"><span>${t(grade)}${old ? chip("OLD COMP") : ""}</span></div>
+        ${stat.length ? `<p class="stat num">${stat.join(" · ")}</p>` : ""}${guide}
+        ${sales.length ? `<ul class="sales">${sales.map((s) => `<li class="num"><span class="d">${compLink(s, esc(dateTxt(s.date)))}</span><span class="vn">${t(s.venue)}${isNum(s.age_days) ? ` · ${s.age_days} d ago` : ""}</span><span class="pr">${compLink(s, usd(s.price))}</span></li>`).join("")}</ul>` : ""}
+      </div>`;
+    }).join("")}</div>`;
+  }
+
+  // ---------- last solds: [{grade, text, url, price, date, venue, old_comp, flag, age_days}] ----------
+  const LS_FLAGS = ["OLD COMP", "ESTIMATE", "GUIDE", "PROXY"];
+  function lsChips(x) {
+    const seen = new Set();
+    if (x.old_comp === true) seen.add("OLD COMP");
+    const f = String(x.flag || "").toUpperCase().replace(/[_-]+/g, " ");
+    for (const k of LS_FLAGS) if (f.includes(k) || (k === "ESTIMATE" && /\bESTIMATED\b/.test(f))) seen.add(k);
+    return [...seen].map(chip).join("");
+  }
+  function lsText(x) {
+    if (!blank(x.text)) return t(x.text);
+    if (!isNum(x.price)) return "";
+    const bits = [x.venue, dateTxt(x.date)].filter((b) => !blank(b)).map(t);
+    return `${usd(x.price)}${bits.length ? ` (${bits.join(", ")})` : ""}`;
+  }
+  function lsOne(x) {
+    if (!x || typeof x !== "object") return "";
+    const txt = lsText(x);
+    const g = blank(x.grade) ? "" : `<span class="ls-g">${t(x.grade)}</span>`;
+    // Always plain text: last_solds[].url is never an href (see the Alt sold history box instead).
+    const body = txt ? `<span class="ls-txt num">${txt}</span>` : `<span class="ls-none">none on record</span>`;
+    return `<span class="ls">${g}${body}${lsChips(x)}</span>`;
+  }
+  const lsArr = (c) => (Array.isArray(c.last_solds) ? c.last_solds : []).filter((x) => x && typeof x === "object");
+  function lsStrip(c) {
+    const L = lsArr(c);
+    return `<div class="row-ls"><span class="ml-ls">Last sold</span>${L.length ? L.map(lsOne).join("") : `<span class="ls-none">none on record</span>`}</div>`;
+  }
+  function lsPanel(c) {
+    const L = lsArr(c);
+    return L.length ? `<ul class="ls-list">${L.map((x) => `<li>${lsOne(x)}</li>`).join("")}</ul>` : `<p class="full">None on record.</p>`;
+  }
+
+  // ---------- Alt sold history box (like the Cards tab history-btn) ----------
+  // alt_history = { label, url, grade, grades: [{grade, url}] }; href only for a confirmed url.
+  function histBtn(label, url) {
+    const u = safeUrl(url);
+    return u ? `<a class="history-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+             : `<span class="history-btn is-off">${label}</span>`;
+  }
+  function altHistory(c) {
+    const ah = c.alt_history && typeof c.alt_history === "object" ? c.alt_history : null;
+    if (!ah) return "";
+    const label = t(blank(ah.label) ? "Alt sold history" : ah.label);
+    const graded = (Array.isArray(ah.grades) ? ah.grades : []).filter((g) => g && safeUrl(g.url));
+    const btns = graded.length > 1
+      ? graded.map((g) => histBtn(`${label}${blank(g.grade) ? "" : ` · ${t(g.grade)}`}`, g.url)).join("")
+      : histBtn(`${label}${blank(ah.grade) ? "" : ` · ${t(ah.grade)}`}`, ah.url);
+    return `<div class="card-actions">${btns}</div>`;
+  }
+
+  // ---------- shipping (static data from CT; the page only links to the given track_url) ----------
+  const ST_KNOWN = new Set(["awaiting_tracking", "unchecked", "label_created", "in_transit", "out_for_delivery", "delivered", "exception"]);
+  const IN_TRANSIT = new Set(["in_transit", "out_for_delivery", "label_created", "exception", "unchecked"]);
+  const STAGES_DEFAULT = ["Bought", "Shipped to SMC", "At SMC", "At grader", "Shipped back", "Delivered to Frank"];
+  const ictF = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Bangkok" });
+  const ict = (s) => {
+    if (blank(s)) return "";
+    const d = new Date(s); if (isNaN(d)) return t(s);
+    const p = Object.fromEntries(ictF.formatToParts(d).map((x) => [x.type, x.value]));
+    return `${esc(p.day)} ${esc(p.month)}, ${esc(p.hour)}:${esc(p.minute)} ICT`;
+  };
+  const shipDay = (s) => {
+    if (blank(s)) return "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(s))) return t(s);
+    return esc(new Date(s + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }));
+  };
+  const shipOf = (c) => c && c.shipping && typeof c.shipping === "object" ? c.shipping : null;
+  const curLeg = (c) => { const s = shipOf(c); return s && s.current && typeof s.current === "object" ? s.current : null; };
+  const stCls = (st) => "st-" + (ST_KNOWN.has(st) ? st : "other");
+  function stPill(leg) {
+    const label = t(blank(leg.status_label) ? (leg.status || "Status unknown") : leg.status_label);
+    const u = safeUrl(leg.track_url);
+    return u ? `<a class="st ${stCls(leg.status)}" href="${esc(u)}" target="_blank" rel="noopener">${label}</a>`
+             : `<span class="st ${stCls(leg.status)}">${label}</span>`;
+  }
+  const checkedTxt = (leg) => blank(leg.checked_at) ? "not checked yet" : `checked ${ict(leg.checked_at)}`;
+  function carrierChip(name) {
+    if (blank(name)) return "";
+    const n = String(name).toLowerCase(), cls = /fedex/.test(n) ? "fedex" : /\bups\b/.test(n) ? "ups" : /usps/.test(n) ? "usps" : "";
+    return `<span class="carrier ${cls}">${t(name)}</span>`;
+  }
+  // Tracking numbers are shown as given (they are not cert numbers); linked only to the given track_url.
+  function trkHtml(leg) {
+    if (blank(leg.tracking)) return "";
+    const u = safeUrl(leg.track_url);
+    return u ? `<a class="trk" href="${esc(u)}" target="_blank" rel="noopener">${esc(leg.tracking)}</a>` : `<span class="trk">${esc(leg.tracking)}</span>`;
+  }
+  const inferred = (x) => x && x.card_link === "inferred" ? chip("INFERRED") : "";
+  function cardNameById(id) {
+    const all = [...(Array.isArray(state.cards) ? state.cards : []), ...(Array.isArray(state.sold) ? state.sold : [])];
+    const c = all.find((x) => x && x.id === id);
+    return c ? esc(shortName(c.card || c.name || id)) : t(id);
+  }
+  function rowShip(c) {
+    const cur = curLeg(c); if (!cur) return "";
+    return `<div class="row-ship"><span class="ml-ls">Shipping</span>${stPill(cur)}<span class="chk">${checkedTxt(cur)}</span></div>`;
+  }
+  function stepBar(sh) {
+    const meta = obj(state && state.shipping_meta);
+    const names = STAGES_DEFAULT.map((d, i) => {
+      const s = Array.isArray(meta.stages) ? meta.stages[i] : null;
+      return typeof s === "string" && !blank(s) ? s : (s && typeof s === "object" && !blank(s.label) ? s.label : d);
+    });
+    const stage = Number.isInteger(sh.stage) && sh.stage >= 0 && sh.stage <= 5 ? sh.stage : null;
+    const lis = names.map((n, i) => {
+      const cls = stage === null ? "" : i < stage ? "done" : i === stage ? "cur" : "";
+      return `<li class="${cls}"${i === stage ? ` aria-current="step"` : ""}><span class="dot" aria-hidden="true"></span><span class="sl">${t(n)}</span></li>`;
+    }).join("");
+    const now = stage === null
+      ? `<p class="stage-note">${t(blank(sh.stage_note) ? "Stage not confirmed yet." : sh.stage_note)}</p>`
+      : `<p class="stage-now">${t(blank(sh.stage_label) ? names[stage] : sh.stage_label)}</p>${blank(sh.stage_note) ? "" : `<p class="stage-note">${t(sh.stage_note)}</p>`}`;
+    return `<ol class="steps" aria-label="Shipping stage">${lis}</ol>${now}`;
+  }
+  function legLine(leg) {
+    const bits = [`<b>${t(leg.leg || "Leg")}</b>`, carrierChip(leg.carrier), trkHtml(leg), stPill(leg)];
+    if (!blank(leg.ship_date)) bits.push(`<span class="chk">shipped ${shipDay(leg.ship_date)}</span>`);
+    return `<li>${bits.filter(Boolean).join("")}${inferred(leg)}</li>`;
+  }
+  function shipPanel(c) {
+    const sh = shipOf(c); if (!sh) return "";
+    const cur = curLeg(c);
+    const hist = (Array.isArray(sh.history) ? sh.history : []).filter((l) => l && typeof l === "object");
+    let curHtml = `<p class="full">No active shipment.</p>`;
+    if (cur) {
+      const kv = [["Leg", `${t(cur.leg)}${inferred(cur)}`]];
+      if (!blank(cur.carrier)) kv.push(["Carrier", `${carrierChip(cur.carrier)}${blank(cur.service) ? "" : ` <span class="chk">${t(cur.service)}</span>`}`]);
+      if (!blank(cur.tracking)) kv.push(["Tracking", trkHtml(cur)]);
+      if (!blank(cur.ship_date)) kv.push(["Shipped", shipDay(cur.ship_date)]);
+      kv.push(["Status", stPill(cur)]);
+      if (!blank(cur.status_text) || !blank(cur.status_time)) kv.push(["Carrier update", `${t(cur.status_text)}${blank(cur.status_time) ? "" : `${blank(cur.status_text) ? "" : " · "}${ict(cur.status_time)}`}`]);
+      kv.push(["Checked", blank(cur.checked_at) ? "not checked yet" : ict(cur.checked_at)]);
+      const shared = Array.isArray(cur.shared_with) ? cur.shared_with.filter((x) => !blank(x)) : [];
+      if (shared.length) kv.push(["Same parcel as", shared.map(cardNameById).join(", ")]);
+      curHtml = `<dl class="kv">${kv.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+    }
+    return `<div><h3>Shipping</h3>${stepBar(sh)}<div style="margin-top:.8rem">${curHtml}</div>
+      ${hist.length ? `<h3 style="font-size:.95rem;margin-top:1rem">Shipping history</h3><ul class="legs">${hist.map(legLine).join("")}</ul>` : ""}</div>`;
+  }
+  function renderShip(D) {
+    const meta = obj(D.shipping_meta), counts = obj(meta.overview_counts);
+    const parcels = (Array.isArray(D.parcels) ? D.parcels : []).filter((p) => p && typeof p === "object");
+    if (!D.shipping_meta && !parcels.length) { $("ship").hidden = true; return; }
+    const C = [["in_transit", "In transit", "st-in_transit"], ["at_smc", "At ShipMyCards", "st-label_created"], ["at_grader", "At grader", "st-unchecked"], ["delivered", "Delivered", "st-delivered"], ["awaiting_tracking", "Awaiting tracking", "st-awaiting_tracking"]];
+    if (isNum(counts.other) && counts.other > 0) C.push(["other", "Other", "st-other"]);
+    const lines = parcels.map((p) => `<li class="parcel">
+        <span class="pl">
+          <span class="leg">${t(p.leg || "Parcel")}${inferred(p)}</span>
+          <span>${carrierChip(p.carrier)} ${trkHtml(p)}${blank(p.ship_date) ? "" : ` <span class="chk">· shipped ${shipDay(p.ship_date)}</span>`}</span>
+          <span class="cards">${(Array.isArray(p.card_names) ? p.card_names : []).filter((n) => !blank(n)).map((n) => t(n)).join(", ")}</span>
+        </span>
+        <span class="st-wrap">${stPill(p)}<span class="chk">${checkedTxt(p)}</span></span>
+      </li>`).join("");
+    $("ship").innerHTML = `<h2 id="ship-h">Shipments</h2>
+      <ul class="counts" aria-label="Cards by shipping status">${C.map(([k, l, cls]) => `<li class="${cls}">${esc(l)} <b class="num">${isNum(counts[k]) ? counts[k] : "—"}</b></li>`).join("")}</ul>
+      ${parcels.length ? `<ul class="parcels">${lines}</ul>` : `<p class="full">No active parcels.</p>`}
+      <p class="ship-foot">${blank(meta.last_checked_at) ? "Shipping not checked yet" : `Shipping checked ${ict(meta.last_checked_at)}`}${blank(meta.overview_note) ? "" : ` · ${t(meta.overview_note)}`}</p>`;
+    $("ship").hidden = false;
+  }
+  // "In transit" filter for the Cards list (in-play totals row hides while filtered).
+  const isInTransit = (c) => { const l = curLeg(c); return !!l && IN_TRANSIT.has(l.status); };
+  function renderFilters(cards) {
+    const n = cards.filter(isInTransit).length;
+    $("filters").innerHTML = `<button type="button" class="fchip" data-f="all" aria-pressed="true">All ${cards.length}</button><button type="button" class="fchip" data-f="transit" aria-pressed="false">In transit ${n}</button>`;
+    $("filters").hidden = false;
+  }
+  function applyFilter(f) {
+    $("filters").querySelectorAll(".fchip").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+    const on = f === "transit";
+    $("list").classList.toggle("filtered", on);
+    $("list").querySelectorAll(".item").forEach((it) => it.classList.toggle("f-hide", on && !isInTransit(state.cards[Number(it.dataset.i)])));
+    let e = $("f-empty");
+    if (on && !state.cards.some(isInTransit)) { if (!e) { e = document.createElement("p"); e.id = "f-empty"; e.className = "empty"; e.textContent = "No cards in transit."; $("list").appendChild(e); } }
+    else if (e) e.remove();
+  }
+  $("filters").addEventListener("click", (ev) => { const b = ev.target.closest(".fchip"); if (b && state) applyFilter(b.dataset.f); });
+
+  function panelHtml(c) {
+    const kv = [];
+    if (!blank(c.status)) kv.push(["Status / location", t(c.status)]);
+    if (!blank(c.expected_grade)) kv.push(["Expected grade", t(c.expected_grade)]);
+    if (!blank(c.psa_equivalent)) kv.push(["PSA equivalent", t(c.psa_equivalent)]);
+    if (!blank(c.plan)) kv.push(["Plan", t(c.plan)]);
+    const outs = (Array.isArray(c.outcomes) ? c.outcomes : []).map((o) => outcome(o, false)).join("");
+    const asIs = c.as_is && typeof c.as_is === "object" ? outcome(c.as_is, true) : "";
+    const pi = c.psa_instead && typeof c.psa_instead === "object" ? c.psa_instead : null;
+    const bePsa = pi && isNum(pi.breakeven_p_psa10) ? `<p class="full">Break-even PSA 10 chance: ${pct(pi.breakeven_p_psa10)}</p>` : "";
+    return `
+      <div>
+        <p class="full">${t(c.card)}</p>
+        <dl class="kv" style="margin-top:.6rem">${kv.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>
+      </div>
+      <div><h3>Cost breakdown</h3>${costLines(c.cost_lines, c.cost_total_usd, c.cost_total_thb)}</div>
+      <div><h3>Outcomes</h3><div class="outs">${outs || `<p class="full">No outcomes recorded.</p>`}${asIs}</div></div>
+      <div><h3>${!isNum((c.ev || {}).ev_pnl_usd) && !blank((c.ev || {}).breakeven_text) ? "Break-even" : "Expected value"}</h3>${evBlock(c.ev)}</div>
+      ${pi ? `<div class="tagnote">
+        <h3>TAG 10 is not a PSA 10</h3>
+        <p>This card is a TAG submission unless Frank decides otherwise.${blank(c.psa_equivalent) ? "" : " " + t(c.psa_equivalent)}</p>
+        ${blank(pi.note) ? "" : `<p>${t(pi.note)}</p>`}
+        <h3 style="font-size:.95rem;margin-top:.8rem">If sent to PSA instead: cost</h3>${costLines(pi.cost_lines, pi.cost_total_usd, pi.cost_total_thb)}
+        <h3 style="font-size:.95rem;margin-top:.9rem">If sent to PSA instead: outcomes</h3>
+        <div class="outs">${(Array.isArray(pi.outcomes) ? pi.outcomes : []).map((o) => outcome(o, false)).join("") || `<p class="full">None recorded.</p>`}</div>
+        ${bePsa}
+      </div>` : ""}
+      ${shipPanel(c)}
+      <div><h3>Last sold</h3>${lsPanel(c)}</div>
+      ${c.comps && typeof c.comps === "object" && Object.keys(c.comps).length ? `<div><h3>Sold comps by grade</h3>${comps(c.comps)}</div>` : ""}
+      <div><h3>Real result</h3><p class="realres">${blank(c.real_result) ? `<span class="slot">&nbsp;</span> <span>to be filled in</span>` : `${esc(clean(c.real_result))} · our call ${t(c.call_outcome || c.expected_grade)}`}</p></div>`;
+  }
+
+  // Accordion: one open at a time; panel built on first open.
+  const accordion = (box, build) => box.addEventListener("click", (ev) => {
+    const btn = ev.target.closest(".row-btn"); if (!btn || !state) return;
+    const item = btn.closest(".item"), open = item.classList.contains("open");
+    box.querySelectorAll(".item.open").forEach((x) => { x.classList.remove("open"); x.querySelector(".row-btn").setAttribute("aria-expanded", "false"); });
+    if (!open) {
+      const panel = item.querySelector(".panel");
+      if (!panel.dataset.built) { panel.innerHTML = build(Number(item.dataset.i)); panel.dataset.built = "1"; }
+      item.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+      setTimeout(() => { const r = item.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.6) item.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    }
+  });
+  accordion($("list"), (i) => panelHtml(state.cards[i]));
+  accordion($("sold"), (i) => soldPanel(state.sold.filter((s) => s && typeof s === "object")[i]));
+
+  // ---------- lock / unlock ----------
+  let busy = false;
+  function setBusy(on, text) { busy = on; $("unlock-btn").disabled = on; $("pw").disabled = on; $("busy").hidden = !on; if (text) $("busy-text").textContent = text; }
+  function showError(msg) { $("err").textContent = msg; $("err").hidden = !msg; }
+  function showUnlocked(D) {
+    render(D);
+    $("lock-view").hidden = true; $("app").hidden = false; $("lock-btn").hidden = false; $("mask-btn").hidden = false; touch();
+    requestAnimationFrame(() => requestAnimationFrame(() => $("app").classList.add("shown")));
+  }
+  function lock(auto) {
+    clearTimeout(idleTimer); idleTimer = null; maskedBeforeHide = null; setMasked(false); $("mask-btn").hidden = true;
+    ss.clear(); try { sessionStorage.removeItem(ACT_KEY); } catch { /* ignore */ } state = null;
+    $("app").classList.remove("shown"); $("app").hidden = true; $("lock-btn").hidden = true; $("lock-view").hidden = false;
+    for (const id of ["summary", "list", "sold", "notes", "ship", "filters"]) $(id).textContent = "";
+    $("ship").hidden = true; $("filters").hidden = true; $("list").classList.remove("filtered");
+    $("notes-sec").hidden = true; $("rule").hidden = true; $("rule").textContent = "";
+    $("title").textContent = "Owned cards tracker"; $("meta").textContent = "Private. Unlock with the Money password to view.";
+    $("pw").value = ""; showError(""); if (auto !== true) $("pw").focus();
+  }
+  async function unlock(password) {
+    if (!window.crypto || !crypto.subtle) { showError("This page needs a secure (https) connection to decrypt."); return; }
+    setBusy(true, "Deriving key… (this takes a second)"); showError("");
+    try {
+      const enc = await fetchEnc();
+      const key = await deriveKey(enc, password);
+      setBusy(true, "Decrypting…");
+      let D;
+      try { D = await decryptWith(enc, key); }
+      catch { showError("Wrong password. Try again."); return; }
+      await ss.save(enc, key);
+      $("pw").value = "";
+      showUnlocked(D);
+    } catch (err) {
+      showError(err && err.message ? err.message : "Could not unlock.");
+    } finally { setBusy(false); }
+  }
+  async function resume() {
+    const sess = ss.get();
+    if (!sess || !window.crypto || !crypto.subtle) return;
+    if (idleExpired()) { ss.clear(); try { sessionStorage.removeItem(ACT_KEY); } catch { /* ignore */ } showError(IDLE_MSG); return; }
+    setBusy(true, "Unlocking…");
+    try {
+      const enc = await fetchEnc();
+      if (enc.salt_b64 !== sess.salt_b64 || enc.iter !== sess.iter) { ss.clear(); showError("The data was updated. Enter the password again."); return; }
+      showUnlocked(await decryptWith(enc, await ss.load(sess)));
+    } catch { ss.clear(); } finally { setBusy(false); }
+  }
+  $("unlock-form").addEventListener("submit", (ev) => { ev.preventDefault(); if (busy) return; const pw = $("pw").value; if (pw) unlock(pw); });
+
+  // ---------- auto-lock: 24 hours without activity (time spent hidden counts) ----------
+  // The key survives reloads and Money <-> Tracker; only real idle time deletes it. The last
+  // activity time is shared by both pages in this tab (a timestamp only, nothing secret).
+  const IDLE_MS = 24 * 60 * 60 * 1000, ACT_KEY = "mint11-money-active-at";
+  const IDLE_MSG = "Locked after 24 hours without activity.";
+  let idleTimer = null, maskedBeforeHide = null, lastTouch = 0;
+  const isOpen = () => !$("app").hidden;
+  const lastActive = () => { try { return Number(sessionStorage.getItem(ACT_KEY)) || 0; } catch { return 0; } };
+  const idleExpired = () => { const t = lastActive(); return t > 0 && Date.now() - t >= IDLE_MS; };
+  function touch() { lastTouch = Date.now(); try { sessionStorage.setItem(ACT_KEY, String(lastTouch)); } catch { /* ignore */ } armIdle(); }
+  function armIdle() {
+    clearTimeout(idleTimer);
+    idleTimer = isOpen() ? setTimeout(checkIdle, Math.max(1000, IDLE_MS - (Date.now() - lastActive()))) : null;
+  }
+  function idleLock() { lock(true); showError(IDLE_MSG); }
+  function checkIdle() { if (idleExpired()) { if (isOpen() || ss.get()) idleLock(); } else armIdle(); }
+  for (const t of ["pointerdown", "keydown", "touchstart", "scroll"]) {
+    addEventListener(t, () => { if (isOpen() && Date.now() - lastTouch > 1000) touch(); }, { passive: true, capture: true });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      // Hide the figures while the tab is in the background (app switcher previews).
+      if (isOpen() && maskedBeforeHide === null) { maskedBeforeHide = document.body.classList.contains("masked"); setMasked(true); }
+    } else if (idleExpired()) {
+      maskedBeforeHide = null;
+      if (isOpen() || ss.get()) idleLock();
+    } else if (maskedBeforeHide !== null) {
+      setMasked(maskedBeforeHide); maskedBeforeHide = null; armIdle();
+    }
+  });
+  addEventListener("pageshow", (ev) => { if (ev.persisted) checkIdle(); });
+
+  // ---------- hide amounts (tap to blur / reveal; in memory only) ----------
+  function setMasked(on) {
+    document.body.classList.toggle("masked", on);
+    const b = $("mask-btn"); b.setAttribute("aria-pressed", String(on));
+    b.querySelector(".lbl-t").textContent = on ? "Show amounts" : "Hide amounts";
+  }
+  $("mask-btn").addEventListener("click", () => setMasked(!document.body.classList.contains("masked")));
+  $("lock-btn").addEventListener("click", () => lock());
+  resume();
+})();
+</script>
+</body>
+</html>

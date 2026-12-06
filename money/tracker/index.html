@@ -211,6 +211,7 @@ h2.sec { margin: 2.4rem 0 .2rem; font-size: 1.35rem; }
 .grade { border: 1px solid var(--champagne); border-radius: 14px; padding: .7rem .9rem; background: var(--cream-3); }
 .grade .gh { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-weight: 700; }
 .grade .stat { color: var(--muted); font-size: .8rem; margin: .1rem 0 .4rem; }
+.grade .stat.empty-alt { color: var(--lavender-ink); font-weight: 600; }
 .sales { list-style: none; margin: 0; padding: 0; font-size: .86rem; }
 .sales li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; padding: .25rem 0; border-top: 1px dashed var(--champagne); }
 .sales .d { color: var(--ink-soft); white-space: nowrap; }
@@ -852,12 +853,12 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
       g = g || {};
       const grade = g.grade || key.replace(/-/g, " ");
       let sales = Array.isArray(g.sales) ? g.sales.slice() : [];
-      if (!sales.length) { if (g.last) sales.push(g.last); if (Array.isArray(g.other)) sales.push(...g.other); }
+      if (!sales.length && !(isNum(g.n_30d) && g.n_30d === 0)) { if (g.last) sales.push(g.last); if (Array.isArray(g.other)) sales.push(...g.other); }
       sales = sales.filter((s) => s && (isNum(s.price) || !blank(s.date)))
         .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
       const last = g.last || sales[0] || null;
       const noRecent = isNum(g.n_30d) ? g.n_30d === 0 : (last && isNum(last.age_days) ? last.age_days > 30 : false);
-      const old = (last && last.old_comp === true) || noRecent;
+      const old = false; // Alt-only comps: an empty grade says so in words instead of an OLD COMP chip
       const stat = [];
       if (isNum(g.n_30d)) stat.push(`${g.n_30d} sale${g.n_30d === 1 ? "" : "s"} in 30 days`);
       if (isNum(g.median_30d)) stat.push(`median ${usd(g.median_30d)}`);
@@ -866,7 +867,7 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
         : (!blank(g.status) ? `<p class="stat">${t(g.status)}</p>` : "");
       return `<div class="grade">
         <div class="gh"><span>${t(grade)}${old ? chip("OLD COMP") : ""}</span></div>
-        ${stat.length ? `<p class="stat num">${stat.join(" · ")}</p>` : ""}${guide}
+        ${stat.length ? `<p class="stat num">${stat.join(" · ")}</p>` : ""}${g.n_30d === 0 ? `<p class="stat empty-alt">no Alt sale in 30 days${g.last ? ` · last Alt sale ${usd(g.last.price)} on ${esc(dateTxt(g.last.date))}` : ` · none in the last 90 days`}</p>` : ""}${guide}
         ${sales.length ? `<ul class="sales">${sales.map((s) => `<li class="num"><span class="d">${compLink(s, esc(dateTxt(s.date)))}</span><span class="vn">${t(s.venue)}${isNum(s.age_days) ? ` · ${s.age_days} d ago` : ""}</span><span class="pr">${compLink(s, usd(s.price))}</span></li>`).join("")}</ul>` : ""}
       </div>`;
     }).join("")}</div>`;
@@ -905,22 +906,40 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
     return L.length ? `<ul class="ls-list">${L.map((x) => `<li>${lsOne(x)}</li>`).join("")}</ul>` : `<p class="full">None on record.</p>`;
   }
 
-  // ---------- Alt sold history box (like the Cards tab history-btn) ----------
-  // alt_history = { label, url, grade, grades: [{grade, url}] }; href only for a confirmed url.
+  // ---------- Sold history box (one button per card; Frank 6 Dec 2026) ----------
+  // alt_history = { label, url, grade, grades: [...] }. The page uses only ah.url (current-grade
+  // Alt catalog tab when one exists, otherwise the plain catalog page). grades[] is ignored.
+  // Href only for a confirmed https://alt.xyz/itm/<uuid> catalog or research URL.
+  const safeHistUrl = (u) => {
+    const s = safeUrl(u);
+    if (!s) return null;
+    try {
+      const x = new URL(s);
+      if (!/^alt\.xyz$/i.test(x.hostname)) return null;
+      if (!/^https:$/i.test(x.protocol)) return null;
+      if (!/^\/itm\/[0-9a-f-]{36}(\/research)?$/i.test(x.pathname)) return null;
+      // Allow a current-grade tab (?grade=PSA-8.0); reject any other query or backend path.
+      if (x.pathname.toLowerCase().endsWith("/research")) {
+        const keys = [...x.searchParams.keys()];
+        if (keys.length && (keys.length !== 1 || keys[0] !== "grade")) return null;
+        const g = x.searchParams.get("grade") || "";
+        if (keys.length && !/^[A-Z]{2,10}-[0-9]+(\.[0-9])?$/i.test(g)) return null;
+      } else if (x.search) {
+        return null;
+      }
+      if (x.hash) return null;
+      return s;
+    } catch { return null; }
+  };
   function histBtn(label, url) {
-    const u = safeUrl(url);
+    const u = safeHistUrl(url);
     return u ? `<a class="history-btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`
              : `<span class="history-btn is-off">${label}</span>`;
   }
   function altHistory(c) {
-    const ah = c.alt_history && typeof c.alt_history === "object" ? c.alt_history : null;
-    if (!ah) return "";
-    const label = t(blank(ah.label) ? "Alt sold history" : ah.label);
-    const graded = (Array.isArray(ah.grades) ? ah.grades : []).filter((g) => g && safeUrl(g.url));
-    const btns = graded.length > 1
-      ? graded.map((g) => histBtn(`${label}${blank(g.grade) ? "" : ` · ${t(g.grade)}`}`, g.url)).join("")
-      : histBtn(`${label}${blank(ah.grade) ? "" : ` · ${t(ah.grade)}`}`, ah.url);
-    return `<div class="card-actions">${btns}</div>`;
+    const ah = c.alt_history && typeof c.alt_history === "object" ? c.alt_history : {};
+    // One button, fixed label. Missing or non-Alt url -> disabled button, still shown.
+    return `<div class="card-actions">${histBtn("Sold history", ah.url)}</div>`;
   }
 
   // ---------- shipping (static data from CT; the page only links to the given track_url) ----------

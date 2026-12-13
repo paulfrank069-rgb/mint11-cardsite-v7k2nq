@@ -1,4 +1,4 @@
 chunks=19
-sha256=ce0c69afa678e5b0cd78a080ca1e9c6496dd1d36ae1446cef516caa5cdb59dea
-bytes=17652923
+sha256=1e86f4905e4d18134e667dc40db9bbcc6cec4db1da268816801ade7fd1c2c1af
+bytes=17732774
 repo=mint11-cardsite-v7k2nq

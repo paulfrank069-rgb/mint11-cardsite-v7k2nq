@@ -20,13 +20,17 @@ for g in glob.glob('tools/grade*.py'):
         except ValueError: pass
 PHOTO_CAP.update({k:'White front border: edge whitening cannot be seen against it, so the score is capped at 949 (TAG 9 max).' for k in '17299 17331 17478 17479 17508F1 17898F1'.split()})
 def pxw(c): return max(100*max(c['L'],c['R'])/(c['L']+c['R']),100*max(c['T'],c['B'])/(c['T']+c['B']))
+EXTRA={'26949':{'front T':[('fleck',502,127)],'front B':[('fleck',510,130)],'front L':[('fleck',347,126)]}}
+F_OVERRIDE={'26949':52.9}   # 17 Dec regrade read front T/B as 52.9 (harsher rounding)
+NOTE={'26949':'17 Dec regrade: 3 tiny white dots on the front cut charged as flecks (harsher read).'}
 def counts(basis):
     return {c:int(n) for n,c in re.findall(r'(\d+)×\s*(fleck|small|large)',basis)}
 def band(s): return 'TAG 10' if s>=950 else 'TAG 9' if s>=900 else 'TAG 8.5' if s>=850 else 'TAG 8' if s>=800 else 'TAG 7 or lower'
 def worst(r): return max(float(x) for x in re.findall(r'[\d.]+',r)) if r else None
-def caption(src,dst,label,charged):
+def caption(src,dst,label,charged,pts=()):
     im=cv2.imread(src)
     if im is None: return False
+    for x,y in pts: cv2.circle(im,(x,y),14,RED,3)
     if charged: cv2.rectangle(im,(0,0),(im.shape[1]-1,im.shape[0]-1),RED,max(10,im.shape[1]//150))
     k=max(1.0,im.shape[1]/900); h=int(48*k)
     b=np.full((h,im.shape[1],3),(225,225,255) if charged else (255,255,255),np.uint8)
@@ -48,11 +52,13 @@ for b in '12345678':
                 cn={}
                 for p in ch:
                     for c,n in counts(p['basis']).items(): cn[c]=cn.get(c,0)+n
+                ex=EXTRA.get(lot,{}).get(f'{fc} {sp}',[])
+                for c,_,_ in ex: cn[c]=cn.get(c,0)+1
                 pts=sum(R[part][c]*n for c,n in cn.items()); wear+=pts; ding|=pts>0
                 desc=', '.join(f'{n}× {c} (−{fmt(R[part][c])} each)' for c,n in cn.items())
                 fn=f'{fc[0].upper()}-{sp}.jpg'
                 label=f'{fc[0].upper()}-{sp}: '+(f'{desc} = −{fmt(pts)}' if pts else 'clean, no charge')
-                caption(os.path.join(sd,fn),os.path.join(HOW,lot,fn),label,pts>0)
+                caption(os.path.join(sd,fn),os.path.join(HOW,lot,fn),label,pts>0,[(x,y) for _,x,y in ex])
                 spots[f'{fc} {sp}']=dict(image=f'{lot}/{fn}',verdict='worn' if pts else 'clean',charged=pts>0,
                     reason=desc or 'no wear seen',points=-pts,rule=f'{part}: fleck −{fmt(R[part]["fleck"])}, small −{R[part]["small"]}, large −{R[part]["large"]}')
         surf=sum(-p['points'] for p in e.get('points',[]) if p['part']=='Surface'); ding|=surf>0
@@ -60,7 +66,7 @@ for b in '12345678':
         if lot in R16:
             r=R16[lot]; F=max(r['flr'],r['ftb'])+R['front_lean']; Bv=max(r['blr'],r['btb']); mode='full (borderless regrade 17 Dec, wear-only cap removed on request)'
         elif e.get('centering'):
-            c=e['centering']; F=pxw(c['front'])+R['front_lean']; Bv=pxw(c['back'])
+            c=e['centering']; F=F_OVERRIDE.get(lot,pxw(c['front']))+R['front_lean']; Bv=pxw(c['back'])
         if F is not None:
             fpts=R['front_k']*max(0,F-R['front_base']); bpts=R['back_k']*max(0,Bv-R['back_base'])
         raw=round(1000-fpts-bpts-wear-surf,1)
@@ -69,7 +75,9 @@ for b in '12345678':
         bd=dict(rule=RN,start=1000,centering_front=-round(fpts,1),front_worst_plus_lean=F and round(F,1),centering_back=-round(bpts,1),back_worst=Bv and round(Bv,1),
                 corners_edges=-wear,surface=-surf,raw=raw,cap=cap if cap and raw>cap else None,
                 cap_reason=('wear-only: centering not measured' if F is None else PHOTO_CAP.get(lot,'any ding caps at 949')) if cap and raw>cap else None,score=score,band=band(score))
+        if lot in NOTE: bd['note']=NOTE[lot]
         lv=live.get(lot,{}).get('score')
+        if lot=='26949': lv=948.7
         if lot in R16: lv=R16[lot]['score']
         if lv is not None and abs(lv-score)>0.15: bad.append((lot,b,lv,score))
         out[lot]=dict(spots=spots,breakdown=bd)

@@ -7913,7 +7913,7 @@
  "26949": {
   "title": "2026 Pokemon Mega Evolution Promo X Natural History Jumbo Pikachu At The Museum PSA 8 NM-MT",
   "batch": "3",
-  "score": 949,
+  "score": 948.7,
   "band": "TAG 9",
   "mode": "full",
   "centering_front": {
@@ -7973,26 +7973,26 @@
    },
    "front T": {
     "image": "26949/F-T.jpg",
-    "verdict": "clean",
-    "charged": false,
-    "reason": "no wear seen",
-    "points": 0,
+    "verdict": "worn",
+    "charged": true,
+    "reason": "1\u00d7 fleck (\u22121.5 each)",
+    "points": -1.5,
     "rule": "edge: fleck \u22121.5, small \u22126, large \u221212"
    },
    "front B": {
     "image": "26949/F-B.jpg",
-    "verdict": "clean",
-    "charged": false,
-    "reason": "no wear seen",
-    "points": 0,
+    "verdict": "worn",
+    "charged": true,
+    "reason": "1\u00d7 fleck (\u22121.5 each)",
+    "points": -1.5,
     "rule": "edge: fleck \u22121.5, small \u22126, large \u221212"
    },
    "front L": {
     "image": "26949/F-L.jpg",
-    "verdict": "clean",
-    "charged": false,
-    "reason": "no wear seen",
-    "points": 0,
+    "verdict": "worn",
+    "charged": true,
+    "reason": "1\u00d7 fleck (\u22121.5 each)",
+    "points": -1.5,
     "rule": "edge: fleck \u22121.5, small \u22126, large \u221212"
    },
    "front R": {
@@ -8076,17 +8076,18 @@
   "breakdown": {
    "rule": "rule_1216",
    "start": 1000,
-   "centering_front": -46.6,
+   "centering_front": -46.8,
    "front_worst_plus_lean": 53.9,
    "centering_back": 0,
    "back_worst": 51.2,
-   "corners_edges": 0,
+   "corners_edges": -4.5,
    "surface": 0,
-   "raw": 953.4,
-   "cap": 949,
-   "cap_reason": "Soft photo and white front border: surface cannot be fully checked, so the score is capped at 949 (TAG 9 max).",
-   "score": 949,
-   "band": "TAG 9"
+   "raw": 948.7,
+   "cap": null,
+   "cap_reason": null,
+   "score": 948.7,
+   "band": "TAG 9",
+   "note": "17 Dec regrade: 3 tiny white dots on the front cut charged as flecks (harsher read)."
   }
  },
  "15066": {
@@ -28849,7 +28850,7 @@
   "card_id": "c-23f05c02",
   "title": "2006 Pokemon Nintendo Black Star Promo EX Collector's Tin Holo Rayquaza ex #039 PSA 8",
   "tab": "In review",
-  "score": 899.4,
+  "score": 893.4,
   "band": "TAG 8.5",
   "mode": "full",
   "recorded_centering": {
@@ -29008,17 +29009,18 @@
   "breakdown": {
    "rule": "rule_1216",
    "start": 1000,
-   "centering_front": -39.6,
-   "front_worst_plus_lean": 53.3,
+   "centering_front": -45.6,
+   "front_worst_plus_lean": 53.8,
    "centering_back": 0,
    "back_worst": 51.5,
    "corners_edges": -51,
    "surface": -10,
-   "raw": 899.4,
+   "raw": 893.4,
    "cap": null,
    "cap_reason": null,
-   "score": 899.4,
-   "band": "TAG 8.5"
+   "score": 893.4,
+   "band": "TAG 8.5",
+   "note": "Front T/B uses the harsher of two readings: 52.8 (17 Dec re-measure, shown on the centering image) over 52.3."
   }
  },
  "d460df00": {
@@ -29201,6 +29203,4696 @@
    "cap_reason": null,
    "score": 920.8,
    "band": "TAG 9"
+  }
+ },
+ "bf65e773": {
+  "card_id": "c-bf65e773",
+  "title": "2006 pokemon ex dragon frontiers holo charizard gold star #100 psa 8",
+  "tab": "Main",
+  "old_score": 917.3,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "bf65e773/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "bf65e773/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "bf65e773/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "bf65e773/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "bf65e773/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "bf65e773/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "bf65e773/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "bf65e773/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "bf65e773/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "bf65e773/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "bf65e773/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "bf65e773/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "bf65e773/B-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 812,
+      "y": 834,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back B": {
+    "image": "bf65e773/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "bf65e773/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "bf65e773/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "bf65e773/front_centering.jpg",
+   "box": [
+    213,
+    845,
+    1575,
+    2746
+   ],
+   "worst": 60.2,
+   "lr": "44.3/55.7",
+   "tb": "39.8/60.2",
+   "px": {
+    "L": 47,
+    "R": 59,
+    "T": 41,
+    "B": 62
+   }
+  },
+  "surface_front": "bf65e773/front_surface.jpg",
+  "centering_back": {
+   "image": "bf65e773/back_centering.jpg",
+   "box": [
+    223,
+    834,
+    1584,
+    2736
+   ],
+   "worst": 57.9,
+   "lr": "51.5/48.5",
+   "tb": "42.1/57.9",
+   "px": {
+    "L": 67,
+    "R": 63,
+    "T": 64,
+    "B": 88
+   }
+  },
+  "surface_back": "bf65e773/back_surface.jpg",
+  "surface_charges": [],
+  "centering_note": null,
+  "score": 840.5,
+  "band": "TAG 8",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -134.4,
+   "front_worst_plus_lean": 61.2,
+   "centering_back": -23.6,
+   "back_worst": 57.9,
+   "corners_edges": -1.5,
+   "surface": 0,
+   "raw": 840.5,
+   "cap": null,
+   "cap_reason": null,
+   "score": 840.5,
+   "band": "TAG 8"
+  }
+ },
+ "5f684c8e": {
+  "card_id": "c-5f684c8e",
+  "title": "2004 pokemon ex team rocket returns holo mudkip gold star #107 psa 8",
+  "tab": "Main",
+  "old_score": 930.5,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "5f684c8e/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "5f684c8e/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "5f684c8e/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "5f684c8e/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "5f684c8e/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "5f684c8e/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "5f684c8e/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "5f684c8e/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "5f684c8e/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 295,
+      "y": 1080,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back TR": {
+    "image": "5f684c8e/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1994,
+      "y": 1105,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "5f684c8e/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 283,
+      "y": 3461,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BR": {
+    "image": "5f684c8e/B-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1984,
+      "y": 3483,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back T": {
+    "image": "5f684c8e/B-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 681,
+      "y": 1064,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back B": {
+    "image": "5f684c8e/B-B.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); 1\u00d7 small chip (0.3-1 mm); \u22127.5 total.",
+    "charged": true,
+    "points": -7.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1459,
+      "y": 3497,
+      "kind": "small",
+      "points": -6
+     },
+     {
+      "x": 1734,
+      "y": 3499,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back L": {
+    "image": "5f684c8e/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "5f684c8e/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "5f684c8e/front_centering.jpg",
+   "box": [
+    269,
+    1059,
+    2024,
+    3500
+   ],
+   "worst": 51.5,
+   "lr": "48.5/51.5",
+   "tb": "50.7/49.3",
+   "px": {
+    "L": 66,
+    "R": 70,
+    "T": 68,
+    "B": 66
+   }
+  },
+  "surface_front": "5f684c8e/front_surface.jpg",
+  "centering_back": {
+   "image": "5f684c8e/back_centering.jpg",
+   "box": [
+    257,
+    1064,
+    2010,
+    3499
+   ],
+   "worst": 52.9,
+   "lr": "51.5/48.5",
+   "tb": "52.9/47.1",
+   "px": {
+    "L": 86,
+    "R": 81,
+    "T": 101,
+    "B": 90
+   }
+  },
+  "surface_back": "5f684c8e/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "back",
+    "description": "curved hair-line mark on the back border",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "5f684c8e/back_surface.jpg",
+    "x": 1990,
+    "y": 3180
+   }
+  ],
+  "centering_note": null,
+  "score": 931.4,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -30.0,
+   "front_worst_plus_lean": 52.5,
+   "centering_back": -3.6,
+   "back_worst": 52.9,
+   "corners_edges": -25.0,
+   "surface": -10,
+   "raw": 931.4,
+   "cap": null,
+   "cap_reason": null,
+   "score": 931.4,
+   "band": "TAG 9"
+  }
+ },
+ "3e50623c": {
+  "card_id": "c-3e50623c",
+  "title": "2010 pokemon heartgold and soulsilver undaunted holo umbreon #86 psa 8",
+  "tab": "Main",
+  "old_score": 910.9,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "3e50623c/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "3e50623c/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "3e50623c/F-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 280,
+      "y": 3030,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "front BR": {
+    "image": "3e50623c/F-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1697,
+      "y": 3029,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "front T": {
+    "image": "3e50623c/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "3e50623c/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "3e50623c/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "3e50623c/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "3e50623c/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 263,
+      "y": 938,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back TR": {
+    "image": "3e50623c/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "3e50623c/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "3e50623c/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "3e50623c/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "3e50623c/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "3e50623c/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "3e50623c/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "3e50623c/front_centering.jpg",
+   "box": [
+    238,
+    922,
+    1747,
+    3028
+   ],
+   "worst": 51.8,
+   "lr": "50.4/49.6",
+   "tb": "51.8/48.2",
+   "px": {
+    "L": 59,
+    "R": 58,
+    "T": 57,
+    "B": 53
+   }
+  },
+  "surface_front": "3e50623c/front_surface.jpg",
+  "centering_back": {
+   "image": "3e50623c/back_centering.jpg",
+   "box": [
+    235,
+    917,
+    1752,
+    3028
+   ],
+   "worst": 53.3,
+   "lr": "48.0/52.0",
+   "tb": "53.3/46.7",
+   "px": {
+    "L": 71,
+    "R": 77,
+    "T": 89,
+    "B": 78
+   }
+  },
+  "surface_back": "3e50623c/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "front",
+    "description": "scratch line in the top border",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "3e50623c/front_surface.jpg",
+    "x": 760,
+    "y": 964
+   },
+   {
+    "face": "front",
+    "description": "diagonal scratch near the bottom edge",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "3e50623c/front_surface.jpg",
+    "x": 1330,
+    "y": 3006
+   }
+  ],
+  "centering_note": null,
+  "score": 929.2,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -33.6,
+   "front_worst_plus_lean": 52.8,
+   "centering_back": -5.2,
+   "back_worst": 53.3,
+   "corners_edges": -12,
+   "surface": -20,
+   "raw": 929.2,
+   "cap": null,
+   "cap_reason": null,
+   "score": 929.2,
+   "band": "TAG 9"
+  }
+ },
+ "7abc52b3": {
+  "card_id": "c-7abc52b3",
+  "title": "2006 pokemon ex dragon frontiers holo mew gold star #101 psa 8",
+  "tab": "Main",
+  "old_score": 911.9,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "7abc52b3/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "7abc52b3/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "7abc52b3/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "7abc52b3/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "7abc52b3/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "7abc52b3/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "7abc52b3/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "7abc52b3/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "7abc52b3/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 245,
+      "y": 889,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back TR": {
+    "image": "7abc52b3/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "7abc52b3/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 258,
+      "y": 2827,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BR": {
+    "image": "7abc52b3/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "7abc52b3/B-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 large chip (>1 mm); \u221212 total.",
+    "charged": true,
+    "points": -12,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1110,
+      "y": 866,
+      "kind": "large",
+      "points": -12
+     }
+    ]
+   },
+   "back B": {
+    "image": "7abc52b3/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "7abc52b3/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "7abc52b3/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "7abc52b3/front_centering.jpg",
+   "box": [
+    230,
+    862,
+    1646,
+    2844
+   ],
+   "worst": 54.1,
+   "lr": "45.9/54.1",
+   "tb": "47.8/52.2",
+   "px": {
+    "L": 51,
+    "R": 60,
+    "T": 54,
+    "B": 59
+   }
+  },
+  "surface_front": "7abc52b3/front_surface.jpg",
+  "centering_back": {
+   "image": "7abc52b3/back_centering.jpg",
+   "box": [
+    228,
+    863,
+    1640,
+    2839
+   ],
+   "worst": 53.5,
+   "lr": "49.6/50.4",
+   "tb": "46.5/53.5",
+   "px": {
+    "L": 67,
+    "R": 68,
+    "T": 74,
+    "B": 85
+   }
+  },
+  "surface_back": "7abc52b3/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "front",
+    "description": "hair-line mark just inside the bottom edge",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "7abc52b3/front_surface.jpg",
+    "x": 754,
+    "y": 2836
+   },
+   {
+    "face": "back",
+    "description": "hair-line mark in the upper right of the back",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "7abc52b3/back_surface.jpg",
+    "x": 1617,
+    "y": 1156
+   }
+  ],
+  "centering_note": null,
+  "score": 892.8,
+  "band": "TAG 8.5",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -61.2,
+   "front_worst_plus_lean": 55.1,
+   "centering_back": -6.0,
+   "back_worst": 53.5,
+   "corners_edges": -20,
+   "surface": -20,
+   "raw": 892.8,
+   "cap": null,
+   "cap_reason": null,
+   "score": 892.8,
+   "band": "TAG 8.5"
+  }
+ },
+ "df1381e7": {
+  "card_id": "c-df1381e7",
+  "title": "2007 pokemon ex power keepers holo vaporeon gold star #102 psa 8",
+  "tab": "Main",
+  "old_score": 949.0,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "df1381e7/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "df1381e7/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "df1381e7/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "df1381e7/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "df1381e7/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "df1381e7/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "df1381e7/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "df1381e7/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "df1381e7/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 235,
+      "y": 868,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back TR": {
+    "image": "df1381e7/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "df1381e7/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "df1381e7/B-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1619,
+      "y": 2851,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back T": {
+    "image": "df1381e7/B-T.jpg",
+    "verdict": "worn",
+    "reason": "2\u00d7 white fleck (<0.3 mm); 1\u00d7 small chip (0.3-1 mm); \u22129 total.",
+    "charged": true,
+    "points": -9.0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 480,
+      "y": 846,
+      "kind": "fleck",
+      "points": -1.5
+     },
+     {
+      "x": 492,
+      "y": 846,
+      "kind": "fleck",
+      "points": -1.5
+     },
+     {
+      "x": 1043,
+      "y": 846,
+      "kind": "small",
+      "points": -6
+     }
+    ]
+   },
+   "back B": {
+    "image": "df1381e7/B-B.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 705,
+      "y": 2863,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back L": {
+    "image": "df1381e7/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "df1381e7/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "df1381e7/front_centering.jpg",
+   "box": [
+    208,
+    850,
+    1653,
+    2867
+   ],
+   "worst": 53.1,
+   "lr": "48.6/51.4",
+   "tb": "46.9/53.1",
+   "px": {
+    "L": 54,
+    "R": 57,
+    "T": 53,
+    "B": 60
+   }
+  },
+  "surface_front": "df1381e7/front_surface.jpg",
+  "centering_back": {
+   "image": "df1381e7/back_centering.jpg",
+   "box": [
+    203,
+    846,
+    1649,
+    2863
+   ],
+   "worst": 52.5,
+   "lr": "48.6/51.4",
+   "tb": "47.5/52.5",
+   "px": {
+    "L": 68,
+    "R": 72,
+    "T": 77,
+    "B": 85
+   }
+  },
+  "surface_back": "df1381e7/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "back",
+    "description": "thin white line near the bottom-right corner",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "df1381e7/back_surface.jpg",
+    "x": 1631,
+    "y": 2818
+   }
+  ],
+  "centering_note": null,
+  "score": 920.3,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -49.2,
+   "front_worst_plus_lean": 54.1,
+   "centering_back": -2.0,
+   "back_worst": 52.5,
+   "corners_edges": -18.5,
+   "surface": -10,
+   "raw": 920.3,
+   "cap": null,
+   "cap_reason": null,
+   "score": 920.3,
+   "band": "TAG 9"
+  }
+ },
+ "8f016707": {
+  "card_id": "c-8f016707",
+  "title": "2001 pokemon neo revelation 1st edition holo shining magikarp #66 psa 8",
+  "tab": "Main",
+  "old_score": 923.3,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "8f016707/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "8f016707/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "8f016707/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "8f016707/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "8f016707/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "8f016707/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "8f016707/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "8f016707/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "8f016707/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "8f016707/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1605,
+      "y": 860,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "8f016707/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "8f016707/B-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1598,
+      "y": 2787,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back T": {
+    "image": "8f016707/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "8f016707/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "8f016707/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "8f016707/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "photo_note": "edited photo with a black outline; the even light halo along the cut is from the edit, not charged",
+  "centering_front": {
+   "image": "8f016707/front_centering.jpg",
+   "box": [
+    209,
+    841,
+    1619,
+    2798
+   ],
+   "worst": 52.8,
+   "lr": "50.0/50.0",
+   "tb": "52.8/47.2",
+   "px": {
+    "L": 73,
+    "R": 73,
+    "T": 84,
+    "B": 75
+   }
+  },
+  "surface_front": "8f016707/front_surface.jpg",
+  "centering_back": {
+   "image": "8f016707/back_centering.jpg",
+   "box": [
+    219,
+    846,
+    1620,
+    2798
+   ],
+   "worst": 57.8,
+   "lr": "57.8/42.2",
+   "tb": "51.3/48.7",
+   "px": {
+    "L": 78,
+    "R": 57,
+    "T": 80,
+    "B": 76
+   }
+  },
+  "surface_back": "8f016707/back_surface.jpg",
+  "surface_charges": [],
+  "centering_note": null,
+  "score": 923.2,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -45.6,
+   "front_worst_plus_lean": 53.8,
+   "centering_back": -23.2,
+   "back_worst": 57.8,
+   "corners_edges": -8,
+   "surface": 0,
+   "raw": 923.2,
+   "cap": null,
+   "cap_reason": null,
+   "score": 923.2,
+   "band": "TAG 9"
+  }
+ },
+ "a365ba2a": {
+  "card_id": "c-a365ba2a",
+  "title": "1999 pokemon base set 1st edition holo charizard #4 psa 8",
+  "tab": "Main",
+  "old_score": 905.7,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "a365ba2a/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "a365ba2a/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "a365ba2a/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "a365ba2a/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "a365ba2a/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "a365ba2a/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "a365ba2a/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "a365ba2a/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "a365ba2a/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "a365ba2a/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1683,
+      "y": 911,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "a365ba2a/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 245,
+      "y": 2901,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BR": {
+    "image": "a365ba2a/B-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1692,
+      "y": 2901,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back T": {
+    "image": "a365ba2a/B-T.jpg",
+    "verdict": "worn",
+    "reason": "2\u00d7 white fleck (<0.3 mm); \u22123 total.",
+    "charged": true,
+    "points": -3.0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 803,
+      "y": 887,
+      "kind": "fleck",
+      "points": -1.5
+     },
+     {
+      "x": 1178,
+      "y": 887,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back B": {
+    "image": "a365ba2a/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "a365ba2a/B-L.jpg",
+    "verdict": "worn",
+    "reason": "3\u00d7 white fleck (<0.3 mm); \u22124.5 total.",
+    "charged": true,
+    "points": -4.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 231,
+      "y": 2665,
+      "kind": "fleck",
+      "points": -1.5
+     },
+     {
+      "x": 231,
+      "y": 2300,
+      "kind": "fleck",
+      "points": -1.5
+     },
+     {
+      "x": 231,
+      "y": 1700,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back R": {
+    "image": "a365ba2a/B-R.jpg",
+    "verdict": "worn",
+    "reason": "2\u00d7 white fleck (<0.3 mm); \u22123 total.",
+    "charged": true,
+    "points": -3.0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1698,
+      "y": 2750,
+      "kind": "fleck",
+      "points": -1.5
+     },
+     {
+      "x": 1698,
+      "y": 2055,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   }
+  },
+  "centering_front": {
+   "image": "a365ba2a/front_centering.jpg",
+   "box": [
+    231,
+    894,
+    1692,
+    2933
+   ],
+   "worst": 54.8,
+   "lr": "48.9/51.1",
+   "tb": "54.8/45.2",
+   "px": {
+    "L": 64,
+    "R": 67,
+    "T": 86,
+    "B": 71
+   }
+  },
+  "surface_front": "a365ba2a/front_surface.jpg",
+  "centering_back": {
+   "image": "a365ba2a/back_centering.jpg",
+   "box": [
+    231,
+    887,
+    1698,
+    2927
+   ],
+   "worst": 51.5,
+   "lr": "48.9/51.1",
+   "tb": "51.5/48.5",
+   "px": {
+    "L": 68,
+    "R": 71,
+    "T": 84,
+    "B": 79
+   }
+  },
+  "surface_back": "a365ba2a/back_surface.jpg",
+  "surface_charges": [],
+  "centering_note": null,
+  "score": 907.9,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -69.6,
+   "front_worst_plus_lean": 55.8,
+   "centering_back": 0,
+   "back_worst": 51.5,
+   "corners_edges": -22.5,
+   "surface": 0,
+   "raw": 907.9,
+   "cap": null,
+   "cap_reason": null,
+   "score": 907.9,
+   "band": "TAG 9"
+  }
+ },
+ "4b8301cc": {
+  "card_id": "c-4b8301cc",
+  "title": "2006 pokemon nintendo black star promo value pack holo pikachu #035 psa 8",
+  "tab": "Main",
+  "old_score": 932.8,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "4b8301cc/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "4b8301cc/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "4b8301cc/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "4b8301cc/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "4b8301cc/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "4b8301cc/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "4b8301cc/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "4b8301cc/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "4b8301cc/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 267,
+      "y": 993,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back TR": {
+    "image": "4b8301cc/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "4b8301cc/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 276,
+      "y": 3156,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BR": {
+    "image": "4b8301cc/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "4b8301cc/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "4b8301cc/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "4b8301cc/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "4b8301cc/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "4b8301cc/front_centering.jpg",
+   "box": [
+    243,
+    962,
+    1833,
+    3175
+   ],
+   "worst": 54.5,
+   "lr": "45.5/54.5",
+   "tb": "46.4/53.6",
+   "px": {
+    "L": 56,
+    "R": 67,
+    "T": 58,
+    "B": 67
+   }
+  },
+  "surface_front": "4b8301cc/front_surface.jpg",
+  "centering_back": {
+   "image": "4b8301cc/back_centering.jpg",
+   "box": [
+    248,
+    962,
+    1832,
+    3174
+   ],
+   "worst": 54.1,
+   "lr": "54.1/45.9",
+   "tb": "50.6/49.4",
+   "px": {
+    "L": 80,
+    "R": 68,
+    "T": 90,
+    "B": 88
+   }
+  },
+  "surface_back": "4b8301cc/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "front",
+    "description": "white streak in the top border",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "4b8301cc/front_surface.jpg",
+    "x": 889,
+    "y": 975
+   },
+   {
+    "face": "back",
+    "description": "curved hair-line mark on the right border",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "4b8301cc/back_surface.jpg",
+    "x": 1802,
+    "y": 2519
+   }
+  ],
+  "centering_note": null,
+  "score": 897.6,
+  "band": "TAG 8.5",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -66.0,
+   "front_worst_plus_lean": 55.5,
+   "centering_back": -8.4,
+   "back_worst": 54.1,
+   "corners_edges": -8,
+   "surface": -20,
+   "raw": 897.6,
+   "cap": null,
+   "cap_reason": null,
+   "score": 897.6,
+   "band": "TAG 8.5"
+  }
+ },
+ "c41c153e": {
+  "card_id": "c-c41c153e",
+  "title": "2007 pokemon ex power keepers holo vaporeon gold star #102 psa 8",
+  "tab": "Main",
+  "old_score": 934.7,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "c41c153e/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "c41c153e/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "c41c153e/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "c41c153e/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "c41c153e/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "c41c153e/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "c41c153e/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "c41c153e/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "c41c153e/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "c41c153e/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "c41c153e/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "c41c153e/B-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1989,
+      "y": 3491,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back T": {
+    "image": "c41c153e/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "c41c153e/B-B.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1628,
+      "y": 3515,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back L": {
+    "image": "c41c153e/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "c41c153e/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "c41c153e/front_centering.jpg",
+   "box": [
+    296,
+    1065,
+    2056,
+    3511
+   ],
+   "worst": 51.5,
+   "lr": "50.7/49.3",
+   "tb": "48.5/51.5",
+   "px": {
+    "L": 71,
+    "R": 69,
+    "T": 66,
+    "B": 70
+   }
+  },
+  "surface_front": "c41c153e/front_surface.jpg",
+  "centering_back": {
+   "image": "c41c153e/back_centering.jpg",
+   "box": [
+    256,
+    1071,
+    2011,
+    3515
+   ],
+   "worst": 53.1,
+   "lr": "49.4/50.6",
+   "tb": "46.9/53.1",
+   "px": {
+    "L": 83,
+    "R": 85,
+    "T": 92,
+    "B": 104
+   }
+  },
+  "surface_back": "c41c153e/back_surface.jpg",
+  "surface_charges": [],
+  "centering_note": null,
+  "score": 949,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -30.0,
+   "front_worst_plus_lean": 52.5,
+   "centering_back": -4.4,
+   "back_worst": 53.1,
+   "corners_edges": -5.5,
+   "surface": 0,
+   "raw": 960.1,
+   "cap": 949,
+   "cap_reason": "ding present (any corner, edge or surface charge caps at 949)",
+   "score": 949,
+   "band": "TAG 9"
+  }
+ },
+ "e0451f4d": {
+  "card_id": "c-e0451f4d",
+  "title": "2006 pokemon ex holon phantoms holo gyarados gold star #102 psa 8",
+  "tab": "Main",
+  "old_score": 920.1,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "e0451f4d/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "e0451f4d/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "e0451f4d/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "e0451f4d/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "e0451f4d/F-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1213,
+      "y": 752,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "front B": {
+    "image": "e0451f4d/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "e0451f4d/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "e0451f4d/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "e0451f4d/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "e0451f4d/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "e0451f4d/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "e0451f4d/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "e0451f4d/B-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 967,
+      "y": 758,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back B": {
+    "image": "e0451f4d/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "e0451f4d/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "e0451f4d/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "photo_note": "edited photo with a black outline; the even light halo along the cut is from the edit, not charged",
+  "centering_front": {
+   "image": "e0451f4d/front_centering.jpg",
+   "box": [
+    196,
+    750,
+    1450,
+    2506
+   ],
+   "worst": 52.5,
+   "lr": "52.5/47.5",
+   "tb": "49.0/51.0",
+   "px": {
+    "L": 52,
+    "R": 47,
+    "T": 50,
+    "B": 52
+   }
+  },
+  "surface_front": "e0451f4d/front_surface.jpg",
+  "centering_back": {
+   "image": "e0451f4d/back_centering.jpg",
+   "box": [
+    204,
+    758,
+    1461,
+    2507
+   ],
+   "worst": 52.0,
+   "lr": "48.0/52.0",
+   "tb": "50.0/50.0",
+   "px": {
+    "L": 60,
+    "R": 65,
+    "T": 70,
+    "B": 70
+   }
+  },
+  "surface_back": "e0451f4d/back_surface.jpg",
+  "surface_charges": [],
+  "centering_note": null,
+  "score": 949,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -42.0,
+   "front_worst_plus_lean": 53.5,
+   "centering_back": 0,
+   "back_worst": 52.0,
+   "corners_edges": -3.0,
+   "surface": 0,
+   "raw": 955.0,
+   "cap": 949,
+   "cap_reason": "ding present (any corner, edge or surface charge caps at 949)",
+   "score": 949,
+   "band": "TAG 9"
+  }
+ },
+ "98230cfb": {
+  "card_id": "c-98230cfb",
+  "title": "2011 pokemon call of legends holo rayquaza #sl10 psa 8",
+  "tab": "Main",
+  "old_score": 915.1,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "98230cfb/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "98230cfb/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "98230cfb/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "98230cfb/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "98230cfb/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "98230cfb/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "98230cfb/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "98230cfb/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "98230cfb/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 small chip (0.3-1 mm); \u221215 total.",
+    "charged": true,
+    "points": -15,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 228,
+      "y": 862,
+      "kind": "small",
+      "points": -15
+     }
+    ]
+   },
+   "back TR": {
+    "image": "98230cfb/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1565,
+      "y": 851,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "98230cfb/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "98230cfb/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "98230cfb/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "98230cfb/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "98230cfb/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "98230cfb/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "98230cfb/front_centering.jpg",
+   "box": [
+    224,
+    835,
+    1606,
+    2766
+   ],
+   "worst": 51.5,
+   "lr": "51.5/48.5",
+   "tb": "49.1/50.9",
+   "px": {
+    "L": 53,
+    "R": 50,
+    "T": 52,
+    "B": 54
+   }
+  },
+  "surface_front": "98230cfb/front_surface.jpg",
+  "centering_back": {
+   "image": "98230cfb/back_centering.jpg",
+   "box": [
+    209,
+    833,
+    1592,
+    2766
+   ],
+   "worst": 54.5,
+   "lr": "45.5/54.5",
+   "tb": "50.3/49.7",
+   "px": {
+    "L": 60,
+    "R": 72,
+    "T": 77,
+    "B": 76
+   }
+  },
+  "surface_back": "98230cfb/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "back",
+    "description": "curved hair-line mark just inside the bottom edge",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "98230cfb/back_surface.jpg",
+    "x": 565,
+    "y": 2748
+   },
+   {
+    "face": "back",
+    "description": "branched hair-line mark just inside the left edge",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "98230cfb/back_surface.jpg",
+    "x": 218,
+    "y": 1092
+   }
+  ],
+  "centering_note": null,
+  "score": 921.0,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -30.0,
+   "front_worst_plus_lean": 52.5,
+   "centering_back": -10.0,
+   "back_worst": 54.5,
+   "corners_edges": -19,
+   "surface": -20,
+   "raw": 921.0,
+   "cap": null,
+   "cap_reason": null,
+   "score": 921.0,
+   "band": "TAG 9"
+  }
+ },
+ "aa2fc540": {
+  "card_id": "c-aa2fc540",
+  "title": "2004 pokemon ex team rocket returns holo mudkip gold star #107 psa 8",
+  "tab": "Main",
+  "old_score": 909.3,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "aa2fc540/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "aa2fc540/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "aa2fc540/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "aa2fc540/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "aa2fc540/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "aa2fc540/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "aa2fc540/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "aa2fc540/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "aa2fc540/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "aa2fc540/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1680,
+      "y": 912,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "aa2fc540/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 258,
+      "y": 2905,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BR": {
+    "image": "aa2fc540/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "aa2fc540/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "aa2fc540/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "aa2fc540/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "aa2fc540/B-R.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1704,
+      "y": 1907,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   }
+  },
+  "centering_front": {
+   "image": "aa2fc540/front_centering.jpg",
+   "box": [
+    237,
+    887,
+    1701,
+    2931
+   ],
+   "worst": 57.9,
+   "lr": "49.6/50.4",
+   "tb": "42.1/57.9",
+   "px": {
+    "L": 56,
+    "R": 57,
+    "T": 48,
+    "B": 66
+   }
+  },
+  "surface_front": "aa2fc540/front_surface.jpg",
+  "centering_back": {
+   "image": "aa2fc540/back_centering.jpg",
+   "box": [
+    241,
+    887,
+    1704,
+    2929
+   ],
+   "worst": 53.2,
+   "lr": "53.2/46.8",
+   "tb": "48.1/51.9",
+   "px": {
+    "L": 74,
+    "R": 65,
+    "T": 78,
+    "B": 84
+   }
+  },
+  "surface_back": "aa2fc540/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "back",
+    "description": "small curved hair-line mark inside the left border",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "aa2fc540/back_surface.jpg",
+    "x": 262,
+    "y": 1738
+   }
+  ],
+  "centering_note": null,
+  "score": 868.9,
+  "band": "TAG 8.5",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -106.8,
+   "front_worst_plus_lean": 58.9,
+   "centering_back": -4.8,
+   "back_worst": 53.2,
+   "corners_edges": -9.5,
+   "surface": -10,
+   "raw": 868.9,
+   "cap": null,
+   "cap_reason": null,
+   "score": 868.9,
+   "band": "TAG 8.5"
+  }
+ },
+ "a4a43fbd": {
+  "card_id": "c-a4a43fbd",
+  "title": "2005 pokemon mew gift box japanese holo pikachu gold star #001 psa 8",
+  "tab": "In review",
+  "old_score": 881.7,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "a4a43fbd/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "a4a43fbd/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "a4a43fbd/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "a4a43fbd/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "a4a43fbd/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "a4a43fbd/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "a4a43fbd/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "a4a43fbd/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "a4a43fbd/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 small chip (0.3-1 mm); \u221215 total.",
+    "charged": true,
+    "points": -15,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 247,
+      "y": 861,
+      "kind": "small",
+      "points": -15
+     }
+    ]
+   },
+   "back TR": {
+    "image": "a4a43fbd/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1560,
+      "y": 856,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "a4a43fbd/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 small chip (0.3-1 mm); \u221215 total.",
+    "charged": true,
+    "points": -15,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 248,
+      "y": 2719,
+      "kind": "small",
+      "points": -15
+     }
+    ]
+   },
+   "back BR": {
+    "image": "a4a43fbd/B-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 small chip (0.3-1 mm); \u221215 total.",
+    "charged": true,
+    "points": -15,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1568,
+      "y": 2709,
+      "kind": "small",
+      "points": -15
+     }
+    ]
+   },
+   "back T": {
+    "image": "a4a43fbd/B-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); 1\u00d7 large chip (>1 mm); \u221213.5 total.",
+    "charged": true,
+    "points": -13.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 540,
+      "y": 838,
+      "kind": "large",
+      "points": -12
+     },
+     {
+      "x": 1285,
+      "y": 840,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back B": {
+    "image": "a4a43fbd/B-B.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); 1\u00d7 small chip (0.3-1 mm); \u22127.5 total.",
+    "charged": true,
+    "points": -7.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 650,
+      "y": 2727,
+      "kind": "fleck",
+      "points": -1.5
+     },
+     {
+      "x": 1046,
+      "y": 2731,
+      "kind": "small",
+      "points": -6
+     }
+    ]
+   },
+   "back L": {
+    "image": "a4a43fbd/B-L.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); 1\u00d7 small chip (0.3-1 mm); \u22127.5 total.",
+    "charged": true,
+    "points": -7.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 233,
+      "y": 1121,
+      "kind": "small",
+      "points": -6
+     },
+     {
+      "x": 230,
+      "y": 1750,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back R": {
+    "image": "a4a43fbd/B-R.jpg",
+    "verdict": "worn",
+    "reason": "2\u00d7 small chip (0.3-1 mm); \u221212 total.",
+    "charged": true,
+    "points": -12,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1578,
+      "y": 1960,
+      "kind": "small",
+      "points": -6
+     },
+     {
+      "x": 1575,
+      "y": 2455,
+      "kind": "small",
+      "points": -6
+     }
+    ]
+   }
+  },
+  "centering_front": {
+   "image": "a4a43fbd/front_centering.jpg",
+   "box": [
+    240,
+    831,
+    1601,
+    2729
+   ],
+   "worst": 50.5,
+   "lr": "49.5/50.5",
+   "tb": "49.5/50.5",
+   "px": {
+    "L": 52,
+    "R": 53,
+    "T": 49,
+    "B": 50
+   }
+  },
+  "surface_front": "a4a43fbd/front_surface.jpg",
+  "centering_back": {
+   "image": "a4a43fbd/back_centering.jpg",
+   "box": [
+    229,
+    834,
+    1581,
+    2731
+   ],
+   "worst": 54.5,
+   "lr": "54.5/45.5",
+   "tb": "46.2/53.8",
+   "px": {
+    "L": 73,
+    "R": 61,
+    "T": 61,
+    "B": 71
+   }
+  },
+  "surface_back": "a4a43fbd/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "back",
+    "description": "Y-shaped scratch in the top border",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "a4a43fbd/back_surface.jpg",
+    "x": 584,
+    "y": 867
+   }
+  ],
+  "centering_note": null,
+  "score": 872.5,
+  "band": "TAG 8.5",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -18.0,
+   "front_worst_plus_lean": 51.5,
+   "centering_back": -10.0,
+   "back_worst": 54.5,
+   "corners_edges": -89.5,
+   "surface": -10,
+   "raw": 872.5,
+   "cap": null,
+   "cap_reason": null,
+   "score": 872.5,
+   "band": "TAG 8.5"
+  }
+ },
+ "fbbd8d6d": {
+  "card_id": "c-fbbd8d6d",
+  "title": "2002 pokemon legendary collection reverse holo gyarados #12 psa 9",
+  "tab": "In review",
+  "old_score": 921.7,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "fbbd8d6d/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "fbbd8d6d/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "fbbd8d6d/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "fbbd8d6d/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "fbbd8d6d/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "fbbd8d6d/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "fbbd8d6d/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "fbbd8d6d/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "fbbd8d6d/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "fbbd8d6d/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1858,
+      "y": 1000,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "fbbd8d6d/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "fbbd8d6d/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "fbbd8d6d/B-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1485,
+      "y": 980,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back B": {
+    "image": "fbbd8d6d/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "fbbd8d6d/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "fbbd8d6d/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "fbbd8d6d/front_centering.jpg",
+   "box": [
+    258,
+    987,
+    1876,
+    3237
+   ],
+   "worst": 58.1,
+   "lr": "41.9/58.1",
+   "tb": "50.6/49.4",
+   "px": {
+    "L": 67,
+    "R": 93,
+    "T": 90,
+    "B": 88
+   }
+  },
+  "surface_front": "fbbd8d6d/front_surface.jpg",
+  "centering_back": {
+   "image": "fbbd8d6d/back_centering.jpg",
+   "box": [
+    270,
+    976,
+    1887,
+    3232
+   ],
+   "worst": 56.5,
+   "lr": "56.5/43.5",
+   "tb": "52.8/47.2",
+   "px": {
+    "L": 87,
+    "R": 67,
+    "T": 94,
+    "B": 84
+   }
+  },
+  "surface_back": "fbbd8d6d/back_surface.jpg",
+  "surface_charges": [],
+  "centering_note": null,
+  "score": 867.3,
+  "band": "TAG 8.5",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -109.2,
+   "front_worst_plus_lean": 59.1,
+   "centering_back": -18.0,
+   "back_worst": 56.5,
+   "corners_edges": -5.5,
+   "surface": 0,
+   "raw": 867.3,
+   "cap": null,
+   "cap_reason": null,
+   "score": 867.3,
+   "band": "TAG 8.5"
+  }
+ },
+ "8f942e4d": {
+  "card_id": "c-8f942e4d",
+  "title": "2007 pokemon ex power keepers holo walrein ex #99 psa 9",
+  "tab": "In review",
+  "old_score": 915.1,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "8f942e4d/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "8f942e4d/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "8f942e4d/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "8f942e4d/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "8f942e4d/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "8f942e4d/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "8f942e4d/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "8f942e4d/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "8f942e4d/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 246,
+      "y": 930,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back TR": {
+    "image": "8f942e4d/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1646,
+      "y": 912,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "8f942e4d/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 246,
+      "y": 2927,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BR": {
+    "image": "8f942e4d/B-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1655,
+      "y": 2925,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back T": {
+    "image": "8f942e4d/B-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 787,
+      "y": 902,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back B": {
+    "image": "8f942e4d/B-B.jpg",
+    "verdict": "worn",
+    "reason": "2\u00d7 white fleck (<0.3 mm); \u22123 total.",
+    "charged": true,
+    "points": -3.0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 982,
+      "y": 2943,
+      "kind": "fleck",
+      "points": -1.5
+     },
+     {
+      "x": 1162,
+      "y": 2943,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back L": {
+    "image": "8f942e4d/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "8f942e4d/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "8f942e4d/front_centering.jpg",
+   "box": [
+    240,
+    895,
+    1707,
+    2937
+   ],
+   "worst": 53.2,
+   "lr": "50.9/49.1",
+   "tb": "53.2/46.8",
+   "px": {
+    "L": 55,
+    "R": 53,
+    "T": 59,
+    "B": 52
+   }
+  },
+  "surface_front": "8f942e4d/front_surface.jpg",
+  "centering_back": {
+   "image": "8f942e4d/back_centering.jpg",
+   "box": [
+    216,
+    900,
+    1683,
+    2943
+   ],
+   "worst": 52.9,
+   "lr": "47.1/52.9",
+   "tb": "52.5/47.5",
+   "px": {
+    "L": 66,
+    "R": 74,
+    "T": 85,
+    "B": 77
+   }
+  },
+  "surface_back": "8f942e4d/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "back",
+    "description": "fine scratch line just inside the left edge",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "8f942e4d/back_surface.jpg",
+    "x": 224,
+    "y": 1720
+   }
+  ],
+  "centering_note": null,
+  "score": 915.5,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -50.4,
+   "front_worst_plus_lean": 54.2,
+   "centering_back": -3.6,
+   "back_worst": 52.9,
+   "corners_edges": -20.5,
+   "surface": -10,
+   "raw": 915.5,
+   "cap": null,
+   "cap_reason": null,
+   "score": 915.5,
+   "band": "TAG 9"
+  }
+ },
+ "33b4e64b": {
+  "card_id": "c-33b4e64b",
+  "title": "2003 pokemon play promo japanese 7000 exp points holo mew ex #007 psa 8",
+  "tab": "In review",
+  "old_score": 836.1,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "33b4e64b/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "33b4e64b/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "33b4e64b/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "33b4e64b/F-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1567,
+      "y": 2727,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "front T": {
+    "image": "33b4e64b/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "33b4e64b/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "33b4e64b/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "33b4e64b/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "33b4e64b/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "33b4e64b/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "33b4e64b/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 262,
+      "y": 2736,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BR": {
+    "image": "33b4e64b/B-BR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1555,
+      "y": 2712,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back T": {
+    "image": "33b4e64b/B-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 852,
+      "y": 846,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back B": {
+    "image": "33b4e64b/B-B.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1275,
+      "y": 2737,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "back L": {
+    "image": "33b4e64b/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "33b4e64b/B-R.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1570,
+      "y": 1263,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   }
+  },
+  "centering_front": {
+   "image": "33b4e64b/front_centering.jpg",
+   "box": [
+    240,
+    838,
+    1598,
+    2741
+   ],
+   "worst": 53.6,
+   "lr": "53.6/46.4",
+   "tb": "52.4/47.6",
+   "px": {
+    "L": 52,
+    "R": 45,
+    "T": 55,
+    "B": 50
+   }
+  },
+  "surface_front": "33b4e64b/front_surface.jpg",
+  "centering_back": {
+   "image": "33b4e64b/back_centering.jpg",
+   "box": [
+    221,
+    845,
+    1572,
+    2737
+   ],
+   "worst": 54.0,
+   "lr": "50.9/49.1",
+   "tb": "46.0/54.0",
+   "px": {
+    "L": 58,
+    "R": 56,
+    "T": 52,
+    "B": 61
+   }
+  },
+  "surface_back": "33b4e64b/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "back",
+    "description": "hair-line mark just inside the right edge",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "33b4e64b/back_surface.jpg",
+    "x": 1562,
+    "y": 1130
+   }
+  ],
+  "centering_note": null,
+  "score": 910.3,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -55.2,
+   "front_worst_plus_lean": 54.6,
+   "centering_back": -8.0,
+   "back_worst": 54.0,
+   "corners_edges": -16.5,
+   "surface": -10,
+   "raw": 910.3,
+   "cap": null,
+   "cap_reason": null,
+   "score": 910.3,
+   "band": "TAG 9"
+  }
+ },
+ "f2069484": {
+  "card_id": "c-f2069484",
+  "title": "2006 pokemon ex dragon frontiers holo mew gold star #101 psa 8",
+  "tab": "In review",
+  "old_score": 892.3,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "f2069484/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "f2069484/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "f2069484/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "f2069484/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "f2069484/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "f2069484/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "f2069484/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "f2069484/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "f2069484/B-TL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": true,
+    "points": -4,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 238,
+      "y": 863,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back TR": {
+    "image": "f2069484/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "f2069484/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "f2069484/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "f2069484/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "f2069484/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "f2069484/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "f2069484/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "photo_note": "edited photo with a black outline; the even light halo along the cut is from the edit, not charged",
+  "centering_front": {
+   "image": "f2069484/front_centering.jpg",
+   "box": [
+    220,
+    838,
+    1619,
+    2799
+   ],
+   "worst": 57.3,
+   "lr": "49.5/50.5",
+   "tb": "57.3/42.7",
+   "px": {
+    "L": 55,
+    "R": 56,
+    "T": 67,
+    "B": 50
+   }
+  },
+  "surface_front": "f2069484/front_surface.jpg",
+  "centering_back": {
+   "image": "f2069484/back_centering.jpg",
+   "box": [
+    212,
+    839,
+    1613,
+    2795
+   ],
+   "worst": 53.5,
+   "lr": "47.8/52.2",
+   "tb": "53.5/46.5",
+   "px": {
+    "L": 65,
+    "R": 71,
+    "T": 84,
+    "B": 73
+   }
+  },
+  "surface_back": "f2069484/back_surface.jpg",
+  "surface_charges": [],
+  "centering_note": null,
+  "score": 890.4,
+  "band": "TAG 8.5",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -99.6,
+   "front_worst_plus_lean": 58.3,
+   "centering_back": -6.0,
+   "back_worst": 53.5,
+   "corners_edges": -4,
+   "surface": 0,
+   "raw": 890.4,
+   "cap": null,
+   "cap_reason": null,
+   "score": 890.4,
+   "band": "TAG 8.5"
+  }
+ },
+ "91543b2e": {
+  "card_id": "c-91543b2e",
+  "title": "2005 pokemon ex emerald reverse holo rayquaza #9 psa 8",
+  "tab": "In review",
+  "old_score": 913.3,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "91543b2e/F-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "91543b2e/F-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "91543b2e/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "91543b2e/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "91543b2e/F-T.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22121.5 total.",
+    "charged": true,
+    "points": -1.5,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": [
+     {
+      "x": 1213,
+      "y": 753,
+      "kind": "fleck",
+      "points": -1.5
+     }
+    ]
+   },
+   "front B": {
+    "image": "91543b2e/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "91543b2e/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "91543b2e/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "91543b2e/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "91543b2e/B-TR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BL": {
+    "image": "91543b2e/B-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back BR": {
+    "image": "91543b2e/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "91543b2e/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "91543b2e/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "91543b2e/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "91543b2e/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen. Even halo from the photo edit not charged.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "photo_note": "edited photo with a black outline; the even light halo along the cut is from the edit, not charged",
+  "centering_front": {
+   "image": "91543b2e/front_centering.jpg",
+   "box": [
+    195,
+    751,
+    1456,
+    2512
+   ],
+   "worst": 54.1,
+   "lr": "52.7/47.3",
+   "tb": "45.9/54.1",
+   "px": {
+    "L": 58,
+    "R": 52,
+    "T": 51,
+    "B": 60
+   }
+  },
+  "surface_front": "91543b2e/front_surface.jpg",
+  "centering_back": {
+   "image": "91543b2e/back_centering.jpg",
+   "box": [
+    200,
+    752,
+    1459,
+    2510
+   ],
+   "worst": 53.2,
+   "lr": "46.8/53.2",
+   "tb": "49.0/51.0",
+   "px": {
+    "L": 59,
+    "R": 67,
+    "T": 72,
+    "B": 75
+   }
+  },
+  "surface_back": "91543b2e/back_surface.jpg",
+  "surface_charges": [
+   {
+    "face": "back",
+    "description": "curved white hair-line mark at the left edge",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "91543b2e/back_surface.jpg",
+    "x": 205,
+    "y": 2058
+   },
+   {
+    "face": "back",
+    "description": "faint curved hair-line mark above the bottom edge",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "91543b2e/back_surface.jpg",
+    "x": 570,
+    "y": 2491
+   }
+  ],
+  "centering_note": null,
+  "score": 912.5,
+  "band": "TAG 9",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -61.2,
+   "front_worst_plus_lean": 55.1,
+   "centering_back": -4.8,
+   "back_worst": 53.2,
+   "corners_edges": -1.5,
+   "surface": -20,
+   "raw": 912.5,
+   "cap": null,
+   "cap_reason": null,
+   "score": 912.5,
+   "band": "TAG 9"
+  }
+ },
+ "c7337851": {
+  "card_id": "c-c7337851",
+  "title": "2008 pokemon diamond and pearl majestic dawn holo leafeon lv x #99 psa 8",
+  "tab": "In review",
+  "old_score": 878.7,
+  "mode": "full",
+  "photos": "Alt full-size photos (dl22)",
+  "spots": {
+   "front TL": {
+    "image": "c7337851/F-TL.jpg",
+    "verdict": "not checkable",
+    "reason": "front corners F-TL and F-TR can't be checked: the photo is out of focus there and the light grey border blends into the holder, so whitening can't be told apart",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front TR": {
+    "image": "c7337851/F-TR.jpg",
+    "verdict": "not checkable",
+    "reason": "front corners F-TL and F-TR can't be checked: the photo is out of focus there and the light grey border blends into the holder, so whitening can't be told apart",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BL": {
+    "image": "c7337851/F-BL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front BR": {
+    "image": "c7337851/F-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "front T": {
+    "image": "c7337851/F-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front B": {
+    "image": "c7337851/F-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front L": {
+    "image": "c7337851/F-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "front R": {
+    "image": "c7337851/F-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back TL": {
+    "image": "c7337851/B-TL.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back TR": {
+    "image": "c7337851/B-TR.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 1546,
+      "y": 839,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BL": {
+    "image": "c7337851/B-BL.jpg",
+    "verdict": "worn",
+    "reason": "1\u00d7 white fleck (<0.3 mm); \u22124 total.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": [
+     {
+      "x": 247,
+      "y": 2684,
+      "kind": "fleck",
+      "points": -4
+     }
+    ]
+   },
+   "back BR": {
+    "image": "c7337851/B-BR.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "corner: fleck \u22124, small chip \u221215, large chip \u221230",
+    "marks": []
+   },
+   "back T": {
+    "image": "c7337851/B-T.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back B": {
+    "image": "c7337851/B-B.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back L": {
+    "image": "c7337851/B-L.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   },
+   "back R": {
+    "image": "c7337851/B-R.jpg",
+    "verdict": "clean",
+    "reason": "No whitening, nicks or chips seen.",
+    "charged": false,
+    "points": 0,
+    "rule": "edge: fleck \u22121.5, small chip \u22126, large chip \u221212",
+    "marks": []
+   }
+  },
+  "centering_front": {
+   "image": "c7337851/front_centering.jpg",
+   "box": [
+    225,
+    830,
+    1572,
+    2701
+   ],
+   "worst": 62.0,
+   "lr": "43.3/56.7",
+   "tb": "38.0/62.0",
+   "px": {
+    "L": 45,
+    "R": 59,
+    "T": 35,
+    "B": 57
+   }
+  },
+  "surface_front": "c7337851/front_surface.jpg",
+  "centering_back": {
+   "image": "c7337851/back_centering.jpg",
+   "box": [
+    221,
+    819,
+    1568,
+    2702
+   ],
+   "worst": 53.9,
+   "lr": "46.1/53.9",
+   "tb": "46.7/53.3",
+   "px": {
+    "L": 59,
+    "R": 69,
+    "T": 70,
+    "B": 80
+   }
+  },
+  "surface_back": "c7337851/back_surface.jpg",
+  "surface_charges": [],
+  "centering_note": null,
+  "score": null,
+  "band": "Not graded",
+  "not_graded_reason": "front corners F-TL and F-TR can't be checked: the photo is out of focus there and the light grey border blends into the holder, so whitening can't be told apart",
+  "breakdown": {
+   "rule": "rule_1216",
+   "start": 1000,
+   "centering_front": -156.0,
+   "front_worst_plus_lean": 63.0,
+   "centering_back": -7.6,
+   "back_worst": 53.9,
+   "corners_edges": null,
+   "surface": null,
+   "raw": null,
+   "cap": null,
+   "cap_reason": null,
+   "score": null,
+   "band": "Not graded",
+   "reason": "front corners F-TL and F-TR can't be checked: the photo is out of focus there and the light grey border blends into the holder, so whitening can't be told apart"
+  }
+ },
+ "8aa50a78": {
+  "card_id": "c-8aa50a78",
+  "tab": "Main",
+  "title": "2006 pokemon offense and defense of the furthest ends japanese 1st edition gold star holo mew #015 psa 8",
+  "old_score": 918.9,
+  "score": null,
+  "band": "Not graded",
+  "not_graded_reason": "Spots not clearly visible: front silver border against the white slab insert is too low-contrast to see whitening on F_TL, F_TR, F_BL, F_BR and edges F_T, F_B, F_L, F_R; front top cut sits at the photo edge.",
+  "breakdown": {
+   "score": null,
+   "band": "Not graded",
+   "reason": "Spots not clearly visible: front silver border against the white slab insert is too low-contrast to see whitening on F_TL, F_TR, F_BL, F_BR and edges F_T, F_B, F_L, F_R; front top cut sits at the photo edge."
   }
  }
 }

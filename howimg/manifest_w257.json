@@ -21341,7 +21341,10 @@
     "image": "23f05c02/front_surface.jpg"
    }
   ],
-  "centering_note": "Re-measured 17 Dec: front L/R 52.0/48.0, T/B 52.8/47.2; back 51.5/48.5, 51.0/49.0. Within 0.5 of the recorded 51.5/48.5, 52.3/47.7, 51.5/48.5, 51.0/49.0, so the score keeps the recorded values (F 53.3, B 51.5)."
+  "centering_note": "Re-measured 17 Dec: front L/R 52.0/48.0, T/B 52.8/47.2; back 51.5/48.5, 51.0/49.0. Within 0.5 of the recorded 51.5/48.5, 52.3/47.7, 51.5/48.5, 51.0/49.0, so the score keeps the recorded values (F 53.3, B 51.5).",
+  "site_score": 864,
+  "site_band": "TAG 8.5",
+  "site_score_note": "Site shows the harsher 16 Dec read (864). Images show the 17 Dec charges (909.4)."
  },
  "d460df00": {
   "card_id": "c-d460df00",

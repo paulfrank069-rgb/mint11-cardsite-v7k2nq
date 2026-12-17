@@ -19133,7 +19133,10 @@
     "description": "F-B white streak across the frame line near 039: slab lint, not charged (raised, own shadow in relief view)",
     "image": "23f05c02/front_surface.jpg"
    }
-  ]
+  ],
+  "site_score": 864,
+  "site_band": "TAG 8.5",
+  "site_score_note": "Site shows the harsher 16 Dec read (864). Images show the 17 Dec charges (909.4)."
  },
  "d460df00": {
   "card_id": "c-d460df00",

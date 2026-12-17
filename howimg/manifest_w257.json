@@ -28849,8 +28849,8 @@
   "card_id": "c-23f05c02",
   "title": "2006 Pokemon Nintendo Black Star Promo EX Collector's Tin Holo Rayquaza ex #039 PSA 8",
   "tab": "In review",
-  "score": 909.4,
-  "band": "TAG 9",
+  "score": 899.4,
+  "band": "TAG 8.5",
   "mode": "full",
   "recorded_centering": {
    "front_lr": "51.5/48.5",
@@ -28892,7 +28892,7 @@
    "front B": {
     "image": "23f05c02/F-B.jpg",
     "verdict": "clean",
-    "reason": "Edge itself is clean; the white thread above it near 039 is lint in the slab (raised, own shadow in relief); not charged.",
+    "reason": "Edge itself is clean; the white streak above it near 039 is charged as a surface mark (\u221210, harsher read).",
     "points": 0
    },
    "front L": {
@@ -28994,15 +28994,17 @@
   },
   "surface_back": "23f05c02/back_surface.jpg",
   "relief_back": "23f05c02/back_relief.jpg",
-  "surface_charges": [],
-  "surface_not_charged": [
+  "surface_charges": [
    {
     "face": "front",
-    "description": "F-B white streak across the frame line near 039: slab lint, not charged (raised, own shadow in relief view)",
-    "image": "23f05c02/front_surface.jpg"
+    "description": "white streak across the frame line near 039 (harsher read: charged as a surface mark; may be slab lint)",
+    "points": -10,
+    "rule": "\u221210 per mark / \u221225 per clear flaw",
+    "image": "23f05c02/front_surface.jpg",
+    "position_approximate": false
    }
   ],
-  "centering_note": "Re-measured 17 Dec: front L/R 52.0/48.0, T/B 52.8/47.2; back 51.5/48.5, 51.0/49.0. Within 0.5 of the recorded 51.5/48.5, 52.3/47.7, 51.5/48.5, 51.0/49.0, so the score keeps the recorded values (F 53.3, B 51.5).",
+  "surface_not_charged": [],
   "breakdown": {
    "rule": "rule_1216",
    "start": 1000,
@@ -29011,13 +29013,12 @@
    "centering_back": 0,
    "back_worst": 51.5,
    "corners_edges": -51,
-   "surface": 0,
-   "raw": 909.4,
+   "surface": -10,
+   "raw": 899.4,
    "cap": null,
    "cap_reason": null,
-   "score": 909.4,
-   "band": "TAG 9",
-   "pending": "site score 864 requested; marks behind 864 not found (see report)"
+   "score": 899.4,
+   "band": "TAG 8.5"
   }
  },
  "d460df00": {
@@ -29186,8 +29187,6 @@
    }
   ],
   "surface_not_charged": [],
-  "centering_note": "Re-measured 17 Dec: front 46.7/53.3, 53.0/47.0 and back L/R 48.1/51.9 match the recorded values. Back T/B measures 53.6/46.4, against 52.5/47.5 recorded (1.1 apart): the top inner line was read about 2.5 px early. The harsher 53.6 is kept on the image. Under the 16 Dec rule, B = 53.6 gives 920.8 (still TAG 9). The score shown is still the recorded 925.2, pending a decision.",
-  "score_note": "Back T/B re-measured 53.6/46.4 (recorded 52.5); harsher reading kept, so 925.2 becomes 920.8.",
   "breakdown": {
    "rule": "rule_1216",
    "start": 1000,

@@ -158,7 +158,8 @@
    "old_score": 944.7,
    "score": 864,
    "band": "TAG 8.5",
-   "note": "Harsher read from 16 Dec (864) chosen over 17 Dec 909.4. The how-graded images show the 17 Dec charges (909.4); the 864 read charged more back wear."
+   "note": "Requested 864, but no marks behind 864 were found. Circled marks total 909.4; counting the front white streak as a -10 surface mark (harsher read) gives 899.4, TAG 8.5. Waiting on Frank.",
+   "pending": true
   },
   "c-c7337851": {
    "tab": "In review",

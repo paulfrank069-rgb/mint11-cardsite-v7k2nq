@@ -107,7 +107,7 @@ def _sim(R, B, tradable, rb, mode, p1, cap, vol_win, ann, fee, borrow_bar):
         if rb[t]:
             g = 0.0
             for j in range(N):
-                g += B[t, j]
+                g += abs(B[t, j])   # gross exposure (shorts allowed in long/short families)
             scale = 0.0
             if g > 1e-12:
                 if mode == 0:
@@ -154,7 +154,7 @@ def run_grid(D, B, levs=LEVS, rebals=REBALS, vol_win=30, bars_per_day=1):
     """Run every (rebalance x leverage) variant of base signal B.
     Returns (rets float32 (C,T) of NET bar returns, list of dict(rebal, lev, avg_gross))."""
     B = np.nan_to_num(np.asarray(B, dtype=np.float64))
-    assert B.shape == D["R"].shape and (B >= -1e-12).all() and (B.sum(1) <= 1 + 1e-9).all()
+    assert B.shape == D["R"].shape and (np.abs(B).sum(1) <= 1 + 1e-9).all()
     codes = ["D4H" if (bars_per_day > 1 and r == "D") else r for r in rebals]
     rbs = np.array([rebal_mask(D["dates"], r) for r in codes])
     modes = np.array([0 if l[0] == "fix" else 1 for l in levs])

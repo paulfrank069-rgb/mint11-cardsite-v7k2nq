@@ -200,3 +200,33 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def run_spaces(names, out_csv=None, pooled=None):
+    """Walk-forward + hindsight ceiling for the given saved families. Returns (summary, ceiling) DataFrames."""
+    dates = E.load()["dates"]
+    X, CFG = load_fams(names)
+    a, b = dates.get_loc(COMMON_START), len(dates)
+    ceil = []
+    for f in X:
+        cg, md, sh = train_metrics(X[f], a, b)
+        ok = md <= 0.5
+        i = int(np.argmax(np.where(ok, cg, -9))); j = int(np.argmax(cg))
+        ceil.append(dict(family=f, n=len(cg), hindsight_best_cagr_dd50=cg[i], its_mdd=md[i], desc_dd50=CFG[f].desc[i],
+                         hindsight_best_cagr_any=cg[j], its_mdd_any=md[j], n_ge_790pct=int((cg >= 7.9).sum()),
+                         n_ge_790pct_dd50=int((ok & (cg >= 7.9)).sum()), max_sharpe=sh.max()))
+    spaces = {f: [f] for f in X}
+    if pooled:
+        spaces[pooled] = list(X)
+    cache, rows = {}, []
+    for sp, fl in spaces.items():
+        for su in SETUPS:
+            for s, (r, pk) in walk(X, CFG, dates, fl, su, cache).items():
+                rows.append(dict(space=sp, selector=s, setup=su, **evaluate(r, pk, dates)))
+    res = pd.DataFrame(rows)
+    if out_csv:
+        res.to_csv(out_csv, index=False)
+    g = res.groupby(["space", "selector"]).agg(usable_all3=("usable", "all"), min_cagr=("cagr", "min"), mean_cagr=("cagr", "mean"),
+        max_mdd=("mdd_fullspan", "max"), min_sharpe=("sharpe", "min"), min_winpos=("win_pos", "min"), min_exbest=("ex_best", "min"),
+        is_cagr=("is_cagr", "mean"), is_mdd=("is_mdd", "mean")).reset_index().sort_values("min_cagr", ascending=False)
+    return g, pd.DataFrame(ceil)

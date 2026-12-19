@@ -1,0 +1,4 @@
+family,n,hindsight_best_cagr_dd50,its_mdd,desc_dd50,hindsight_best_cagr_any,its_mdd_any,n_ge_790pct,n_ge_790pct_dd50,max_sharpe
+ALTMOM,4536,0.36297407558266004,0.44459673002063405,"ALTMOM long top3 of top20-by-30d-median-volume Binance USDT coins by 10d return, equal weight, only while BTC>SMA100 else cash | voltarget 40% cap 3x | rebal W1",0.760688832504572,0.8600360798582216,0,0,1.10099412949169
+ALTLS,3402,0.6067282574624577,0.4408386901833823,"ALTLS market-neutral momentum: long top3/short bottom3 of top20-by-volume coins by 10d return, 50% gross per side | fixed 1x | rebal W2",1.2148380893388562,0.8039725812915066,0,0,1.2655782648134744
+ALTTREND,1008,0.4183383495173809,0.36379348073211537,"ALTTREND each top100-by-volume coin in Donchian state (in at 20d-high close, out at 10d-low close) gets 1/100, rest cash, only while BTC>SMA100 | fixed 1x | rebal W2",1.0878052493725638,0.793232851714193,0,0,1.245823650879075

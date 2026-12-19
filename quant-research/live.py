@@ -33,7 +33,7 @@ def trace(D, B, lev_mode, lev_p, lev_cap, rebal, vol_win=30, bars_per_day=1):
         out[t] = eq * (1 - cost) - 1
         prev = rb[t]
         if rb[t]:
-            g = B[t].sum(); scale = 0.0
+            g = np.abs(B[t]).sum(); scale = 0.0
             if g > 1e-12:
                 if lev_mode == "fix":
                     scale = lev_p

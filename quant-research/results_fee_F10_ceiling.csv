@@ -1,0 +1,4 @@
+family,n,hindsight_best_cagr_dd50,its_mdd,desc_dd50,hindsight_best_cagr_any,its_mdd_any,n_ge_790pct,n_ge_790pct_dd50,max_sharpe
+H1MOM,1248,0.6856406798866816,0.48698622271434033,"1h Donchian: long at 168h high, exit at 84h low, long/flat, SOL | sampled once a day at the close of the 20:00 UTC bar, filled at next 1h close | voltarget 80% cap 3x",1.908708310705102,0.8110775409341946,0,0,1.5893357424844712
+H1REV,864,0.17238064503421202,0.4032705526660916,"1h reversal: long after 1h return < -2.5 sigma (168h std of 1h returns), exit after 3h or z crossing 0, slots6 | sampled once a day at the close of the 20:00 UTC bar, filled at next 1h close | fixed 3x",0.1734032896712796,0.5596914630631082,0,0,0.6840100174720938
+H1SEAS,144,0.0,0.0,"1h seasonality: long the top 4 hours-of-day by trailing-90d mean return, ETH | sampled once a day at the close of the 20:00 UTC bar, filled at next 1h close | fixed 3x",0.26870362051160024,0.9167181117153134,0,0,0.7093161317497828

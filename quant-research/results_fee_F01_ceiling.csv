@@ -1,0 +1,4 @@
+family,n,hindsight_best_cagr_dd50,its_mdd,desc_dd50,hindsight_best_cagr_any,its_mdd_any,n_ge_790pct,n_ge_790pct_dd50,max_sharpe
+F01_H1MOM,1248,0.8041922252828944,0.48082403176418387,"1h sign of 168h return, long/flat, slots6 | sampled every 1h bar, filled at next 1h close | fixed 1x | fee 0.01%",2.4967736569018206,0.7675768416490172,0,0,1.7284074544676962
+F01_H1REV,864,0.3354168814741978,0.44663430314542485,"1h reversal: long after 6h return < -1.5 sigma (168h std of 6h returns), exit after 3h or z crossing 0, slots6 | sampled every 1h bar, filled at next 1h close | fixed 2x | fee 0.01%",0.5646443709093394,0.7232458001145528,0,0,1.1401569680969093
+F01_H1SEAS,144,0.05040858627732492,0.4723682804595517,"1h seasonality: long the top 4 hours-of-day by trailing-90d mean return, slots6 | sampled every 1h bar, filled at next 1h close | fixed 1x | fee 0.01%",0.3050124589451937,0.9132268151514533,0,0,0.743552523486277

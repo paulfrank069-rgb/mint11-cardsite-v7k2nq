@@ -1,0 +1,4 @@
+family,n,hindsight_best_cagr_dd50,its_mdd,desc_dd50,hindsight_best_cagr_any,its_mdd_any,n_ge_790pct,n_ge_790pct_dd50,max_sharpe
+PAIRZ,240,-0.02304342585615926,0.3279918852292649,"PAIRZ all45: rolling-OLS z over 120 bars, enter |z|>1.5, exit z=0, stop |z|>4, equal-notional legs | 1d bars | sample W0 | voltarget 10% cap 3x | fee 0.1000%",-0.02304342585615926,0.3279918852292649,0,0,0.19878620493193142
+XSREV,756,0.06733506920137922,0.3858346456058477,"XSREV residual (beta to EW market, 60 bars): long 3 worst / short 3 best by 1-bar return among 10 coins | 1d bars | sample W0 | fixed 1x | fee 0.1000%",0.06733506920137922,0.3858346456058477,0,0,0.5655136081711309
+BETAN,156,0.2997816272920395,0.30642390473009784,"BETAN: long top 3 / short bottom 3 by 20-bar return, legs sized to equal beta to BTC (60-bar) | 1d bars | sample W3 | fixed 1x | fee 0.1000%",0.587640926394287,0.7312350224763127,0,0,1.0085055395332345

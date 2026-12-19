@@ -1,0 +1,3 @@
+family,n,hindsight_best_cagr_dd50,its_mdd,desc_dd50,hindsight_best_cagr_any,its_mdd_any,n_ge_790pct,n_ge_790pct_dd50,max_sharpe
+STKROT,4608,1.0573019367117302,0.3988864854958132,"long top 3 of [all_nolev] by 250d return, equal weight 1/3; rebalance ME; leverage voltarget 40% cap 3x",2.41874396938885,0.8211881205930599,0,0,1.7508141789553846
+STKLS,1296,0.5249726164416348,0.4281023106666929,"[all_lev] score=20d return/60d vol; hold 5 largest |score| long or short by sign, 1/5 each; rebalance W3; leverage fixed 1x",0.9534523168524369,0.9337023921993951,0,0,1.2255660837266011

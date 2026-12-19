@@ -1,0 +1,2 @@
+family,n,hindsight_best_cagr_dd50,its_mdd,desc_dd50,hindsight_best_cagr_any,its_mdd_any,n_ge_790pct,n_ge_790pct_dd50,max_sharpe
+MLSEL,6804,0.631672283985627,0.4691819181584047,MLSEL gb_deep target=fwd1d volscaled window=exp refit 1Mar/1Sep | rule abs2 | rebal W3 | voltarget 40% cap 3x,1.4600407603234453,0.9730730238315941,0,0,1.4115313449933786

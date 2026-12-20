@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1B1230">
+  <meta name="theme-color" content="#101225">
   <link rel="manifest" href="../manifest.webmanifest?v=20261130">
   <link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=20261130">
   <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png?v=20261130">
@@ -463,30 +463,307 @@ footer { color: var(--b4-muted); }
 main, .ship, .list, .parcel .pl { min-width: 0; }
 .ship-foot, footer, .sec-sub, .quiet, .parcel .cards, .legs li, .kv dd, .stage-note, .full, .note { overflow-wrap: anywhere; }
   </style>
+<style>
+/* Tracker workspace */
+:root {
+  --b4-night:#0d0f1e; --b4-leaf:#171a30; --b4-sleeve:#202541; --b4-line:#303450;
+  --b4-text:#f5f6ff; --b4-text-2:#c9cee7; --b4-muted:#a6afce;
+  --b4-lav:#c1b0ff; --b4-violet:#b8a1ff; --b4-lav-fill:#302b53;
+  --b4-champ:#dfd7ff; --b4-gold:#9b8bdb; --b4-gold-2:#d4c6ff;
+  --b4-gold-deep:#7864b8; --b4-gain:#69e4ca; --b4-ruby-text:#ffacbd;
+  --serif:"Segoe UI",Arial,sans-serif;
+}
+body {color:var(--ink);background:#0d0f1e;font:14px/1.4 var(--serif);font-variant-numeric:tabular-nums}
+#app {width:min(calc(100% - 32px),1376px);margin:auto;padding:0 0 calc(92px + env(safe-area-inset-bottom))}
+#app :is(h1,h2,h3) {color:var(--ink);line-height:1.2;font-weight:700}
+#app :is(button,select,summary){cursor:pointer;touch-action:manipulation}
+#app :is(button,select,input,summary,a):focus-visible{outline:2px solid var(--gain);outline-offset:2px}
+#app :is(input,select){font-size:16px}
+#app button{font-family:inherit}
+#tracker-workspace :is(h1,h2,h3,p){margin:0}
+#tracker-workspace button,.sheet-toolbar button {border:0;padding:0;color:inherit;background:none;text-align:inherit;line-height:1.35}
+#tracker-workspace button:hover,.sheet-toolbar button:hover{filter:brightness(1.16)}
+#app .icon{display:inline-block;width:18px;height:18px;vertical-align:middle;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+#app .desktop-only{display:none}
+.board-toolbar,.board-actions,.board-title,.board-search,.board-button,.review-callout,.review-callout button,.stage-head,.stage-head h3,.stage-symbol,.board-sort,.timing,.sheet-toolbar,.source-link,.board-caption,.board-notice{display:flex;align-items:center}
+.board-toolbar{flex-wrap:wrap;gap:12px 9px;padding:16px 0}
+.board-title{gap:10px}
+#tracker-workspace h1{font-size:29px;letter-spacing:-1.05px}
+.board-count,.lane-count{border-radius:7px;background:#22243c;color:#ccd0ec;font-size:12px;font-weight:600;padding:4px 8px}
+.board-actions{gap:9px;width:100%}
+#tracker-workspace .board-button,.board-search,#board-filters select{
+  min-height:42px;background:#17192d;border:1px solid #333652;border-radius:11px;
+  font-size:13px;gap:8px;padding-inline:11px;color:#d8daf1;font-weight:600
+}
+#tracker-workspace .board-button.has-filters{border-color:var(--lavender);color:var(--b4-lav)}
+#tracker-workspace .summary-link{margin-left:auto}
+.board-search{min-width:0;flex:1}
+.board-search .icon,.board-button .icon{width:17px;height:17px;color:#adb3d1}
+#app .board-search input{width:100%;min-width:0;background:none;border:none;outline:none;color:var(--ink);font-weight:400;padding:0}
+.board-search input::placeholder{color:#9ea5c4}
+.board-search:focus-within{border-color:var(--lavender)}
+#board-filters{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:15px;align-items:end}
+#board-filters label{flex:1;min-width:0;display:grid;gap:5px;font-size:12px;color:var(--b4-text-2)}
+#board-filters select{width:100%;min-width:0;max-width:100%;font:inherit}
+#tracker-workspace #clear-filters,#tracker-workspace .board-notice button{color:var(--b4-lav);font-size:13px;font-weight:600;min-height:40px}
+.review-callout{position:relative;isolation:isolate;overflow:hidden;gap:10px;border-radius:16px;padding:16px 14px;margin:0 0 17px;border:1px solid #4a426e;background:radial-gradient(ellipse at 63% 170%,#473973,transparent 72%),linear-gradient(110deg,#2d2651,#252447)}
+.review-lines{position:absolute;inset:0 0 0 auto;height:100%;width:53%;z-index:-1;opacity:.52}
+.review-icon{display:none}
+#tracker-workspace .review-callout h2{font-size:15px;letter-spacing:-.27px}
+#tracker-workspace .review-callout p{font-size:12px;color:#d4cbe9;margin-top:4px}
+#tracker-workspace #review-btn{background:#c2afff;color:#241946;font-weight:700;gap:5px;border-radius:10px;min-height:40px;justify-content:center;padding-inline:10px;margin-left:auto;flex:none;font-size:13px}
+#review-btn .icon{width:15px;height:15px}
+#stage-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid #303453;margin-bottom:10px}
+#stage-tabs button{color:#abb4d2;padding:7px 0 11px;position:relative;font-size:11.5px;font-weight:500;line-height:1.2;text-align:center;border-radius:9px 9px 0 0}
+#stage-tabs strong{font-size:20px;color:var(--ink);margin-bottom:5px;display:block}
+#stage-tabs button[aria-pressed="true"]{background:linear-gradient(0deg,color-mix(in srgb,var(--accent) 15%,transparent),transparent);color:var(--accent)}
+#stage-tabs button[aria-pressed="true"] strong{color:var(--accent)}
+#stage-tabs button[aria-pressed="true"]:after{content:"";height:3px;bottom:-1px;left:6%;right:6%;background:var(--accent);position:absolute;border-radius:5px}
+.board-notice{justify-content:space-between;gap:10px;flex-wrap:wrap}
+#tracker-workspace #board-message:not(.sr-only){padding:18px;color:var(--muted);text-align:center}
+.stage-lane,.stage-items,.stage-head,.stage-head h3,.stage-text,.stage-stat{min-width:0}
+.stage-head,.board-caption{justify-content:space-between;gap:6px}
+.stage-head{min-height:40px;margin-bottom:7px}
+#tracker-workspace .stage-head h3{gap:8px;font-size:17px;letter-spacing:-.3px}
+.stage-head h3 .icon{color:var(--accent)}
+.lane-count{font-size:12px;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+#tracker-workspace .board-sort{gap:6px;color:#bac1d9;font-size:12px;min-height:38px;margin-left:auto;flex:none}
+.board-sort .icon{width:15px;height:15px}
+.stage-items{display:grid;gap:9px}
+#tracker-workspace .stage-card{background:#191d34;border:1px solid #2e3352;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;width:100%;min-width:0;align-items:center;border-radius:14px;text-align:left;min-height:79px}
+#tracker-workspace .stage-card:is(:hover,:focus-visible){border-color:var(--accent);background:#202440}
+.stage-symbol{justify-content:center;width:40px;height:43px;border-radius:12px;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 24%,#0d1029),color-mix(in srgb,var(--accent) 6%,#131729));border:1px solid color-mix(in srgb,var(--accent) 19%,transparent);color:var(--accent)}
+#tracker-workspace .stage-symbol .icon{width:23px;height:23px}
+.stage-text strong,.stage-text small,.timing span{overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.stage-text strong{font-size:14.5px;letter-spacing:-.18px}
+.stage-text small{font-size:12px;color:#abb2d1;margin-top:4px}
+.stage-stat{display:grid;text-align:right;gap:4px;max-width:108px;justify-items:end}
+.metric{display:grid;gap:1px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.metric .board-amount{font-size:14px;color:var(--ink);font-weight:650}
+.timing{gap:5px;font-size:11px;color:#afb6d2;max-width:100%;min-width:0}
+#tracker-workspace .timing .icon{width:13px;height:13px}
+#tracker-workspace .stage-empty{font-size:13px;padding:15px 4px;text-align:center;color:var(--muted)}
+#unconfirmed-cards:not(:empty){margin-top:12px}
+.tracker-reports{display:grid;gap:10px;margin-top:20px}
+.tracker-reports details{background:#15182c;border:1px solid #303450;border-radius:14px;min-width:0}
+.tracker-reports summary{font-weight:600;cursor:pointer;padding:15px 16px;color:var(--ink);list-style:none}
+.tracker-reports summary::-webkit-details-marker{display:none}
+.tracker-reports summary:after{float:right;content:"+";font-size:19px;color:var(--b4-lav);line-height:1}
+.tracker-reports details[open]>summary:after{content:"−"}
+.report-content{padding:12px 16px 18px;min-width:0;overflow-wrap:anywhere;margin:0;border-top:1px solid var(--line)}
+.report-content #title{font-size:20px;margin:0}
+.report-content .sum{background:#1a1e36;border-color:#363957}
+.report-content .list{border-top-color:#393e60}
+.report-content .item,.report-content .lhead{border-bottom-color:#333958}
+.report-content .summary{margin-top:14px}
+.report-content .notes{margin-top:14px}
+.report-content .r,.report-content .row-btn>*{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.report-content .row-btn .name{font-weight:600}
+.report-content .row-btn{color:var(--ink)}
+#app .notes{margin-top:14px}
+#app footer{font-size:13px;margin:24px 0 0;overflow-wrap:anywhere}
+#card-sheet{width:min(100%,640px);max-width:100%;border:1px solid #3a4061;box-shadow:0 24px 70px #060713aa;border-radius:21px 21px 0 0;color:var(--ink);background:#121527;padding:0;max-height:94vh;max-height:94dvh;margin:auto auto 0;overflow:hidden}
+#card-sheet[open]{display:flex;flex-direction:column}
+#card-sheet::backdrop{background:#050715b8;backdrop-filter:blur(4px)}
+body:has(#card-sheet[open]){overflow:hidden}
+.sheet-toolbar{padding:10px 10px 10px 16px;gap:4px;border-bottom:1px solid var(--line);flex:none}
+#card-sheet .sheet-toolbar h2{font-size:16px;line-height:1.25;letter-spacing:-.3px;margin:0 auto 0 0;min-width:0;overflow-wrap:anywhere;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.sheet-toolbar button{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:12px;color:#c6cde7}
+.sheet-toolbar button:is(:hover,[aria-pressed=true]),#sheet-close{background:#2b2e4e;color:var(--ink)}
+#sheet-body{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-color:#4c5076 transparent;padding:14px 14px calc(20px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+#sheet-body .card-actions{padding:0;margin:8px 0 14px}
+#sheet-body .history-btn{min-height:42px;justify-content:center}
+#sheet-body .panel{padding:0;gap:12px}
+#sheet-body .panel>div,.sheet-metrics{background:#1b1f38;padding:15px;border:1px solid #333857;border-radius:15px;min-width:0}
+#sheet-body .panel>div{overflow-wrap:anywhere}
+#sheet-body .panel h3{margin:0 0 12px;font-size:16px;color:var(--ink)}
+#sheet-body :is(.lines,.lines li,.lines .amt,.outs,.out,.comps,.sales,.grade,.kv,.sold-kv,.ev,.full,.kv dd,.sales li,.sales .pr){min-width:0;overflow-wrap:anywhere;white-space:normal}
+#sheet-body :is(.ev,.grade,.out){background:#151931}
+.sheet-metrics{margin:0 0 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sheet-metrics dt{font-size:11px;color:#b3bad7;margin-bottom:5px}
+.sheet-metrics dd{margin:0;font-weight:600;font-size:14px}
+.source-links{display:flex;gap:9px;flex-wrap:wrap}
+.source-link{gap:6px;min-height:42px;color:var(--b4-lav)}
+.source-link .icon{height:15px;width:15px}
+.masked :is(.board-amount,.stage-text small,.sheet-metrics dd,.report-content .note,.lines .basis,.ev p,.out .note,.sales .pr,.notes li,.quiet,.full,.stage-note,.sold-kv dd,.kv dd){filter:blur(7px);user-select:none}
+.masked .board-amount{display:inline-block}
+@media(max-width:365px){
+  #tracker-workspace h1{font-size:24px}.board-title{gap:6px}.board-count{font-size:11px}
+  #tracker-workspace .summary-link{font-size:12px;padding-inline:8px}
+  #stage-tabs button{font-size:10px}
+  #tracker-workspace .stage-card{padding:11px 9px;gap:8px}.stage-symbol{width:33px;height:36px}
+  #tracker-workspace #review-btn{font-size:12px}.stage-stat{max-width:92px}
+  .stage-text strong{font-size:13.5px}.stage-text small{font-size:11px}.metric .board-amount{font-size:13px}
+}
+@media(min-width:760px){
+  #app{width:min(calc(100% - 64px),1376px);padding-bottom:40px}
+  #app .desktop-only{display:flex}#app .phone-only{display:none}
+  .board-toolbar{padding:19px 0;gap:12px}
+  #tracker-workspace h1{font-size:34px}
+  .board-actions{width:auto}.board-search{width:222px}
+  #app .board-search input{font-size:14px}
+  #tracker-workspace .board-button{font-size:14px;padding-inline:14px}
+  #board-filters{justify-content:end}
+  #board-filters label{max-width:210px}
+  .review-callout{margin-bottom:17px;padding:18px 24px;gap:17px;border-radius:18px}
+  .review-icon{background:#514276;color:#c3adff;width:50px;height:50px;border-radius:14px;display:grid;place-items:center}
+  #app .review-icon .icon{width:27px;height:27px}
+  #tracker-workspace .review-callout h2{font-size:22px;letter-spacing:-.45px}
+  #tracker-workspace .review-callout p{font-size:14px}
+  #tracker-workspace #review-btn{font-size:14px;padding:10px 16px}
+  .review-lines{right:7%;opacity:.95;width:55%}
+  .board-caption{justify-content:space-between;margin-bottom:7px}
+  #tracker-workspace .board-caption h2{font-size:18px;letter-spacing:-.3px}
+  #stage-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start;gap:10px}
+  .stage-lane{background:#121528;border:1px solid #242841;border-radius:16px;padding:8px;position:relative}
+  .stage-lane:before{content:"";top:0;left:15px;right:15px;height:3px;background:var(--accent);border-radius:0 0 4px 4px;position:absolute}
+  .stage-head{gap:3px;min-height:40px;margin:0 0 8px;padding-inline:3px}
+  #tracker-workspace .stage-head h3{font-size:13.8px;gap:5px;letter-spacing:-.2px}
+  #tracker-workspace .stage-head h3 .icon{width:16px;height:16px}
+  #tracker-workspace .lane-count{font-weight:700;padding:3px 5px;min-width:21px;text-align:center}
+  #tracker-workspace .stage-card{padding:11px 10px;grid-template-columns:36px minmax(0,1fr);gap:8px 0;min-height:130px;border-radius:12px}
+  .stage-symbol{width:33px;height:33px;border-radius:10px}
+  #tracker-workspace .stage-symbol .icon{width:20px;height:20px}
+  .stage-text{grid-row:2;grid-column:1/-1}
+  .stage-text strong{font-size:14px}
+  .stage-text small{font-size:11.5px;-webkit-line-clamp:1}
+  .stage-stat{display:contents}
+  .metric{grid-row:3;grid-column:1/-1;display:flex;align-items:baseline;gap:6px;justify-content:space-between;flex-wrap:wrap}
+  .timing{grid-row:1;grid-column:2;align-self:start;justify-self:end;max-width:100%;text-align:right;padding-top:3px}
+  #tracker-workspace .board-expand{justify-content:center;align-items:center;width:100%;min-height:36px;color:#a9b2d8;font-size:12px;font-weight:600;margin-top:6px}
+  .board-expand .icon{width:14px;margin-left:4px}
+  #stage-board.one-lane{grid-template-columns:minmax(0,1fr)}
+  :is(.one-lane,#unconfirmed-cards) .stage-items{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+  #card-sheet{margin:auto 0 auto auto;height:100dvh;max-height:100dvh;border-radius:22px 0 0 22px}
+  #card-sheet .sheet-toolbar{padding:13px 16px 13px 22px}
+  #card-sheet .sheet-toolbar h2{font-size:19px}
+  #sheet-body{padding:20px 22px 30px}
+  .sheet-metrics dt{font-size:13px}.sheet-metrics dd{font-size:16px}
+}
+@media(min-width:760px) and (max-width:1099px){
+  #stage-board{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .board-toolbar{gap:8px}.board-search{width:165px}
+  #tracker-workspace .board-button{font-size:13px;padding-inline:10px}
+}
+
+</style>
+<style>
+/* Card Hunt navigation. Do not put account data in the header. */
+[hidden]{display:none!important}
+.ch-bar,.ch-bar *,#lock-view,#lock-view *{box-sizing:border-box}
+.ch-bar{position:relative;z-index:30;background:#101225;color:#f5f6ff;border-bottom:1px solid #282a44;text-align:left;font:14px/1.35 "Segoe UI",Arial,sans-serif}
+.ch-bar svg,#lock-view .ch-glyph{flex:none;vertical-align:middle}
+.ch-bar a,.ch-bar button,.ch-bar summary{margin:0;text-decoration:none;border:0;font:inherit;color:inherit;letter-spacing:normal;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ch-bar a:hover{text-decoration:none;color:#fff}
+.ch-bar :is(a,button,summary):focus-visible,#lock-view button:focus-visible{outline:3px solid #60e4ca;outline-offset:2px}
+.ch-wrap,.ch-logo,.ch-tools,.ch-nav,.ch-nav a,.ch-tools button,.ch-more summary,.ch-more a{display:flex;align-items:center}
+.ch-wrap{width:min(100% - 32px,1376px);margin:auto;justify-content:space-between;height:59px}
+.ch-wrap .ch-logo{gap:9px;font-size:19px;font-weight:700;letter-spacing:-.6px;white-space:nowrap;color:#f5f6ff}
+.ch-logo svg{width:30px;height:30px}
+.ch-glyph{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.ch-tools{gap:1px;margin-right:-7px}
+.ch-tools button,.ch-tools summary{position:relative;justify-content:center;width:44px;height:44px;padding:0;color:#c0c6e4;background:transparent;border-radius:11px;box-shadow:none}
+.ch-tools button:is(:hover,[aria-pressed=true]),.ch-more[open] summary,.ch-tools summary:hover{color:#7cf7de;background:#28294b}
+#mask-btn .ch-cross{display:none}
+#mask-btn[aria-pressed=true] .ch-cross{display:inline}
+.ch-bar .lbl-t,#lock-view .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ch-nav{position:fixed;z-index:32;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:6px;background:rgba(19,21,41,.985);border-top:1px solid #303350;padding:6px 8px max(8px,env(safe-area-inset-bottom))}
+.ch-nav a{position:relative;justify-content:center;flex:1;flex-direction:column;gap:4px;min-height:48px;padding:3px 10px;color:#aeb5d1;font-size:12px;font-weight:600}
+.ch-nav a[aria-current]{color:#c3afff}
+.ch-nav a[aria-current]::before{content:"";position:absolute;top:-7px;left:calc(50% - 22px);background:#b59cff;width:44px;height:3px;border-radius:0 0 4px 4px;box-shadow:0 0 22px #ad90ffbd}
+.ch-more{position:relative;margin:0;border:0;padding:0;background:none;overflow:visible}
+.ch-more summary{list-style:none}
+.ch-more summary::-webkit-details-marker{display:none}
+.ch-more summary::before,.ch-more summary::after{display:none}
+.ch-more nav{position:absolute;right:0;top:calc(100% + 6px);padding:5px;min-width:172px;box-shadow:0 12px 30px #06091588;border:1px solid #3c4163;background:#1b1e36;border-radius:13px}
+.ch-more nav a{gap:12px;padding:12px 15px;min-height:46px;border-radius:9px;font-weight:600;color:#eff0ff}
+.ch-more .ch-glyph{color:#c5b4ff}
+.ch-more nav a:hover,.ch-more nav a:focus-visible{background:#302e54}
+@media(min-width:760px){
+ .ch-wrap{width:min(100% - 64px,1376px);display:grid;grid-template-columns:1fr auto 1fr;height:72px}
+ .ch-wrap .ch-logo{font-size:21px;justify-self:start}.ch-logo svg{width:34px;height:34px}
+ .ch-tools{gap:9px;margin:0;justify-self:end}
+ .ch-tools button,.ch-tools summary{height:38px;width:38px;background:#1a1d36;border:1px solid #303350}
+ .ch-tools .ch-glyph{width:19px;height:19px}
+ .ch-nav{position:static;gap:8px;padding:0;border:0;background:transparent}
+ .ch-nav a{flex:none;flex-direction:row;gap:9px;padding:10px 17px;min-height:44px;font-size:14px;border-radius:11px}
+ .ch-nav .ch-glyph{width:19px;height:19px}
+ .ch-nav a[aria-current]{background:#302b53;color:#c8b8ff}
+ .ch-nav a[aria-current]::before{display:none}
+}
+@media(max-width:350px){.ch-wrap{width:calc(100% - 22px)}.ch-wrap .ch-logo{font-size:17px;gap:5px}.ch-tools{gap:0}}
+/* The original form controls and status IDs stay in the DOM. */
+#lock-view{font:15px/1.45 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;min-height:calc(100svh - 70px);padding:24px 0 max(88px,env(safe-area-inset-bottom));margin:0 auto;width:100%;color:#f5f6ff}
+#lock-view .lock-card{width:min(394px,100%);position:relative;isolation:isolate;border-radius:24px;border:1px solid #3a3b60;background:radial-gradient(ellipse at 50% 0%,#302a54 0%,transparent 65%),#171a30;padding:32px 28px 26px;box-shadow:0 18px 65px #07081959;text-align:center;overflow:hidden}
+#lock-view .lock-card::before,#lock-view .lock-card::after{display:none}
+#lock-view .ch-lock-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border:1px solid #61558f;border-radius:18px;background:#473d73;color:#d4c6ff}
+#lock-view .ch-lock-mark .ch-glyph{width:29px;height:29px}
+#lock-view .ch-lock-title{font:700 27px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.7px;margin:0 0 10px;color:#faf9ff}
+#lock-view .ch-lock-sub{font:14px/1.5 "Segoe UI",Arial,sans-serif;margin:0 auto 21px;color:#bfc3e0;max-width:275px}
+#lock-view form{display:grid;gap:12px;margin:0}
+#lock-view #pw,#lock-view #unlock-btn{font:16px/1.25 "Segoe UI",Arial,sans-serif;min-height:49px;width:100%;margin:0;padding:12px 15px;border-radius:12px;letter-spacing:0}
+#lock-view #pw{border:1px solid #484b70;background:#101225;color:#f5f6ff}
+#lock-view #pw::placeholder{color:#a7abc7}
+#lock-view #pw:focus{border-color:#baabff;outline:0;box-shadow:0 0 0 3px #ab99ff2e}
+#lock-view #unlock-btn{background:#bfaeff;border:0;color:#1d153d;font-weight:700;box-shadow:none;cursor:pointer;text-transform:none}
+#lock-view #unlock-btn:disabled{opacity:.65;cursor:progress}
+#lock-view #busy,#lock-view #err{font:14px/1.4 "Segoe UI",Arial,sans-serif;margin:3px 0 0;text-align:center}
+#lock-view #busy{color:#cac6ea;display:flex;align-items:center;justify-content:center;gap:8px}
+#lock-view #err{color:#ffacbd}
+#lock-view .ch-lock-foot{margin:19px 0 0;font:13px/1.5 "Segoe UI",Arial,sans-serif;color:#aeb5d1}
+@media(max-width:759px){#lock-view .lock-card{padding:28px 22px 23px}#lock-view{min-height:calc(100svh - 140px);padding:30px 0}}
+@media(max-width:759px){
+ .ch-nav{background:#131529}
+ #lock-view{padding-inline:16px}
+ html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+#app[hidden] ~ footer{display:none}
+@media(prefers-reduced-motion:reduce){#lock-view *,#app *{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+
+</style>
+<style>
+/* Only the fixed mobile bar needs room below the final row. */
+@media (max-width: 759.98px) {
+  html {
+    --ch-nav-inset: max(8px, env(safe-area-inset-bottom, 0px));
+    /* Border + top padding + tap target + safe inset + breathing room. */
+    --ch-nav-space: calc(1px + 6px + 48px + var(--ch-nav-inset) + 32px);
+    scroll-padding-bottom: var(--ch-nav-space);
+  }
+  .ch-nav { padding-bottom: var(--ch-nav-inset); }
+  #app, #lock-view { padding-bottom: var(--ch-nav-space); }
+  #lock-view { min-height: calc(100svh - 60px); }
+}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <nav class="site-nav" aria-label="Site">
-        <a href="../../">Cards</a>
-        <a href="../">Money</a>
-        <a href="./" aria-current="page">Tracker</a>
-      </nav>
-      <div class="head-row">
-        <div>
-          <p class="eyebrow">Mint 11 Hobby Hub</p>
-          <h1 id="title">Owned cards tracker</h1>
-          <p class="quiet" id="meta">Private. Unlock with the Money password to view.</p>
-          <p class="quiet" id="rule" hidden></p>
-        </div>
-        <div class="head-btns"><button type="button" class="btn" id="mask-btn" hidden aria-pressed="false" title="Blur all amounts on screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl-t">Hide amounts</span></button><button type="button" class="btn" id="lock-btn" hidden>Lock</button></div>
-      </div>
-    </header>
-
-    <section class="lock" id="lock-view" aria-labelledby="lock-h">
+<header class="ch-bar">
+  <div class="ch-wrap">
+    <a class="ch-logo" href="../../app/#hunt" aria-label="Card Hunt home"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="24" rx="5" fill="#60e4ca" transform="rotate(-11 12 18)"/><rect x="11" y="3" width="20" height="25" rx="5" fill="#aa90fd" stroke="#101225" stroke-width="2.1" transform="rotate(11 21 15)"/><path fill="#201d42" d="M21 7.5c.7 5.2 2.1 6.8 7.2 7.5-5.1.7-6.5 2.4-7.2 7.6-.7-5.2-2-6.9-7.2-7.6 5.2-.7 6.5-2.3 7.2-7.5Z"/></svg>Card Hunt</a>
+    <nav class="ch-nav" aria-label="Primary">
+      <a href="../../app/#hunt"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>Hunt</a>
+      <a href="./" aria-current="page"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 8v8m4-8v5m4-5v7"/></svg>Tracker</a>
+      <a href="../"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2H6a2 2 0 0 1 0-4"/><path d="M21 12h-5a2 2 0 1 0 0 4h5"/></svg>Money</a>
+    </nav>
+    <div class="ch-tools">
+      <button type="button" id="mask-btn" hidden aria-pressed="false" title="Hide or show amounts"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.2"/><path class="ch-cross" d="M3 3l18 18"/></svg><span class="lbl-t">Hide amounts</span></button>
+      <button type="button" id="lock-btn" hidden title="Lock" aria-label="Lock"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></button>
+      <details class="ch-more">
+        <summary title="More" aria-label="More options"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg></summary>
+        <nav aria-label="More Card Hunt tools">
+          <a href="../../app/#short"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 7L12 18l-6.3 3.2 1.2-7-5-4.9 7-1Z"/></svg>Must Bid</a>
+          <a href="../../app/#pipeline"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h13M3 19h8"/><circle cx="19" cy="18" r="3"/></svg>Pipeline</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+  <section class="lock" id="lock-view" aria-labelledby="lock-h">
       <div class="lock-card">
-        <h2 id="lock-h">Owned cards</h2>
-        <p>Same password as the Money page. Decrypted only in this tab.</p>
+        <div class="ch-lock-mark"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></div>
+        <h1 id="lock-h" class="ch-lock-title">Unlock Tracker</h1>
+        <p class="ch-lock-sub">Use your Money password to open Tracker and Money in this tab.</p>
         <form id="unlock-form" autocomplete="off">
           <label for="pw" class="sr-only">Password</label>
           <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
@@ -494,31 +771,57 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
           <p class="busy" id="busy" hidden><span class="spin" aria-hidden="true"></span><span id="busy-text">Decrypting…</span></p>
           <p class="err" id="err" role="alert" hidden></p>
         </form>
+        <p class="ch-lock-foot">Data is decrypted only in this tab.</p>
       </div>
     </section>
-
-    <main id="app" hidden>
-      <section class="ship" aria-labelledby="ship-h" id="ship" hidden></section>
-
-      <section class="summary" aria-label="Summary" id="summary"></section>
-
-      <h2 class="sec">Cards</h2>
-      <p class="sec-sub">Tap a card for its costs, outcomes, last solds, shipping and result.</p>
-      <div class="filters" id="filters" role="group" aria-label="Filter cards" hidden></div>
-      <div class="list" id="list"></div>
-
-      <h2 class="sec" id="sold-h">Sold</h2>
-      <p class="sec-sub" id="sold-sub">Closed sales. Not counted in the in-play totals above.</p>
-      <div class="list sold-list" id="sold" aria-labelledby="sold-h"></div>
-
+  <main id="app" hidden>
+    <section id="tracker-workspace" aria-label="Card tracker"></section>
+    <section class="tracker-reports" aria-label="Reports and records">
+      <details id="totals-section">
+        <summary>Portfolio summary</summary>
+        <div class="report-content">
+          <h2 id="title">Owned cards tracker</h2>
+          <p class="quiet" id="meta"></p>
+          <p class="quiet" id="rule" hidden></p>
+          <section class="summary" aria-label="Summary" id="summary"></section>
+        </div>
+      </details>
+      <details id="ship-section">
+        <summary>Shipments</summary>
+        <section class="ship report-content" aria-labelledby="ship-h" id="ship" hidden></section>
+      </details>
+      <details id="all-section">
+        <summary>Cards in play</summary>
+        <div class="report-content">
+          <p class="sec-sub">Select a card to see its costs, grading outcomes, sales and shipping history.</p>
+          <div class="filters" id="filters" role="group" aria-label="Filter cards" hidden></div>
+          <div class="list" id="list"></div>
+        </div>
+      </details>
+      <details id="sold-section">
+        <summary id="sold-h">Sold results</summary>
+        <div class="report-content">
+          <p class="sec-sub" id="sold-sub"></p>
+          <div class="list sold-list" id="sold" aria-labelledby="sold-h"></div>
+        </div>
+      </details>
       <section class="notes" aria-labelledby="notes-h" id="notes-sec" hidden>
         <h2 id="notes-h">Notes and gaps</h2>
         <ul id="notes"></ul>
       </section>
-    </main>
+    </section>
+    <footer>Figures reflect the latest saved data. Sold cards are excluded from in-play totals.</footer>
+    <dialog id="card-sheet" aria-labelledby="sheet-name">
+      <div class="sheet-toolbar">
+        <h2 id="sheet-name"></h2>
+        <button type="button" id="sheet-mask" aria-label="Hide amounts"></button>
+        <button type="button" id="sheet-lock" aria-label="Lock tracker"></button>
+        <button type="button" id="sheet-close" aria-label="Close card details"></button>
+      </div>
+      <div id="sheet-body" tabindex="0" role="region" aria-label="Card details"></div>
+    </dialog>
+  </main>
 
-    <footer><p>A record, regenerated from new encrypted data (<code>money/tracker/tracker.enc.json</code>). Figures are as computed in that data; nothing on this page is live or editable.</p></footer>
-  </div>
 
 <script>
 (() => {
@@ -585,10 +888,10 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
   const dateTxt = (s) => {
     if (blank(s)) return "";
     const d = new Date(s);
-    return isNaN(d) ? String(s) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    return isNaN(d) ? clean(s) : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   };
   const FLAG_RE = /\b(UNVERIFIED|ESTIMATED?|ASSUMED|OLD COMP|PROXY|GUIDE)\b/i;
-  const chip = (txt) => blank(txt) ? "" : `<span class="chip">${esc(String(txt).toUpperCase())}</span>`;
+  const chip = (txt) => blank(txt) ? "" : `<span class="chip">${t(String(txt).toUpperCase())}</span>`;
   const flagChips = (...texts) => {
     const seen = new Set();
     for (const x of texts) { const m = String(x || "").match(new RegExp(FLAG_RE, "gi")) || []; m.forEach((f) => seen.add(f.toUpperCase().replace(/^ESTIMATED$/, "ESTIMATE"))); }
@@ -610,6 +913,19 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
   // ---------- render ----------
   let state = null;
   function render(D) {
+    // Keep the payload totals intact. A closed record must never be in an active lane.
+    const valid = list => Array.isArray(list) ? list.filter(c=>c && typeof c==='object') : [];
+    const closed = valid(D.sold);
+    const ids = new Set(closed.map(c=>c.id).filter(id=>!blank(id)));
+    const isClosed = c => [c.status,c.stage,c.stage_label,c.workflow_stage,c.location].some(v=>/^sold$/i.test(String(v||"").trim()));
+    const all = valid(D.cards);
+    for (const c of all.filter(isClosed)) {
+      if(!blank(c.id)&&ids.has(c.id))continue;
+      closed.push(c);
+      if(!blank(c.id))ids.add(c.id);
+    }
+    const active = all.filter(c=>!isClosed(c)&&(blank(c.id)||!ids.has(c.id)));
+    D = {...D,cards:active,sold:closed};
     state = D;
     const T = D.totals || {};
     const cards = Array.isArray(D.cards) ? D.cards : [];
@@ -638,7 +954,7 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
         <p class="k">Expected P&amp;L</p>
         <p class="v num ${tone(ev.ev_pnl_usd)}">${sUsd(ev.ev_pnl_usd)}</p>
         <p class="thb num ${tone(ev.ev_pnl_thb)}">${sThb(ev.ev_pnl_thb)}</p>
-        <p class="lbl">EV P&amp;L — probability-weighted, study rates, not a haircut${Array.isArray(ev.cards) ? ` · ${ev.cards.length} card${ev.cards.length === 1 ? "" : "s"} with EV` : ""}</p>
+        <p class="lbl">Probability-weighted P&amp;L using study rates${Array.isArray(ev.cards) ? ` · ${ev.cards.length} card${ev.cards.length === 1 ? "" : "s"} with EV` : ""}</p>
         <div class="small">
           <div><span>P&amp;L at our call</span><b class="num ${tone(call.pnl_usd)}">${sUsd(call.pnl_usd)}${isNum(call.pnl_thb) ? ` · ${sThb(call.pnl_thb)}` : ""}</b></div>
           <div><span>At our call, without ${esc(p7Name)}</span><b class="num ${tone(ex.pnl_usd)}">${sUsd(ex.pnl_usd)}${isNum(ex.pnl_thb) ? ` · ${sThb(ex.pnl_thb)}` : ""}</b></div>
@@ -669,6 +985,7 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
     const notes = (Array.isArray(D.notes) ? D.notes : []).filter((n) => !blank(n));
     $("notes").innerHTML = notes.map((n) => `<li>${t(n)}</li>`).join("");
     $("notes-sec").hidden = !notes.length;
+    stageUX.mount();
   }
 
   function realResult(c) {
@@ -834,14 +1151,20 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
     </div>`;
   }
 
-  // Sold comp link: only when the payload gives a real http(s) URL; otherwise plain text.
-  // PriceCharting is never an href.
+  // Use supplied links only. Reject credentials, protected routes and sensitive parameters.
   const safeUrl = (u) => {
-    if (typeof u !== "string") return null;
-    const s = u.trim();
-    if (!/^https?:\/\//i.test(s)) return null;
-    try { if (/(^|\.)pricecharting\.com$/i.test(new URL(s).hostname)) return null; } catch { return null; }
-    return s;
+    if (typeof u !== "string" || !/^https:\/\//i.test(u.trim())) return null;
+    try {
+      const x = new URL(u.trim());
+      if(x.protocol !== "https:" || x.username || x.password || x.hash ||
+          /(^|\.)(pricecharting\.com|psacard\.com|taggrading\.com|cgccards\.com|beckett\.com)\.?$/i.test(x.hostname)) return null;
+      if(/(?:^|\/)(?:cert(?:ificate|ification)?s?|slab|login|oauth|signin|access[-_]token)(?:[\/_-]|$)/i.test(decodeURIComponent(x.pathname)))return null;
+      for (const [k,v] of x.searchParams) {
+        if(/auth|cert|slab|secret|password|passcode|pwd|credential|session|signature|token|api[-_]?key|^key$|^sig$|^code$|redirect|^access/i.test(k) ||
+            /(?:https?:\/\/|bearer\s|[?&](?:token|key|cert)=)/i.test(v))return null;
+      }
+      return x.href;
+    } catch { return null; }
   };
   const compUrl = (x) => x ? safeUrl(x.url) : null;
   const compLink = (x, html) => { const u = compUrl(x); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${html}</a>` : html; };
@@ -945,7 +1268,7 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
   // ---------- shipping (static data from CT; the page only links to the given track_url) ----------
   const ST_KNOWN = new Set(["awaiting_tracking", "unchecked", "label_created", "in_transit", "out_for_delivery", "delivered", "exception"]);
   const IN_TRANSIT = new Set(["in_transit", "out_for_delivery", "label_created", "exception", "unchecked"]);
-  const STAGES_DEFAULT = ["Bought", "Shipped to SMC", "At SMC", "At grader", "Shipped back", "Delivered to Frank"];
+  const STAGES_DEFAULT = ["Bought", "Shipped to SMC", "At SMC", "At grader", "Shipped back", "Delivered"];
   const ictF = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Bangkok" });
   const ict = (s) => {
     if (blank(s)) return "";
@@ -983,7 +1306,7 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
   function cardNameById(id) {
     const all = [...(Array.isArray(state.cards) ? state.cards : []), ...(Array.isArray(state.sold) ? state.sold : [])];
     const c = all.find((x) => x && x.id === id);
-    return c ? esc(shortName(c.card || c.name || id)) : t(id);
+    return c ? esc(shortName(c.card || c.name || "Another card")) : "Another card";
   }
   function rowShip(c) {
     const cur = curLeg(c); if (!cur) return "";
@@ -1088,7 +1411,7 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
       <div><h3>${!isNum((c.ev || {}).ev_pnl_usd) && !blank((c.ev || {}).breakeven_text) ? "Break-even" : "Expected value"}</h3>${evBlock(c.ev)}</div>
       ${pi ? `<div class="tagnote">
         <h3>TAG 10 is not a PSA 10</h3>
-        <p>This card is a TAG submission unless Frank decides otherwise.${blank(c.psa_equivalent) ? "" : " " + t(c.psa_equivalent)}</p>
+        <p>This submission is planned for TAG.${blank(c.psa_equivalent) ? "" : " " + t(c.psa_equivalent)}</p>
         ${blank(pi.note) ? "" : `<p>${t(pi.note)}</p>`}
         <h3 style="font-size:.95rem;margin-top:.8rem">If sent to PSA instead: cost</h3>${costLines(pi.cost_lines, pi.cost_total_usd, pi.cost_total_thb)}
         <h3 style="font-size:.95rem;margin-top:.9rem">If sent to PSA instead: outcomes</h3>
@@ -1100,6 +1423,332 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
       ${c.comps && typeof c.comps === "object" && Object.keys(c.comps).length ? `<div><h3>Sold comps by grade</h3>${comps(c.comps)}</div>` : ""}
       <div><h3>Real result</h3><p class="realres">${blank(c.real_result) ? `<span class="slot">&nbsp;</span> <span>to be filled in</span>` : `${esc(clean(c.real_result))} · our call ${t(c.call_outcome || c.expected_grade)}`}</p></div>`;
   }
+
+  const stageUX = (function stageWorkspace(){
+  const iconPaths={
+ eye:'<path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.2"/>',
+ closed:'<path d="M3 3l18 18M5 7.5Q3 9 2 12q7 10 15 5.5M9 5.1Q17 3.6 22 12q-1 2-3 4m-9-6a3 3 0 0 0 4 4"/>',
+ hunt:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>',
+ tracker:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 8v8m4-8v5m4-5v7"/>',
+ money:'<path d="M19 9V6a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2H6a2 2 0 0 1 0-4"/><path d="M21 12h-5a2 2 0 1 0 0 4h5"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/>',
+ chevron:'<path d="m6 9 6 6 6-6"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+ right:'<path d="m9 6 6 6-6 6"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ search:'<circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/>',
+ filter:'<path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/>',
+ truck:'<path d="M3 5h11v12H9m-4 0H3V5m11 4h4l3 4v4h-1m-4 0h-2"/><circle cx="7" cy="17.5" r="2"/><circle cx="18" cy="17.5" r="2"/>',
+ box:'<path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+ gem:'<path d="M3 9 7 4h10l4 5-9 12zM3 9h18M9 4 7 9l5 12 5-12-2-5"/>',
+ review:'<circle cx="11" cy="11" r="8"/><path d="m7.8 11 2.2 2.2 4.5-4.5M17 17l4.5 4.5"/>',
+ tag:'<path d="M4 4h9l8 8-9 9-8-8z"/><circle cx="9" cy="9" r="1.5"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ sort:'<path d="M7 4v16m-4-4 4 4 4-4M17 20V4m-4 4 4-4 4 4"/>',
+ up:'<path d="M5 17 18 4m-9 0h9v9"/>',down:'<path d="M18 5 5 18m9 0H5V9"/>',
+ trend:'<path d="m3 17 6-6 4 4 8-9m-7 0h7v7"/>',
+ plus:'<path d="M12 4v16m-8-8h16"/>'
+};
+function icon(n){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+iconPaths[n]+'</svg>'}
+
+  const lanes = [
+    {key:'transit', name:'In Transit', short:'Transit', color:'#8bb8ff', icon:'truck'},
+    {key:'smc', name:'At SMC', short:'SMC', color:'#eab987', icon:'box'},
+    {key:'grader', name:'At Grader', short:'Grader', color:'#b9a4ff', icon:'gem'},
+    {key:'review', name:'Ready to Review', short:'Review', color:'#6ae7cc', icon:'review'},
+    {key:'listed', name:'Listed', short:'Listed', color:'#ec9dc4', icon:'tag'},
+    {key:'sold', name:'Sold', short:'Sold', color:'#95db9a', icon:'check'}
+  ];
+  const unknown = {key:'unknown', name:'Stage unconfirmed', short:'Unconfirmed', color:'#aaaeca', icon:'clock'};
+  const stages = lanes.concat(unknown);
+  const phone = matchMedia('(max-width:759px)');
+  const records = list => Array.isArray(list) ? list.filter(x=>x && typeof x==='object') : [];
+  const norm = v => clean(v).toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+  const formatCount = n => `${n} card${n===1?'':'s'}`;
+  const amount = html => `<span class="board-amount num">${html}</span>`;
+  let selected = 'grader';
+  let opened = new Set();
+  let reverse = false;
+  let lastFocus = null;
+
+  function namedStage(value){
+    const v=norm(value);
+    if (/^(?:listed|for sale|on sale|live listing|auction live|listed on .+|listed at .+)$/.test(v)) return 'listed';
+    if (/^(?:ready (?:for|to) review|review|ready for grading review|awaiting review|grade received|results? received|grades? ready|returned from grader|graded)$/.test(v)) return 'review';
+    if (/^(?:at (?:the )?grader|at grading|grading|submitted for grading|with grader|at (?:psa|tag|cgc|bgs)|grader)\b/.test(v)) return 'grader';
+    if (/^(?:(?:at|with) )?(?:smc|ship\s*my\s*cards)\b/.test(v)) return 'smc';
+    if (/^(?:in transit|transit|out for delivery|shipped|shipping to|on the way|en route)\b/.test(v)) return 'transit';
+    return '';
+  }
+  function stageOf(c,sold){
+    if(sold) return 'sold';
+    const sh=shipOf(c)||{},leg=curLeg(c)||{};
+    const keys = [c.workflow_stage,c.stage_label,c.stage,c.status,c.location,sh.stage_label,sh.stage].map(namedStage);
+    const explicit = keys.find(k=>k==='listed'||k==='review')||keys.find(Boolean);
+    if(explicit==='listed'||explicit==='review') return explicit;
+    const current=norm(leg.status);
+    if(['in transit','out for delivery'].includes(current)) return 'transit';
+    if(explicit) return explicit;
+    // Shipping steps describe the route. A purchase alone is not proof of dispatch.
+    if(sh.stage===2) return 'smc';
+    if(sh.stage===3) return 'grader';
+    if(sh.stage===5) return 'review';
+    if((sh.stage===1||sh.stage===4)&&current!=='awaiting tracking'&&current!=='label created') return 'transit';
+    if(!blank(c.real_result)&&!/^(-|—|pending|unknown|tbd|n\/a|not yet|awaiting)/i.test(norm(c.real_result))) return 'review';
+    return 'unknown';
+  }
+  function items(){
+    return ['cards','sold'].flatMap(group=>records(state[group]).map((c,i)=>{
+      const sold=group==='sold', current=curLeg(c), history=records(shipOf(c)?.history);
+      const carriers=[current,...history].filter(Boolean).map(x=>clean(x.carrier).trim()).filter(Boolean);
+      const name=clean(c.card || c.name || 'Card name unavailable');
+      const lane=stageOf(c,sold);
+      const search=norm([name,c.plan,c.status,c.expected_grade,c.call_outcome,c.real_result,current?.status_label,...carriers].filter(Boolean).join(' '));
+      return {c,i,group,sold,name,lane,search,carriers};
+    }));
+  }
+  function displaySource(c){
+    const candidate=[c.purchase?.platform,c.sale?.platform,c.platform,c.vendor,c.source?.platform,c.source?.name,c.source].find(x=>typeof x==='string'&&!blank(x)&&x.length<45&&!/https?:|\$|฿|@/i.test(x));
+    return candidate?clean(candidate):'';
+  }
+  function sourceLinks(c){
+    const seen=new Set(),links=[];
+    function add(label,value){
+      const url=safeUrl(value);
+      if(!url||seen.has(url)) return;
+      seen.add(url);
+      links.push(`<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t(label)} ${icon('up')}</a>`);
+    }
+    add('Purchase',c.purchase?.url||c.purchase_url||c.buy_url);
+    add('Listing',c.listing_url||c.listing?.url);
+    add('Card source',c.source_url||c.source?.url||c.card_url||c.url||c.source);
+    // A supplied sold search is distinct from the grade-specific Alt history action.
+    const browse=safeUrl(c.alt_history?.url);
+    if(browse){
+      const x=new URL(browse), p=x.searchParams, q=p.get('query')||'';
+      if(x.host==='alt.xyz'&&x.pathname==='/browse'&&[...p].length===2&&
+          p.get('soldListings')==='true'&&q.trim()&&q.length<=180&&q===clean(q)&&
+          q===String(c.card||c.name||'').trim()&&!/[:@%=?]|cert(?:ificate)?\b|slab\b/i.test(q)){
+        add('Alt sold search',browse);
+      }
+    }
+    records(c.sources).forEach(x=>add(x.label||x.name||x.platform||'Source',x.url));
+    const name=displaySource(c);
+    if(!name&&!links.length) return '';
+    return `<div><h3>Sources</h3>${name?`<p class="full">${esc(name)}</p>`:''}<div class="source-links">${links.join('')}</div></div>`;
+  }
+  function dateOrder(item){
+    const c=item.c;
+    const raw=c.stage_since||c.stage_date||c.sale?.date||curLeg(c)?.ship_date||c.purchase?.date||c.purchase_date;
+    const n=Date.parse(raw);
+    return Number.isFinite(n)?n:null;
+  }
+  function stageCard(x,stage){
+    const c=x.c, leg=curLeg(c), sale=x.sold?soldFig(c):null;
+    const date=leg?.ship_date||c.sale?.date||c.stage_since;
+    const when=isNum(c.days_in_stage)&&c.days_in_stage>=0 ? `${Math.floor(c.days_in_stage)}d` :
+      date&&Number.isFinite(Date.parse(date)) ? new Date(date).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}) : '';
+    const decision=clean(c.real_result||c.call_outcome||c.expected_grade||'');
+    const sub=[x.sold?sale.sale.grade_sold:leg?.carrier,displaySource(c),decision].filter(v=>!blank(v)).map(clean);
+    const detail=[...new Set(sub)].join(' · ')||clean(c.status||c.plan||stage.name);
+    const val=x.sold?sale.saleUsd:c.cost_total_usd;
+    const metric=x.sold?'Sale':'Cost';
+    const value=isNum(val)?usd(val):!x.sold&&isNum(c.cost_total_thb)?thb(c.cost_total_thb):'—';
+    const badge=when||(!blank(leg?.status_label)?clean(leg.status_label):'');
+    return `<button type="button" class="stage-card" data-group="${x.group}" data-at="${x.i}" aria-haspopup="dialog">
+      <span class="stage-symbol">${icon(stage.icon)}</span>
+      <span class="stage-text"><strong>${esc(shortName(x.name))}</strong><small>${esc(detail)}</small></span>
+      <span class="stage-stat"><span class="metric">${metric} ${amount(value)}</span>
+      <span class="timing">${badge?icon('clock')+`<span>${esc(badge)}</span>`:icon('right')}</span></span>
+    </button>`;
+  }
+  function laneHtml(stage,all,single){
+    const key=stage.key,list=all.filter(x=>x.lane===key);
+    const limit=phone.matches||opened.has(key)||single?list.length:3;
+    const current=key===selected;
+    return `<section data-lane="${key}" class="stage-lane${current?' lane-active':''}" style="--accent:${stage.color}" aria-labelledby="lane-${key}"${single&&!current&&key!=='unknown'?' hidden':''}>
+      <div class="stage-head"><h3 id="lane-${key}">${icon(stage.icon)}${stage.name}</h3><span class="lane-count">${list.length}</span>
+      <button type="button" class="board-sort phone-only" data-sort>${icon('sort')}${reverse?'Newest first':'Oldest first'}</button></div>
+      <div class="stage-items">${list.length?list.slice(0,limit).map(x=>stageCard(x,stage)).join(''):`<p class="stage-empty">No cards here</p>`}</div>
+      ${!single&&list.length>3?`<button type="button" class="board-expand desktop-only" data-expand="${key}" aria-expanded="${opened.has(key)}">${opened.has(key)?'Show less':'View all '+list.length}${icon('chevron')}</button>`:''}
+    </section>`;
+  }
+  function paint(reason){
+    if(!state||!$('card-search'))return;
+    const entries=items();
+    const search=norm($('card-search').value).split(' ').filter(Boolean);
+    const carrier=$('carrier-filter').value;
+    const pick=$('stage-filter').value;
+    const filtered=entries.filter(x=>(!carrier||x.carriers.some(v=>norm(v)===carrier))&&search.every(term=>x.search.includes(term)));
+    const totals=Object.fromEntries(stages.map(s=>[s.key,filtered.filter(x=>x.lane===s.key).length]));
+    if(pick)selected=pick;
+    else if(!totals[selected]&&reason!=='choose')selected=stages.find(s=>totals[s.key])?.key||'grader';
+    const count=pick?totals[pick]:filtered.length;
+    $('board-count').textContent=formatCount(count);
+    $('board-count').setAttribute('aria-label',formatCount(count)+' including sold cards');
+    $('filter-btn').classList.toggle('has-filters',!!(carrier||pick));
+    $('clear-filters').hidden=!(search.length||carrier||pick);
+    $('board-clear').hidden=!(search.length||carrier||pick);
+    $('board-message').textContent=count?`${formatCount(count)} matched.`:'No matching cards.';
+    $('board-message').classList.toggle('sr-only',!!count);
+    const review=entries.filter(x=>x.lane==='review').length;
+    $('review-title').textContent=review?`${formatCount(review)} ready for review`:'No cards ready for review';
+    $('review-help').textContent=review?'Check grades before listing.':'New results will appear here.';
+    $('review-btn').hidden=!review;
+    $('stage-tabs').innerHTML=lanes.map(s=>`<button type="button" data-stage="${s.key}" aria-pressed="${selected===s.key}" style="--accent:${s.color}" aria-label="${s.name}, ${formatCount(totals[s.key])}"><strong>${totals[s.key]}</strong>${s.short}</button>`).join('');
+    $('unknown-btn').hidden=!totals.unknown;
+    $('unknown-btn').textContent=`${formatCount(totals.unknown)} with unconfirmed stage`;
+    $('unknown-btn').setAttribute('aria-pressed',String(selected==='unknown'));
+    const only=!!pick||phone.matches;
+    const ordered=filtered.sort((x,y)=>{
+      const a=dateOrder(x),b=dateOrder(y);
+      if(a===null||b===null)return (a===null)-(b===null);
+      return reverse?b-a:a-b;
+    });
+    $('stage-board').classList.toggle('one-lane',only);
+    $('stage-board').innerHTML=lanes.map(s=>laneHtml(s,ordered,only)).join('');
+    $('unconfirmed-cards').innerHTML=totals.unknown&&(!only||selected==='unknown')?laneHtml(unknown,ordered,true):'';
+    $('board-sort').innerHTML=icon('sort')+(reverse?'Newest first':'Oldest first');
+    $('stage-board').hidden=!count||(only&&selected==='unknown');
+  }
+  function choose(key){
+    selected=key||'grader';
+    $('stage-filter').value=key;
+    paint('choose');
+  }
+  function reset(){
+    $('card-search').value='';
+    $('carrier-filter').value='';
+    $('stage-filter').value=''; selected='grader';paint('reset');
+  }
+  function openSheet(group,i,opener){
+    const c=records(state?.[group])[i];
+    if(!c)return;
+    const sold=group==='sold';
+    const modal=$('card-sheet');
+    lastFocus=opener;
+    $('sheet-name').textContent=shortName(c.card||c.name||'Card details');
+    const metrics=sold?'':[
+      ['Our call',t(c.call_outcome||c.expected_grade||'—')],
+      ['P&L at call',amount(sUsd(c.call_pnl_usd))],
+      ['Expected P&L',amount(sUsd(c.ev?.ev_pnl_usd))]
+    ].map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('');
+    const extraComps=sold&&c.comps&&Object.keys(c.comps).length?`<div><h3>Sold comps by grade</h3>${comps(c.comps)}</div>`:'';
+    $('sheet-body').innerHTML=`${metrics?`<dl class="sheet-metrics">${metrics}</dl>`:''}
+      ${altHistory(c)}<div class="panel">${sold?soldPanel(c):panelHtml(c)}${extraComps}${sourceLinks(c)}</div>`;
+    if(!modal.open)modal.showModal();
+    $('sheet-body').scrollTop=0;
+    $('sheet-close').focus({preventScroll:true});
+  }
+  const sheet=$('card-sheet');
+  function clearSheet(){
+    $('sheet-body').replaceChildren();
+    $('sheet-name').textContent='';
+    if(lastFocus?.isConnected&&!$('app').hidden)lastFocus.focus({preventScroll:true});
+    lastFocus=null;
+  }
+  sheet.addEventListener('close',()=>{if(!sheet.open)clearSheet()});
+  sheet.addEventListener('click',e=>{
+    if(e.target!==sheet)return;
+    const r=sheet.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close();
+  });
+  $('sheet-close').onclick=()=>sheet.close();
+  $('sheet-mask').onclick=()=>$('mask-btn').click();
+  $('sheet-lock').onclick=()=>{sheet.close();clearSheet();$('lock-btn').click()};
+  $('tracker-workspace').addEventListener('input',e=>{if(e.target.id==='card-search')paint('search')});
+  $('tracker-workspace').addEventListener('change',e=>{
+    if(e.target.id==='stage-filter')choose(e.target.value);
+    else if(e.target.id==='carrier-filter')paint('carrier');
+  });
+  $('tracker-workspace').addEventListener('click',e=>{
+    const btn=e.target.closest('button');
+    if(!btn||!state)return;
+    const key=btn.dataset;
+    if(btn.id==='filter-btn'){
+      const area=$('board-filters');area.hidden=!area.hidden;btn.setAttribute('aria-expanded',String(!area.hidden));
+      if(!area.hidden)$('stage-filter').focus({preventScroll:true});
+    }else if(btn.id==='review-btn'){
+      reset();choose('review');
+      const first=$('stage-board').querySelector('.stage-lane:not([hidden]) .stage-card');
+      first?.focus({preventScroll:true});
+      first?.scrollIntoView({block:'nearest'});
+    }else if(btn.id==='clear-filters'||btn.id==='board-clear')reset();
+    else if(btn.id==='unknown-btn'){
+      choose('unknown');$('unconfirmed-cards').scrollIntoView({block:'nearest'});
+    }else if(key.stage){
+      choose(key.stage);$('stage-tabs').querySelector(`[data-stage="${key.stage}"]`)?.focus({preventScroll:true});
+    }else if(key.expand){
+      if(opened.has(key.expand))opened.delete(key.expand);else opened.add(key.expand);
+      paint('expand');$('stage-board').querySelector(`[data-expand="${key.expand}"]`)?.focus({preventScroll:true});
+    }else if(Object.hasOwn(key,'sort')){
+      reverse=!reverse;paint('sort');
+      if(phone.matches)document.querySelector('.lane-active [data-sort]')?.focus({preventScroll:true});
+    }else if(key.group)openSheet(key.group,+key.at,btn);
+    else if(key.section){
+      const block=$(key.section);block.open=true;block.scrollIntoView({block:'start'});block.querySelector('summary')?.focus({preventScroll:true});
+    }
+  });
+  const onWidth=()=>paint('width');
+  if(phone.addEventListener)phone.addEventListener('change',onWidth);else phone.addListener(onWidth);
+  function mount(){
+    selected='grader';opened.clear();reverse=false;
+    const carriers=new Map();
+    items().forEach(x=>x.carriers.forEach(s=>carriers.set(norm(s),s)));
+    const byName=[...carriers].sort((a,b)=>a[1].localeCompare(b[1]));
+    const options=stages.map(s=>`<option value="${s.key}">${s.name}</option>`).join('');
+    const curves=Array.from({length:18},(_,i)=>`<path d="M${i*9} 120Q130 ${110-i*3} 206 ${73-i*3}T330 ${55+i*2} 490 ${-22+i*2}" stroke="#b191ff" stroke-opacity="${.12+i*.009}" stroke-width="1.2"/>`).join('');
+    $('ship-section').hidden=$('ship').hidden;
+    $('tracker-workspace').innerHTML=`
+      <div class="board-toolbar">
+        <div class="board-title"><h1>Tracker</h1><span id="board-count" class="board-count"></span></div>
+        <button class="board-button summary-link" type="button" data-section="totals-section">${icon('money')}Summary</button>
+        <div class="board-actions">
+          <label class="board-search">${icon('search')}<input id="card-search" type="search" autocomplete="off" placeholder="Search cards" aria-label="Search cards"></label>
+          <button type="button" class="board-button" id="filter-btn" aria-controls="board-filters" aria-expanded="false">${icon('filter')}Filters</button>
+        </div>
+      </div>
+      <div id="board-filters" hidden>
+        <label>Stage<select id="stage-filter"><option value="">All stages</option>${options}</select></label>
+        <label>Carrier<select id="carrier-filter"><option value="">All carriers</option>${byName.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')}</select></label>
+        <button type="button" id="clear-filters" hidden>Reset filters</button>
+      </div>
+      <div class="review-callout">
+        <svg aria-hidden="true" class="review-lines" preserveAspectRatio="none" viewBox="0 0 520 110" fill="none">${curves}</svg>
+        <span class="review-icon">${icon('review')}</span>
+        <div><h2 id="review-title"></h2><p id="review-help"></p></div>
+        <button type="button" id="review-btn">Review<span class="desktop-only"> queue</span>${icon('arrow')}</button>
+      </div>
+      <div class="board-caption desktop-only"><h2>Stage board</h2><button type="button" id="board-sort" class="board-sort" data-sort></button></div>
+      <div id="stage-tabs" class="phone-only" role="group" aria-label="Card stages"></div>
+      <div class="board-notice"><button type="button" id="unknown-btn" hidden></button><button type="button" id="board-clear" hidden>Show all cards</button></div>
+      <p id="board-message" role="status" aria-live="polite"></p>
+      <div id="stage-board"></div><div id="unconfirmed-cards"></div>`;
+    paint('mount');
+  }
+  // Keep the existing lock and idle flow intact. Discard every added DOM copy on lock.
+  const purge=()=>{
+    if(!$('app').hidden)return;
+    if(sheet.open)sheet.close();
+    clearSheet();
+    $('tracker-workspace').replaceChildren();
+    document.querySelectorAll('#app details').forEach(box=>box.open=false);
+    $('sold-sub').textContent='';
+    opened.clear();selected='grader';reverse=false;
+  };
+  new MutationObserver(purge).observe($('app'),{attributes:true,attributeFilter:['hidden']});
+  const sync=()=>{
+    const on=document.body.classList.contains('masked');
+    $('sheet-mask').setAttribute('aria-pressed',String(on));
+    $('sheet-mask').setAttribute('aria-label',on?'Show amounts':'Hide amounts');
+    $('sheet-mask').innerHTML=icon(on?'closed':'eye');
+  };
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+  sync();
+  $('sheet-close').innerHTML=icon('close');
+  $('sheet-lock').innerHTML=icon('lock');
+  return {mount};
+})();
 
   // Accordion: one open at a time; panel built on first open.
   const accordion = (box, build) => box.addEventListener("click", (ev) => {
@@ -1206,6 +1855,23 @@ main, .ship, .list, .parcel .pl { min-width: 0; }
   $("mask-btn").addEventListener("click", () => setMasked(!document.body.classList.contains("masked")));
   $("lock-btn").addEventListener("click", () => lock());
   resume();
+})();
+</script>
+<script>
+(() => {
+  const menu = document.querySelector('.ch-more');
+  const summary = menu.querySelector('summary');
+  const close = e => { if (menu.open && !menu.contains(e.target)) menu.open = false; };
+  document.addEventListener('click', close);
+  document.addEventListener('focusin', close);
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.open) {
+      e.preventDefault();
+      menu.open = false;
+      summary.focus();
+    }
+  });
+  window.addEventListener('pagehide', () => { menu.open = false; });
 })();
 </script>
 </body>

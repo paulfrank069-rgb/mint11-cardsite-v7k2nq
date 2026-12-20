@@ -137,6 +137,39 @@ jobs:
           test -d _site/images
           echo "Unpacked images: $(ls _site/images | wc -l)"
 
+      - name: Stamp the card lists with the content pack time
+        shell: python
+        run: |
+          from datetime import datetime
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          from zoneinfo import ZoneInfo
+
+          # A Money-only push republishes the same pack. Use its last commit, even on retries.
+          marker = {
+              "source=chunks": "chunks/MANIFEST.txt",
+              "source=release": "release/SITE_RELEASE.txt",
+              "source=pages": "pages/",
+          }[os.environ["PUBLISH_NOTE"].split()[0]]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          revision = os.environ["GITHUB_SHA"]
+          date = subprocess.check_output([
+              "gh", "api", f"repos/{repo}/commits?sha={revision}&path={marker}&per_page=1",
+              "--jq", ".[0].commit.committer.date",
+          ], text=True, timeout=60).strip()
+          local = datetime.fromisoformat(date.replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Bangkok"))
+          stamp = f"Last updated {local.day} {local:%b %Y, %H:%M} Asia/Bangkok (ICT)"
+          for name in ("index.html", "in_review.html"):
+              page = Path("_site") / name
+              html = page.read_bytes().decode("utf-8")
+              html, count = re.subn(r"Last updated [^<\r\n]+(?=</(?:div|p)>)", stamp, html)
+              if count != 1:
+                  raise SystemExit(f"{name}: expected one Last updated header, found {count}")
+              page.write_bytes(html.encode("utf-8"))
+          print(stamp)
+
       - name: Add Money page
         run: |
           set -euo pipefail

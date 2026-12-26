@@ -1,0 +1,219 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<script>/* opens the app */location.replace('app/#pipeline');</script><noscript><meta http-equiv="refresh" content="0; url=app/#pipeline"></noscript>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mint 11 Hobby Hub · Pipeline</title><meta name="robots" content="noindex"><style>
+:root{--cream:#F8F1E4;--champagne:#EAD7B4;--panel:#FBF3E6;--gold:#D9A12E;--gold-ink:#7A5610;--lavender:#C9B5EC;--lavender-soft:#E9DEFB;--ink:#2E1A47;--muted:#6B5A78;--line:#E0C98A;--pass-bg:#DCE8D4;--pass-ink:#2F5A3A;--watch-bg:#F6E3A8;--watch-ink:#6B4A10;--ruby:#9E1A36}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:16px}
+h1,h2,.num{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+h1{margin:.2rem 0;font-size:1.9rem}h2{border-bottom:2px solid var(--line);padding-bottom:.3rem;margin-top:2rem}
+.sub,.muted,.seen{color:var(--muted);font-size:.86rem}
+.site-header .rule{color:var(--gold-ink);font-weight:600}
+.strip{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.strip a,.fbtn{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .9rem;border-radius:999px;border:1px solid var(--champagne);background:var(--panel);color:var(--ink);text-decoration:none;font:inherit;font-weight:600;cursor:pointer}
+.fbtn[aria-pressed=true]{background:var(--lavender-soft);border-color:var(--lavender)}
+.filters{position:sticky;top:0;background:var(--cream);padding:.5rem 0 .7rem;z-index:5;border-bottom:1px solid var(--champagne)}
+.filters .grow{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.25rem 0}
+.filters .lab{color:var(--gold-ink);font-size:.8rem;font-weight:700;min-width:4.2rem}
+#q{flex:1;min-width:160px;min-height:44px;border:1px solid var(--champagne);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;padding:.3rem .8rem}
+.card{display:grid;grid-template-columns:340px 1fr;gap:16px;background:var(--panel);border:1px solid var(--champagne);border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 10px 30px rgba(46,26,71,.08)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px}.photos img{width:100%;border-radius:10px;background:var(--champagne)}
+.nophoto{border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;min-height:160px;color:var(--muted)}
+.chips{display:flex;gap:.35rem;flex-wrap:wrap}.chip{padding:.15rem .6rem;border-radius:999px;background:var(--lavender-soft);font-size:.82rem;font-weight:600}
+.chip.pass{background:var(--pass-bg);color:var(--pass-ink)}.chip.watch{background:var(--watch-bg);color:var(--watch-ink)}
+.badge{padding:.15rem .55rem;border-radius:999px;font-size:.78rem;font-weight:600}
+.subs{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .25rem;margin:.25rem 0 .45rem;font-size:.82rem;color:var(--gold-ink)}
+.subs b{color:var(--ink);font-weight:700;margin-right:.15rem}
+.subs .sep{color:var(--line);padding:0 .15rem;font-weight:600}.cntr{margin:.15rem 0 .35rem;font-size:.82rem;color:var(--gold-ink);line-height:1.35}
+.badge-era-vintage{background:#F3E6C8;color:#6B4A10;border:1px solid var(--line)}
+.badge-era-modern{background:#E4EEF2;color:#1F3A5F;border:1px solid #9BB6C4}
+.badge-era-unknown{background:#E8E4DE;color:#3F3A33;border:1px dashed #C4B9A8}
+h3{margin:.4rem 0;font-size:1.1rem}.score .num{font-size:1.6rem;color:var(--gold-ink);display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.5rem 0}
+.pricebox{border-radius:12px;padding:.5rem}.pricebox.unchecked{border:2px dashed var(--gold)}.pricebox.checked{border:2px solid var(--gold)}
+.closebox{border:1px solid var(--champagne);border-radius:12px;padding:.5rem}
+.pricebox span,.pricebox a.sold,.closebox span{display:block;font-size:.88rem;color:var(--gold-ink);font-weight:600}
+.pricebox.unchecked span{color:var(--muted);font-weight:500}
+a.sold{color:var(--gold-ink)}a.sold-search{display:block;font-size:.82rem;font-weight:500;color:var(--gold-ink);opacity:.85}
+.pricebox .money{display:block;margin-top:.2rem;font-size:.84rem;font-weight:600;color:var(--gold-ink)}
+.pricebox .money-tgt{color:#1F3A5F}
+.pricebox .money-cur{color:#6B4A10}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:12px;background:var(--ruby);color:#FBF3E6;text-decoration:none;font-weight:600;margin-right:.6rem}
+.btn-history{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border-radius:12px;background:#E9E1F5;color:#6B5B95;border:2px solid #6B5B95;text-decoration:none;font:inherit;font-weight:600;margin-right:.6rem;box-sizing:border-box;cursor:pointer}
+details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold-ink);font-weight:600}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:1rem;color:var(--muted)}
+.owned li{margin:.3rem 0}
+details.how-graded{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.4rem}
+details.how-graded > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.3rem 1.1rem;border-radius:12px;border:1px solid var(--champagne);background:var(--lavender-soft);color:var(--ink);font-weight:700}
+details.how-graded > summary::-webkit-details-marker{display:none}
+details.how-graded[open] > summary{background:var(--lavender);border-color:var(--lavender)}
+.how-body{margin-top:.9rem}.how-sec{margin:1rem 0 1.2rem}
+.how-sec h4{margin:0 0 .45rem;font-size:1rem;color:var(--gold-ink);border-bottom:1px solid var(--line);padding-bottom:.2rem}
+.how-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.2rem 0 .6rem}
+.how-table th,.how-table td{text-align:left;padding:.2rem .45rem;border-bottom:1px solid var(--line)}
+.how-subs span{display:inline-block;margin-right:.8rem}
+.how-math,.how-math-score{margin:.25rem 0;white-space:pre-wrap}
+.how-note{font-size:.82rem;color:var(--muted);margin:.4rem 0}
+.cen-sheets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cen-sheets figure,.corners figure,.edges figure{margin:0}
+.cen-sheets img,.corners img,.edges img{width:100%;border-radius:10px;background:var(--champagne);display:block}
+.cen-sheets figcaption,.corners figcaption,.edges figcaption{font-size:.82rem;color:var(--gold-ink);margin-top:.35rem;line-height:1.35}
+.corners,.edges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+figure.flagged figcaption{color:var(--ruby);font-weight:700}
+figure.ok figcaption{color:var(--pass-ink)}
+figure.note figcaption,figure.ns figcaption{color:var(--muted)}
+.nobox{border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;min-height:90px;padding:.4rem;text-align:center;color:var(--muted);font-size:.86rem}
+@media(max-width:760px){.card{grid-template-columns:1fr}.cen-sheets,.corners,.edges{grid-template-columns:1fr 1fr}}
+.expected{margin:.15rem 0 .4rem;font-size:.82rem;color:var(--gold-ink);line-height:1.35}
+.expected b{color:var(--ink);font-weight:700}
+dialog.hist{border:0;padding:0;background:transparent;max-width:100%;width:min(520px,100%)}
+dialog.hist[open]{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;height:100%;max-width:none;margin:0;z-index:80}
+dialog.hist::backdrop{background:rgba(46,26,71,.45)}
+.hist-sheet{background:var(--panel);border:1px solid var(--champagne);border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;padding:14px 16px 24px;box-shadow:0 -8px 30px rgba(46,26,71,.18)}
+.hist-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--panel);padding-bottom:8px;border-bottom:1px solid var(--line);z-index:1}
+.hist-bar h2{font-size:1.25rem;color:var(--gold-ink);margin:0}
+.hist-close{min-height:44px;min-width:44px;padding:.3rem 1rem;border-radius:12px;border:1px solid var(--champagne);background:var(--lavender-soft);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.hist-card{color:var(--muted);font-size:.9rem;margin:.6rem 0 1rem}
+.gblock{margin:0 0 1rem}
+.gblock h4{margin:0 0 .4rem;color:var(--gold-ink);border-bottom:1px solid var(--line);padding-bottom:.2rem;font-size:1rem}
+.gtag{display:inline-block;margin-left:.4rem;background:var(--lavender-soft);color:var(--ink);border-radius:999px;padding:.05rem .5rem;font-size:.75rem;font-weight:700;vertical-align:middle}
+.sales{list-style:none;margin:0;padding:0}
+.sale{padding:.55rem 0;border-bottom:1px solid var(--champagne)}
+.sale-main{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .7rem}
+.sdate{font-weight:700}.sprice{color:var(--gold-ink);font-weight:700}
+.stype{background:var(--cream);border:1px solid var(--champagne);border-radius:999px;padding:.05rem .5rem;font-size:.78rem;font-weight:700;color:var(--gold-ink)}
+.venue{font-size:.8rem;color:var(--muted);margin:.15rem 0}
+a.sopen{display:inline-flex;align-items:center;min-height:44px;color:#6B5B95;font-weight:700;font-size:.9rem}
+.nosales{color:var(--muted);border:2px dashed var(--line);border-radius:12px;padding:1rem}
+@media(max-width:760px){
+  .hist-sheet{border-radius:18px 18px 0 0;width:100%;max-width:100%}
+  dialog.hist[open]{justify-content:flex-end;align-items:stretch}
+}
+
+/* CT168M-UX slim filter bar */
+.filters{position:static}
+.fbar{display:none;position:fixed;top:0;left:0;right:0;height:48px;box-sizing:border-box;z-index:30;background:var(--cream);border-bottom:1px solid var(--champagne);padding:0 .6rem;align-items:center;gap:.5rem;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.fbar.on{display:flex}
+.fbar input{flex:1 1 9rem;min-width:0;height:34px;box-sizing:border-box;font:inherit;font-size:.95rem;padding:0 .6rem;border:1px solid var(--champagne);border-radius:999px;background:var(--panel);color:var(--ink)}
+.fbar .fsum{flex:2 1 8rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.85rem;font-weight:600;color:var(--gold-ink)}
+.fbar .fopen{flex:0 0 auto;height:36px;padding:0 .8rem;font:inherit;font-weight:700;border-radius:999px;border:1px solid var(--lavender);background:var(--lavender-soft);color:var(--ink);cursor:pointer}
+.filters.fx-over{position:fixed;top:48px;left:0;right:0;max-height:calc(100vh - 48px);overflow:auto;z-index:29;padding:.5rem .8rem .8rem;box-shadow:0 8px 24px rgba(0,0,0,.25);box-sizing:border-box}
+.filters .fx-close{display:none}
+.filters.fx-over .fx-close{display:inline-flex;align-items:center;min-height:44px;margin:.3rem 0 0;padding:.3rem .9rem;border-radius:999px;border:1px solid var(--lavender);background:var(--lavender-soft);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+h2[id]{scroll-margin-top:56px}
+@media (max-width:700px){ .fbar input{flex:0 1 6.2rem} .fbar .fsum{flex:1 1 0;font-size:.8rem} }
+@media (max-width:700px){
+  .fbar{display:flex;position:sticky}
+  .filters:not(.fx-over){display:none}
+}
+
+/* CT168M-TRUST */
+.trustnote{margin:.4rem 0 .1rem;font-size:.82rem;color:var(--gold-ink)}
+.trustline{margin:.1rem 0 .6rem;font-size:.95rem;font-weight:700;color:var(--ink)}
+.score .prov{display:block;font-size:.8rem;font-weight:400;color:#8c826c;margin:.1rem 0 .2rem}
+article.card[data-trust="prov"] .score .num{color:#9a8f78;font-weight:400}
+
+/* CT168M-VIEW */
+.score .missing{display:block;font-size:.82rem;color:#8a4b2a;margin:.1rem 0 .3rem}
+.sec-review .sub a,#main-empty a{font-weight:700}
+#main-empty{margin:1rem 0;padding:1rem;border:1px dashed var(--champagne);border-radius:12px;background:var(--panel);font-size:1rem}
+body.view-review #pass,body.view-review #list-pass,body.view-review #watch,body.view-review #watch + p.sub,body.view-review #list-watch,body.view-review #owned,body.view-review #owned + ul{display:none}
+body:not(.view-review) #in-review-sec{display:none}
+
+/* CT168Q */
+#main-empty{margin:1rem 0;padding:1.1rem 1.2rem;border:2px dashed var(--gold);border-radius:14px;background:var(--panel);font-size:1.12rem;font-weight:600;color:var(--ink)}
+#main-empty a{display:inline-block;margin-top:.5rem;font-weight:800;color:var(--ink);text-decoration:underline}
+.navcount{display:inline-block;margin-left:.25rem;padding:0 .45rem;border-radius:999px;background:var(--gold);color:#fff;font-size:.8rem;font-weight:800}
+.rvlist{margin:.4rem 0 .7rem;padding:.6rem .8rem;border:1px solid var(--champagne);border-radius:12px;background:#FFFDF8;font-size:.95rem;color:var(--ink)}
+.rvhead{font-weight:800;margin-bottom:.35rem}.rvhead span{font-weight:500;color:var(--muted);font-size:.84rem;margin-left:.4rem}
+.rvlist ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.rvlist li{padding:.4rem .6rem;border-left:5px solid var(--line);border-radius:6px;background:var(--panel)}
+.rvlist li b{display:block;font-size:.95rem}.rvlist li div{margin-top:.1rem;font-size:.9rem}
+.rvk{display:inline-block;min-width:3.9rem;color:var(--muted);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+.rv-nc{border-left-color:#8a8a8a!important}.rv-unc{border-left-color:#C77A12!important}.rv-nk{border-left-color:var(--ruby)!important}.rv-ok{border-left-color:#4C8A5A!important;background:var(--pass-bg)!important}
+.rvsum{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}.rvsum span{padding:.3rem .7rem;border-radius:999px;background:var(--panel);border:1px solid var(--champagne);font-weight:700;font-size:.92rem}
+.back-link{display:inline-block;margin:.2rem 0 .6rem;font-weight:800;color:var(--ink)}
+
+.rvspots{margin-top:.55rem;border-top:1px dashed var(--line);padding-top:.45rem}
+.rvspots .rvsh{font-weight:800;font-size:.92rem;margin-bottom:.3rem}.rvspots .rvsh span{font-weight:500;color:var(--muted);font-size:.8rem;margin-left:.35rem}
+.rvspots table{width:100%;border-collapse:collapse;font-size:.84rem}
+.rvspots th{color:var(--muted);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;text-align:left;padding:.2rem .35rem;border-bottom:1px solid var(--line)}
+.rvspots td{padding:.28rem .35rem;border-bottom:1px solid #eee6d6;vertical-align:top}
+.rvspots td.sp{white-space:nowrap;font-weight:700}
+.rvspots tr.grp td{background:#f6f1e6;font-weight:800;font-size:.78rem;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.rvspots .who{display:inline-block;font-size:.74rem;font-weight:700;padding:.05rem .4rem;border-radius:999px;white-space:nowrap}
+.rvspots .who-ct{background:#e8eef7;color:#1f3b63}.rvspots .who-cc{background:#fbe9d0;color:#7a3e00}.rvspots .who-both{background:#efe6f7;color:#4b2a6b}
+.rvb{display:inline-block;font-weight:700;font-size:.78rem;padding:.02rem .4rem;border-radius:6px;white-space:nowrap}
+.rvb-clean{background:#e3f3e6;color:#1d6b2f}.rvb-minor{background:#fff3cf;color:#7a5a00}.rvb-worn{background:#f9dfdc;color:#8a2418}
+.rvb-nc{background:#e9e9e9;color:#444}.rvb-pend{background:#fff;color:#8a5a00;border:1px dashed #c99a2e}
+.rvspots .call{display:block;line-height:1.35}.rvspots .call .cw{font-weight:700}.rvspots .rsn{color:#333}
+.rvspots .ov{font-weight:800}
+.ct204banner{margin:.6rem 0;padding:.5rem .8rem;border:2px dashed #b23b2a;border-radius:10px;background:#fff5f3;color:#7a2418;font-weight:700}
+
+.rvspots .cleanline{font-size:.86rem;margin:.15rem 0 .4rem;padding:.3rem .5rem;background:#f1f8f2;border-radius:8px}
+.rvspots .cleanline b{color:#1d6b2f}
+.rvspots td.th{width:108px;padding:.3rem .35rem}
+.rvspots td.th img{display:block;width:100px;height:100px;object-fit:cover;border:1px solid #d8cfbd;border-radius:6px;background:#fff}
+.rvspots td.th a{display:block}
+.rvspots td.calls{white-space:normal}
+.rvspots td.rs{color:#333}
+.rvspots .none{font-size:.84rem;color:var(--muted)}
+
+.rvspots .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:.2rem 0 .3rem}
+.rvspots .tile{border:1px solid #e4dccb;border-radius:9px;background:#fff;padding:6px 6px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0}
+.rvspots .tile a{display:block;line-height:0}
+.rvspots .tile img{display:block;width:84px;height:84px;object-fit:cover;border:1px solid #d8cfbd;border-radius:6px;background:#fff}
+.rvspots .tile .tsp{font-weight:800;font-size:.95rem;line-height:1.1}
+.rvspots .tile .tcl{font-size:.76rem;color:#333;line-height:1.2;max-width:100%}
+.rvspots .tile .trs{font-size:.72rem;color:var(--muted);line-height:1.2;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvspots .tile .rvb{font-size:.74rem}
+.rvspots .tile.t-worn{border-color:#e3a9a1;background:#fff8f7}
+.rvspots .tile.t-pending{border-color:#e2c58a;background:#fffdf6}
+.rvspots .tile.t-nc{border-color:#cfcfcf;background:#fafafa}
+.scoreflag{display:inline-block;font-size:.82rem;font-weight:700;color:#8a2418;background:#f9dfdc;border-radius:6px;padding:.05rem .45rem;margin:.1rem 0 .2rem .3rem}
+.rescore{font-size:.8rem;color:var(--muted);margin:.1rem 0 .3rem}
+
+details.rvtoggle{margin:.55rem 0 .2rem}
+details.rvtoggle > summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.3rem 1rem;border-radius:10px;border:1px solid var(--champagne);background:var(--lavender-soft);color:var(--ink);font-weight:700;font-size:.92rem;user-select:none}
+details.rvtoggle > summary::-webkit-details-marker{display:none}
+details.rvtoggle > summary::marker{content:""}
+details.rvtoggle > summary:hover{background:var(--lavender)}
+details.rvtoggle[open] > summary{background:var(--lavender);border-color:var(--lavender)}
+details.rvtoggle[open] > summary .arw{display:inline-block;transform:rotate(90deg)}
+details.rvtoggle > .rvspots{margin-top:.45rem}
+
+.card{grid-template-columns:380px 1fr}
+.cardleft{min-width:0}
+.cardleft .photos{max-width:340px;margin:0 auto}
+.cardleft .rvlist{margin:.7rem 0 0}
+.info > details.rvtoggle{margin:.1rem 0 .5rem}
+@media(max-width:760px){.card{grid-template-columns:1fr}.cardleft .photos{max-width:340px}}
+
+.pstrip{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.pstat{flex:1 1 140px;background:var(--panel);border:1px solid var(--champagne);border-radius:14px;padding:.5rem .8rem;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.pstat .n{display:block;font-family:Palatino,Georgia,serif;font-size:1.7rem;font-weight:700;line-height:1.1}.pstat .l{font-size:.82rem;color:var(--muted)}
+.pstat[aria-pressed=true]{background:var(--lavender-soft);border-color:var(--lavender)}
+.pstat.total{cursor:default;background:var(--champagne)}
+.pbar{position:sticky;top:0;z-index:6;background:var(--cream);padding:.4rem 0;border-bottom:1px solid var(--champagne);display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.pbar input{flex:1;min-width:150px;min-height:40px;border:1px solid var(--champagne);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;padding:.2rem .7rem}
+.pbar input[type=checkbox]{flex:none;min-width:0;width:18px;min-height:18px;padding:0}
+.pbar label{font-size:.88rem;color:var(--muted);white-space:nowrap}
+.sechead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;margin:1.6rem 0 .3rem;border-bottom:2px solid var(--line);padding-bottom:.25rem}
+.sechead h2{margin:0;border:0;padding:0;font-size:1.3rem}.sechead .sub{font-size:.84rem}
+.prow{display:grid;grid-template-columns:56px 1fr 92px 82px;gap:.7rem;align-items:center;background:var(--panel);border:1px solid var(--champagne);border-radius:12px;padding:.4rem .6rem;margin:.35rem 0}
+.prow .th img{width:56px;height:76px;object-fit:cover;border-radius:6px;background:var(--champagne);display:block}.nothumb{width:56px;height:76px;border:1px dashed var(--line);border-radius:6px;font-size:.62rem;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center}
+.prow .ttl{font-weight:600;font-size:.95rem;line-height:1.25}.prow .ttl a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gold)}
+.prow .meta{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;margin:.15rem 0}.prow .chip{font-size:.72rem;padding:.05rem .5rem}
+.prow .why{font-size:.84rem;color:var(--muted)}
+.prow .cl,.prow .pr{font-size:.86rem;font-weight:600;text-align:right}.prow .k{display:block;font-size:.66rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.badge.b-end{background:var(--ruby);color:#fff}
+.prow.ended{border-color:var(--ruby);background:#F7E6E6}.prow.ended .ttl{color:#6b3a46}
+.s-fully{border-left:6px solid #5E9A6C}.s-review{border-left:6px solid var(--gold)}.s-ended{border-left:6px solid var(--ruby)}.s-centering{border-left:6px solid var(--lavender)}.s-unclear{border-left:6px solid #E2A24A}.s-skipped{border-left:6px solid #B7AEBF}
+@media(max-width:640px){.prow{grid-template-columns:48px 1fr;gap:.2rem .6rem;align-items:start}.prow .th{grid-row:1/4;grid-column:1}.prow .mid{grid-column:2;grid-row:1}.prow .cl,.prow .pr{display:block}.prow .k{display:inline;margin-right:.4rem}.prow .th img,.nothumb{width:48px;height:66px}.prow .cl,.prow .pr{text-align:left;grid-column:2;display:inline-block}.prow .cl{grid-row:2}.prow .pr{grid-row:3}.pstat{flex:1 1 44%}.pstat .n{font-size:1.4rem}.wrap{padding:10px}h1{font-size:1.5rem}}
+.photos img[data-full]{cursor:zoom-in}.chip.lookalike{background:var(--champagne);color:var(--ink)}.movednote{margin:0 0 .6rem;padding:.55rem .7rem;border-radius:10px;background:var(--lavender-soft);font-size:.86rem;line-height:1.35}.nophoto{display:block}.nophoto-box{display:flex;align-items:center;justify-content:center;min-height:120px;padding:.8rem;border:1px dashed var(--champagne);border-radius:10px;font-size:.82rem;color:var(--muted, #6b5a78);text-align:center}.lotnote{font-size:.82rem;margin:.3rem 0 .5rem;line-height:1.35}.pricebox .unconf{font-style:italic}.prow .th-none{background:var(--champagne);border-radius:8px;min-height:48px}.prow .fanlink{font-weight:700}</style><meta name="robots" content="noindex"></head><body class="view-pipeline"><div class="wrap"><header class="site-header"><nav class="strip" aria-label="Site"><a href="./">Cards <span class="navcount">15</span></a> <a href="in_review.html">In review <span class="navcount">9</span></a> <a href="pipeline.html" aria-current="page">Pipeline <span class="navcount">24</span></a> <a href="money/">Money</a> <a href="app/">Phone app</a></nav><h1>Mint 11 Hobby Hub</h1><div>Pipeline · every card we looked at, and where it is stuck</div><div class="sub">Prices observed 22 Dec 2026</div><div class="rule">Prices are the last price seen when the card was scanned, not live bids.</div></header><div class="pstrip"><div class="pstat total"><span class="n">24</span><span class="l">All cards in the pipeline</span></div><button type="button" class="pstat" data-f="fully" aria-pressed="false"><span class="n">15</span><span class="l">Fully checked</span></button><button type="button" class="pstat" data-f="review" aria-pressed="false"><span class="n">9</span><span class="l">In review</span></button></div><div class="sub">24 listings. Tap a number to show only that stage.</div><div class="pbar"><input id="pq" type="search" placeholder="Search name or venue" aria-label="Search"><label><input type="checkbox" id="hide" style="min-height:auto;vertical-align:middle"> Hide ended</label><span class="sub" id="psum"></span></div><section class="sec" data-sec="fully" id="s-fully"><div class="sechead"><h2>Fully checked (15)</h2><span class="sub">On the main list now</span></div><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2006 pokemon nintendo black star promo value pack holo pikachu #035 psa 8 alt"><div class="th"><img src="images/howimg/4b8301cc/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-4b8301cc">2006 pokemon nintendo black star promo value pack holo pikachu #035 psa 8</a></div><div class="meta">Alt · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">PASS · 906.6 · target met</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$507</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2011 pokemon call of legends holo rayquaza #sl10 psa 8 alt"><div class="th"><img src="images/howimg/98230cfb/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-98230cfb">2011 pokemon call of legends holo rayquaza #sl10 psa 8</a></div><div class="meta">Alt · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">PASS · 949 · target met</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$2,800</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2005 pokemon ex unseen forces holo suicune gold star #115 psa 9 fanatics"><div class="th"><img src="images/howimg/07b955b6/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-07b955b6">2005 pokemon ex unseen forces holo suicune gold star #115 psa 9</a></div><div class="meta">Fanatics · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">PASS · 949 · target met</div></div><div class="cl"><span class="k">Closes</span>28 Dec 10:00</div><div class="pr"><span class="k">Price seen</span>$1,025</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2002 pokemon legendary collection gyarados #12 psa 9 alt"><div class="th"><img src="images/howimg/2f0cc565/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-2f0cc565">2002 pokemon legendary collection gyarados #12 psa 9</a></div><div class="meta">Alt · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">PASS · 944.9 · target met</div></div><div class="cl"><span class="k">Closes</span>01 Jan 08:02</div><div class="pr"><span class="k">Price seen</span>$1,172</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2002 pokemon neo destiny shining raichu #111 psa 9 alt"><div class="th"><img src="images/howimg/fe64709b/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-fe64709b">2002 pokemon neo destiny shining raichu #111 psa 9</a></div><div class="meta">Alt · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">PASS · 949 · target met</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$1,073</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2002 pokemon legendary collection reverse holo vulpix #98 psa 9 alt"><div class="th"><img src="images/howimg/c1412492/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-c1412492">2002 Pokemon Legendary Collection Reverse Holo Vulpix #98 PSA 9</a></div><div class="meta">Alt · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">PASS · 954.6 · target met</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$507</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2002 pokemon neo destiny 1st edition shining celebi #106 psa 8 alt"><div class="th"><img src="images/howimg/4146a074/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-4146a074">2002 Pokemon Neo Destiny 1st Edition Shining Celebi #106 PSA 8</a></div><div class="meta">Alt · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">PASS · 949 · target met</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$314</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2005 pokemon ex delta species reverse holo latios #9 psa 8 alt"><div class="th"><img src="images/howimg/2b83da75/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-2b83da75">2005 Pokemon Ex Delta Species Reverse Holo Latios #9 PSA 8</a></div><div class="meta">Alt · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">PASS · 939.5 · target met</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$323</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2006 pokemon black star promo nintendo value pack pikachu #035 psa 9 alt"><div class="th"><img src="images/howimg/ff41a631/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-ff41a631">2006 Pokemon Black Star Promo Nintendo Value Pack Pikachu #035 PSA 9</a></div><div class="meta">Alt · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">PASS · 943.4 · target met</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$2,050</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2007 pokemon ex power keepers gold star holo flareon #100 psa 8 alt"><div class="th"><img src="images/howimg/d3785fc8/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-d3785fc8">2007 Pokemon Ex Power Keepers Gold Star Holo Flareon #100 PSA 8</a></div><div class="meta">Alt · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">PASS · 932.9 · target met</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$380</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2005 pokemon ex unseen forces holo entei gold star #113 cgc 8.5 nm-mt+ fanatics"><div class="th"><img src="images/howimg/4b1a744a/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-4b1a744a">2005 Pokemon EX Unseen Forces Holo Entei GOLD STAR #113 CGC 8.5 NM-MT+</a></div><div class="meta">Fanatics · CGC 8.5 → 9+ · &gt;901.5</div><div class="why">PASS · 939.2 · target met</div></div><div class="cl"><span class="k">Closes</span>28 Dec 10:00</div><div class="pr"><span class="k">Price seen</span>$380</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2007 pokemon ex power keepers holo vaporeon gold star #102 psa 9 mint fanatics"><div class="th"><img src="images/howimg/4229bcf8/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-4229bcf8">2007 Pokemon EX Power Keepers Holo Vaporeon Gold Star #102 PSA 9 MINT</a></div><div class="meta">Fanatics · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">PASS · 946 · target met</div></div><div class="cl"><span class="k">Closes</span>28 Dec 10:00</div><div class="pr"><span class="k">Price seen</span>$1,225</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="1999 pokemon vending masaki promo japanese communication evolution campaign holo gengar #094 psa 8 alt"><div class="th"><img src="images/howimg/6fdad17d/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-6fdad17d">1999 Pokemon Vending Masaki Promo Japanese Communication Evolution Campaign Holo Gengar #094 PSA 8</a></div><div class="meta">Alt · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">PASS · 957.3 · target met</div></div><div class="cl"><span class="k">Closes</span>01 Jan 08:02</div><div class="pr"><span class="k">Price seen</span>$1,920</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2004 pokemon ex team rocket returns gold star holo torchic #108 psa 8 alt"><div class="th"><img src="images/howimg/50b89938/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-50b89938">2004 Pokemon Ex Team Rocket Returns Gold Star Holo Torchic #108 PSA 8</a></div><div class="meta">Alt · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">PASS · 867.5 · target met</div></div><div class="cl"><span class="k">Closes</span>01 Jan 08:02</div><div class="pr"><span class="k">Price seen</span>$2,319</div></article><article class="prow s-fully" data-stage="fully" data-ended="0" data-q="2015 pokemon art academy competition lily-chan pikachu psa 9 alt"><div class="th"><img src="images/howimg/154c3e38/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="index.html#c-154c3e38">2015 Pokemon Art Academy Competition Lily-Chan Pikachu PSA 9</a></div><div class="meta">Alt · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">PASS · 937.7 · target met</div></div><div class="cl"><span class="k">Closes</span>01 Jan 08:02</div><div class="pr"><span class="k">Price seen</span>$37,156</div></article></section><section class="sec" data-sec="review" id="s-review"><div class="sechead"><h2>In review (9)</h2><span class="sub">Active HOLD cards awaiting further review</span></div><article class="prow s-review" data-stage="review" data-ended="0" data-q="2007 pokemon ex power keepers holo vaporeon gold star #102 psa 8 alt"><div class="th"><img src="images/howimg/df1381e7/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-df1381e7">2007 pokemon ex power keepers holo vaporeon gold star #102 psa 8</a></div><div class="meta">Alt · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">HOLD · 934 · uncheckable</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$1,144</div></article><article class="prow s-review" data-stage="review" data-ended="0" data-q="2001 pokemon neo revelation shining magikarp #66 psa 9 alt"><div class="th"><img src="images/howimg/ee1d6d08/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-ee1d6d08">2001 pokemon neo revelation shining magikarp #66 psa 9</a></div><div class="meta">Alt · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">HOLD · 929.6 · uncheckable</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$585</div></article><article class="prow s-review" data-stage="review" data-ended="0" data-q="2005 pokemon ex unseen forces raikou gold star #114 cgc 8.5 alt"><div class="th"><img src="images/howimg/6e392d82/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-6e392d82">2005 pokemon ex unseen forces raikou gold star #114 cgc 8.5</a></div><div class="meta">Alt · CGC 8.5 → 9+ · &gt;901.5</div><div class="why">HOLD · 963.8 · uncheckable</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$575</div></article><article class="prow s-review" data-stage="review" data-ended="0" data-q="2000 pokemon neo genesis 1st edition holo slowking #14 cgc 9 fanatics"><div class="th"><img src="images/howimg/1526480c/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-1526480c">2000 pokemon neo genesis 1st edition holo slowking #14 cgc 9</a></div><div class="meta">Fanatics · CGC 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">HOLD · 948.6 · uncheckable</div></div><div class="cl"><span class="k">Closes</span>28 Dec 10:00</div><div class="pr"><span class="k">Price seen</span>$330</div></article><article class="prow s-review" data-stage="review" data-ended="0" data-q="2001 pokemon southern islands promo mew #1 cgc 9 alt"><div class="th"><img src="images/howimg/cdc87f1a/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-cdc87f1a">2001 pokemon southern islands promo mew #1 cgc 9</a></div><div class="meta">Alt · CGC 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">HOLD · 943.8 · uncheckable</div></div><div class="cl">Buy Now</div><div class="pr"><span class="k">Price seen</span>$2,000</div></article><article class="prow s-review" data-stage="review" data-ended="0" data-q="2008 pokemon diamond and pearl majestic dawn holo zapdos #14 psa 9 alt"><div class="th"><img src="images/howimg/ff23cf6e/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-ff23cf6e">2008 Pokemon Diamond and Pearl Majestic Dawn Holo Zapdos #14 PSA 9</a></div><div class="meta">Alt · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">HOLD · 933.9 · uncheckable</div></div><div class="cl"><span class="k">Closes</span>25 Dec 08:02</div><div class="pr"><span class="k">Price seen</span>$383</div></article><article class="prow s-review" data-stage="review" data-ended="0" data-q="1999 pokemon fossil 1st edition holo gengar #5 psa 8 nm-mt fanatics"><div class="th"><img src="images/howimg/c6947e62/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-c6947e62">1999 Pokemon Fossil 1st Edition Holo Gengar #5 PSA 8 NM-MT</a></div><div class="meta">Fanatics · PSA 8 → 8.5+ · &gt;851.5</div><div class="why">HOLD · 914.6 · uncheckable</div></div><div class="cl"><span class="k">Closes</span>28 Dec 10:00</div><div class="pr"><span class="k">Price seen</span>$550</div></article><article class="prow s-review" data-stage="review" data-ended="0" data-q="2006 pokemon ex holon phantoms holo mewtwo gold star #103 psa 9 mint fanatics"><div class="th"><img src="images/howimg/43ba0f1e/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-43ba0f1e">2006 Pokemon EX Holon Phantoms Holo Mewtwo Gold Star #103 PSA 9 MINT</a></div><div class="meta">Fanatics · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">HOLD · 949 · uncheckable</div></div><div class="cl"><span class="k">Closes</span>28 Dec 10:00</div><div class="pr"><span class="k">Price seen</span>$4,100</div></article><article class="prow s-review" data-stage="review" data-ended="0" data-q="1996 pokemon corocoro promo japanese november jigglypuff #39 psa 9 alt"><div class="th"><img src="images/howimg/b2576ad4/front_surface.webp" alt="" loading="lazy"></div><div class="mid"><div class="ttl"><a href="in_review.html#c-b2576ad4">1996 Pokemon Corocoro Promo Japanese November Jigglypuff #39 PSA 9</a></div><div class="meta">Alt · PSA 9 → 9.5+ / CGC 10 · &gt;925</div><div class="why">HOLD · 925.4 · uncheckable</div></div><div class="cl"><span class="k">Closes</span>01 Jan 08:02</div><div class="pr"><span class="k">Price seen</span>$24,980</div></article></section></div><script>
+(function(){var cur='ALL',hide=false,q='';var rows=[].slice.call(document.querySelectorAll('.prow')),secs=[].slice.call(document.querySelectorAll('.sec')),btns=[].slice.call(document.querySelectorAll('.pstat[data-f]'));
+function ap(){var shown=0;rows.forEach(function(r){var ok=(cur==='ALL'||r.dataset.stage===cur)&&!(hide&&r.dataset.ended==='1')&&(!q||r.dataset.q.indexOf(q)>-1);r.hidden=!ok;if(ok)shown++});secs.forEach(function(s){s.hidden=!s.querySelector('.prow:not([hidden])')});document.getElementById('psum').textContent=shown+' shown'}
+btns.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;cur=(cur===f)?'ALL':f;btns.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.f===cur?'true':'false')});ap()})});
+document.getElementById('hide').addEventListener('change',function(e){hide=e.target.checked;ap()});
+document.getElementById('pq').addEventListener('input',function(e){q=e.target.value.toLowerCase().trim();ap()});ap();})();
+</script></body></html>

@@ -462,7 +462,31 @@ footer { color: var(--b4-muted); }
 /* long notes, labels and file names wrap instead of widening the page on phones */
 main, .ship, .list, .parcel .pl { min-width: 0; }
 .ship-foot, footer, .sec-sub, .quiet, .parcel .cards, .legs li, .kv dd, .stage-note, .full, .note { overflow-wrap: anywhere; }
-  </style>
+  
+/* Expected regrade P&L (29 Dec 2026) */
+.rg{display:grid;gap:14px}
+.rg .rg-sub{margin:0;color:var(--muted);font-size:13px}
+.rg h3{margin:0;font-size:16px;color:var(--ink)}
+.rg .rg-group{display:grid;gap:8px}
+.rg .rg-note{margin:0;color:#afb6d2;font-size:12px}
+.rg-card{background:#1a1e36;border:1px solid #363957;border-radius:12px;padding:10px 12px;display:grid;gap:6px;min-width:0}
+.rg-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:0}
+.rg-name{font-weight:600;color:var(--ink);min-width:0}
+.rg-name b{color:var(--b4-lav);margin-right:6px}
+.rg-score{flex:none;font-weight:700;font-size:18px;color:var(--ink);white-space:nowrap}
+.rg-score small{font-size:11px;font-weight:600;color:#afb6d2;margin-right:4px}
+.rg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;font-size:13px}
+.rg-grid div{min-width:0;overflow-wrap:anywhere}
+.rg-grid span{display:block;font-size:11px;color:#b3bad7}
+.rg-grid b{font-weight:650;color:var(--ink)}
+.rg-totals{display:grid;gap:4px;background:#151931;border:1px solid #333857;border-radius:12px;padding:10px 12px}
+.rg-totals div{display:flex;justify-content:space-between;gap:10px;font-size:13px;align-items:baseline}
+.rg-totals span{color:#c6cde7;min-width:0}
+.rg-totals b{white-space:nowrap;font-weight:700}
+.rg ul.rg-foot{margin:0;padding-left:1.1rem;color:var(--ink-soft);font-size:12px;display:grid;gap:4px}
+.rg .gain{color:var(--b4-gain, #6fcf97)} .rg .loss{color:var(--b4-ruby-text, #ff8a9b)}
+@media(min-width:720px){.rg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
 <style>
 /* Tracker workspace */
 :root {
@@ -585,7 +609,7 @@ body:has(#card-sheet[open]){overflow:hidden}
 .source-links{display:flex;gap:9px;flex-wrap:wrap}
 .source-link{gap:6px;min-height:42px;color:var(--b4-lav)}
 .source-link .icon{height:15px;width:15px}
-.masked :is(.board-amount,.stage-text small,.sheet-metrics dd,.report-content .note,.lines .basis,.ev p,.out .note,.sales .pr,.notes li,.quiet,.full,.stage-note,.sold-kv dd,.kv dd){filter:blur(7px);user-select:none}
+.masked :is(.board-amount,.stage-text small,.sheet-metrics dd,.report-content .note,.lines .basis,.ev p,.out .note,.sales .pr,.notes li,.quiet,.full,.stage-note,.sold-kv dd,.kv dd,.rg-amt){filter:blur(7px);user-select:none}
 .masked .board-amount{display:inline-block}
 @media(max-width:365px){
   #tracker-workspace h1{font-size:24px}.board-title{gap:6px}.board-count{font-size:11px}
@@ -777,6 +801,10 @@ body:has(#card-sheet[open]){overflow:hidden}
   <main id="app" hidden>
     <section id="tracker-workspace" aria-label="Card tracker"></section>
     <section class="tracker-reports" aria-label="Reports and records">
+      <details id="regrade-section" open hidden>
+        <summary>Expected regrade P&amp;L &amp; scores (29 Dec)</summary>
+        <div class="report-content rg" id="regrade"></div>
+      </details>
       <details id="totals-section">
         <summary>Portfolio summary</summary>
         <div class="report-content">
@@ -912,6 +940,36 @@ body:has(#card-sheet[open]){overflow:hidden}
 
   // ---------- render ----------
   let state = null;
+
+  function renderRegrade(D) {
+    const R = D && D.regrade_estimate;
+    const sec = $("regrade-section");
+    if (!R || typeof R !== "object") { sec.hidden = true; $("regrade").textContent = ""; return; }
+    const tn = (v) => isNum(v) && v !== 0 ? (v > 0 ? "gain" : "loss") : "";
+    const money = (v) => '<b class="num rg-amt ' + tn(v) + '">' + sUsd(v) + '</b>';
+    const score = (c) => '<span class="rg-score"><small>CC</small>' + esc(c.cc_score) + '</span>';
+    const cell = (k, v, amt) => blank(v) ? "" : '<div><span>' + esc(k) + '</span><b class="' + (amt ? "num rg-amt" : "") + '">' + esc(v) + '</b></div>';
+    const totals = (arr) => '<div class="rg-totals">' + (arr || []).map((x) => '<div><span>' + esc(x.label) + '</span><b class="num rg-amt ' + tn(x.tone) + '">' + esc(x.value) + '</b></div>').join("") + '</div>';
+    const groups = (R.groups || []).map((g, gi) => {
+      const cards = (g.cards || []).map((c) => {
+        const codex = isNum(c.codex_score) ? '<div><span>Codex score</span><b class="num">' + esc(c.codex_score) + '</b></div>' : "";
+        let grid;
+        if (gi === 0) {
+          grid = cell("CC predicted", c.cc_grade) + codex + '<div><span>Raw net P&amp;L</span>' + money(c.raw_net) + '</div>' + cell("Realistic CGC", c.realistic + (blank(c.realistic_note) ? "" : " · " + c.realistic_note)) + cell("Calibrated net P&L", c.adj_net_text, true) + '<div><span>All-in cost</span><b class="num rg-amt">' + usd(c.all_in) + '</b></div>' + cell("Comp", [c.comp_raw, c.comp_adj].filter((x) => !blank(x)).join(" · "));
+        } else {
+          grid = cell("CC predicted", c.cc_grade) + cell("Expected (CGC path)", c.expected) + '<div><span>Net P&amp;L</span>' + money(c.net) + '</div>' + '<div><span>All-in cost</span><b class="num rg-amt">' + usd(c.all_in) + '</b></div>' + cell("Comp", c.comp);
+        }
+        return '<div class="rg-card"><div class="rg-top"><span class="rg-name"><b>' + esc(c.id) + '</b> ' + esc(c.card) + '</span>' + score(c) + '</div><div class="rg-grid">' + grid + '</div></div>';
+      }).join("");
+      return '<div class="rg-group"><h3>' + esc(g.heading) + '</h3><p class="rg-note">' + esc(g.sub) + '</p>' + (blank(g.columns_note) ? "" : '<p class="rg-note">' + esc(g.columns_note) + '</p>') + cards + totals(g.totals) + '</div>';
+    }).join("");
+    const C = R.combined || {};
+    const combined = '<div class="rg-group"><h3>' + esc(C.heading || "") + '</h3><p class="rg-note rg-amt">' + usd(C.all_in) + ' all-in</p>' + totals(C.lines) + '</div>';
+    const foot = (R.footnotes || []).length ? '<ul class="rg-foot">' + R.footnotes.map((f) => '<li>' + esc(f) + '</li>').join("") + '</ul>' : "";
+    $("regrade").innerHTML = '<p class="rg-sub">' + esc(R.subtitle || "") + '</p>' + groups + combined + foot;
+    sec.hidden = false;
+  }
+
   function render(D) {
     // Keep the payload totals intact. A closed record must never be in an active lane.
     const valid = list => Array.isArray(list) ? list.filter(c=>c && typeof c==='object') : [];
@@ -985,6 +1043,7 @@ body:has(#card-sheet[open]){overflow:hidden}
     const notes = (Array.isArray(D.notes) ? D.notes : []).filter((n) => !blank(n));
     $("notes").innerHTML = notes.map((n) => `<li>${t(n)}</li>`).join("");
     $("notes-sec").hidden = !notes.length;
+    renderRegrade(D);
     stageUX.mount();
   }
 
@@ -1780,7 +1839,7 @@ function icon(n){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24
     $("app").classList.remove("shown"); $("app").hidden = true; $("lock-btn").hidden = true; $("lock-view").hidden = false;
     for (const id of ["summary", "list", "sold", "notes", "ship", "filters"]) $(id).textContent = "";
     $("ship").hidden = true; $("filters").hidden = true; $("list").classList.remove("filtered");
-    $("notes-sec").hidden = true; $("rule").hidden = true; $("rule").textContent = "";
+    $("notes-sec").hidden = true; $("regrade-section").hidden = true; $("regrade").textContent = ""; $("rule").hidden = true; $("rule").textContent = "";
     $("title").textContent = "Owned cards tracker"; $("meta").textContent = "Private. Unlock with the Money password to view.";
     $("pw").value = ""; showError(""); if (auto !== true) $("pw").focus();
   }

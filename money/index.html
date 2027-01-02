@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101225">
+  <link rel="manifest" href="manifest.webmanifest?v=20261130">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=20261130">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261130">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png?v=20261130">
+  <link rel="icon" type="image/x-icon" href="icons/favicon.ico?v=20261130">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261130">
+  <meta name="apple-mobile-web-app-title" content="Card Hunt">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Card Hunt – Money</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scrollbar-color:#363955 transparent}body{--ink:#f5f6ff;--muted:#a2a7c4;--dull:#8087a9;--purple:#bcabff;--aqua:#61e6cc;--line:#2a2d47;--panel:#171a30;--dim:#121428;margin:0;background:#0d0f1e;color:var(--ink);font:14px/1.4 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;min-height:100vh}
+button,a,input,select{font:inherit;color:inherit;box-sizing:border-box;-webkit-tap-highlight-color:transparent}button,input,select{border:0;background:none}button,select,a{cursor:pointer}button{padding:0}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}button:not(:disabled):hover,a:hover{filter:brightness(1.16)}button:active{transform:translateY(1px)}h1,h2,h3,p{margin:0}h1,h2,h3,strong,b{line-height:1.18}small{font-size:12px;color:var(--muted)}.icon{display:inline-block;width:19px;height:19px;flex-shrink:0;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round} 
+.row,.period,.count,.area,.sum {display:flex;align-items:center}
+.row {gap:8px}
+.sum {justify-content:space-between;gap:8px}
+.shell{width:min(100% - 32px,1420px);margin-inline:auto}
+main{padding-bottom:92px}.heading{display:flex;align-items:center;gap:8px;min-height:69px;flex-wrap:wrap}.heading h1{font-size:29px;letter-spacing:-1.05px}.count{border-radius:7px;background:#22243c;color:#bfc2df;font-size:12px;font-weight:600;padding:4px 8px;margin-left:2px}.period,.search,.filter{min-height:38px;background:#17192d;border:1px solid #2f334f;border-radius:11px;font-size:13px;gap:8px;padding-inline:11px;color:#d8daf1}.period{position:relative;gap:7px;margin-left:auto;font-weight:600}.period .icon{width:15px;height:15px;color:#a6acc9}.period select{position:absolute;inset:0;opacity:0;width:100%}.period:focus-within{outline:2px solid var(--aqua)}.period select option{background:#1c2039}.actions{display:flex;width:100%;gap:9px}.search{flex:1;min-width:0;color:#8a92b4;gap:9px}.search input{width:100%;outline:none;color:var(--ink);padding:0;min-width:0;font-size:14px}.search .icon,.filter .icon{width:17px;height:17px}.search input::placeholder{color:#9299b8}.search:focus-within{border-color:var(--purple)}.filter{font-weight:600}.filter.on{color:var(--purple);border-color:var(--purple)}.panel{border-radius:17px;border:1px solid var(--line);background:var(--panel)}.masked [data-private]{color:transparent!important;text-shadow:none!important;filter:none!important;position:relative}.masked [data-private]:after{position:absolute;inset:0;display:flex;align-items:center;color:#d1c8ff;content:"••••";font-weight:600;letter-spacing:1px}.masked [data-private] *{visibility:hidden}.masked .chartNums{visibility:hidden}.muted{color:var(--muted)}.positive{color:var(--aqua)}.wide{display:none} 
+@media(min-width:760px){
+ .shell{width:min(100% - 64px,1376px)}
+ main.shell{padding-bottom:36px}
+ .heading{min-height:81px;gap:12px}
+ .heading h1{font-size:34px;letter-spacing:-1.1px}
+ .count{font-size:13px;padding:5px 10px}
+ .panel{border-radius:20px}
+ .period{font-size:14px;height:41px;gap:10px;padding-inline:14px}
+ .wide{display:initial}
+}
+@media(max-width:358px){.shell{width:calc(100% - 24px)}.heading h1{font-size:25px}.period{font-size:12px;gap:4px;padding-inline:7px}.count{font-size:11px}.heading{gap:5px}}
+.dashboard{display:grid;gap:12px}.panel{padding:15px 16px;min-width:0}.panel h2{font-size:16px;letter-spacing:-.25px}.portfolio{padding:15px 17px;background:radial-gradient(ellipse at 82% 20%,#3e326d 0,transparent 60%),linear-gradient(130deg,#262448,#1c1d38 65%);border-color:#49416d}.eyeline{display:flex;align-items:center;justify-content:space-between;color:#cbc8eb;font-size:12px;font-weight:600}.amount{font-size:32px;letter-spacing:-1.25px;font-weight:700}.value{display:flex;align-items:center;gap:12px;margin-top:3px}.value .gain{display:inline-flex;gap:5px;align-items:center;color:#66ebce;background:#1b4748;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700}.value .gain .icon{width:15px;height:15px}.range{display:flex;gap:4px}.range button{border-radius:6px;padding:4px 7px;font-size:11px;color:#c2bedf}.range .active{background:#65548f;color:white}.chart{position:relative;height:71px;width:100%;display:flex;align-items:stretch;margin:4px 0 0}.chart svg{position:absolute;inset:0;height:100%;width:100%;overflow:visible}.chart button{position:relative;flex:1}.chart:hover button:hover:after,.chart button:focus-visible:after{content:attr(aria-label);background:#0e1127;padding:4px 8px;font-size:11px;position:absolute;top:-6px;left:50%;transform:translateX(-50%);border-radius:6px;white-space:nowrap;z-index:2}.chart button:first-of-type:after{left:0!important;transform:none!important}.chart button:last-of-type:after{left:auto!important;right:0;transform:none!important}.masked .chart button:after{display:none!important}.months{display:flex;justify-content:space-between;color:#b6b2d4;font-size:10.5px;padding-top:4px}.pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #454369;padding-top:10px;margin-top:10px}.pair div+div{border-left:1px solid #454369;padding-left:21px}.pair small{display:block;font-size:11px;color:#bbb9da;margin-bottom:4px}.pair b{font-size:17px}.toggle{display:flex;gap:3px;border-radius:8px;padding:3px;background:#101326}.toggle button{border-radius:6px;font-size:11px;font-weight:600;padding:4px 8px;color:#989fbe}.toggle button.active{background:#373455;color:#dfd6ff}.flow{order:2}.flow .net{font-size:13px;color:#b1b8d7;display:flex;align-items:center;gap:6px;margin:9px 0 10px}.net b{font-size:17px;color:var(--aqua)}.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:76px 1fr 66px;align-items:center;gap:10px;text-align:left}.bar .row{gap:5px;font-size:12px;color:#d2d6e9}.bar .icon{width:14px;height:14px;color:var(--clr)}.bar b{text-align:right;font-size:14px}.rail{border-radius:10px;background:#292e4c;height:9px;overflow:hidden}.rail span{display:block;width:var(--part);height:100%;border-radius:10px;background:var(--clr)}.allocation{order:3}.area{gap:18px;justify-content:space-between;margin-top:10px}.ring{width:108px;position:relative;aspect-ratio:1;display:grid;place-items:center;flex-shrink:0}.ring svg{width:100%;height:100%;position:absolute;inset:0;transform:rotate(-90deg)}.ring label{text-align:center;pointer-events:none;position:relative}.ring label b{display:block;font-size:21px;letter-spacing:-.4px}.ring label small{display:block;font-size:11px}.ring circle{transition:opacity .2s}.legend{flex:1;display:grid;gap:10px}.legend button{display:grid;grid-template-columns:8px 1fr auto;gap:7px;text-align:left;font-size:12.5px;align-items:center}.legend button i{width:8px;height:8px;border-radius:50%;background:var(--clr)}.legend button span{color:#bfc5df}.legend b{font-size:13px}.legend .dim{opacity:.5}.textbtn{font-size:12px;font-weight:600;color:var(--purple);display:flex;align-items:center;gap:4px}.textbtn .icon{width:14px;height:14px}.activity{order:4}.entry{display:flex;text-align:left;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);width:100%}.entry:last-child{padding-bottom:0;border-bottom:0}.entry .spot{width:35px;height:35px;display:grid;place-items:center;background:#1a383f;color:var(--aqua);border-radius:11px}.entry .spot.out{color:var(--purple);background:#332e52}.entry b{font-size:14px}.entry small{display:block;margin-top:3px}.entry>b{margin-left:auto}.desktopplot{display:none}.masked .chartNums{display:none}
+@media(min-width:760px){.dashboard{grid-template-columns:minmax(0,1.53fr) minmax(340px,1fr);gap:18px}.panel{padding:23px 25px}.panel h2{font-size:19px}.flow{order:3}.allocation{order:2}.activity{order:4}.portfolio{padding:20px 25px}.eyeline{font-size:14px}.amount{font-size:41px}.value .gain{font-size:14px}.range button{font-size:12px;padding:5px 10px}.chart{height:112px;margin-top:7px}.months{font-size:12px}.pair{margin-top:16px;padding-top:15px}.pair small{font-size:13px}.pair b{font-size:21px}.pair div+div{padding-left:28px}.area{margin-top:25px;flex-direction:column;gap:20px}.ring{width:151px}.ring label b{font-size:29px}.ring label small{font-size:13px}.legend{width:100%;gap:11px}.legend button{grid-template-columns:10px 1fr 42px 84px;font-size:14px}.legend button i{width:10px;height:10px}.legend b{font-size:15px;text-align:right}.legend .wide{text-align:right}.toggle button{font-size:12px;padding:5px 12px}.flow .net{margin:10px 0 17px;font-size:14px}.net b{font-size:22px}.bars{grid-template-columns:1fr 1fr;gap:30px}.bar{grid-template-columns:auto auto;justify-content:start;gap:13px}.bar .rail{display:none}.bar .row{font-size:14px;gap:7px}.bar .row:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--clr)}.bar .icon{display:none}.bar b{font-size:16px}.desktopplot{display:grid;grid-template-columns:repeat(4,1fr);background:repeating-linear-gradient(to bottom,#303451 0,#303451 1px,transparent 1px,transparent 33.333%);margin:19px 0 22px;height:108px}.week{display:flex;gap:6px;justify-content:center;align-items:end;position:relative;border-bottom:1px solid #454965}.week span{border-radius:5px 5px 0 0;width:clamp(14px,2.1vw,34px)}.week small{position:absolute;top:calc(100% + 8px);font-size:12px}.activity .entry{padding:15px 0}.activity .entry:last-child{padding-bottom:0}.activity .sum{margin-bottom:4px}.entry .spot{width:38px;height:38px}.activity .entry>b{font-size:15px}.activity .entry small{font-size:12px}}
+@media(max-width:359px){.area{gap:10px}.ring{width:94px}.legend button{font-size:11.5px;gap:5px}.bar{gap:6px;grid-template-columns:72px 1fr 56px}.panel{padding-inline:13px}}
+@media(min-width:760px){.area{margin-top:15px;gap:13px}.activity .entry{padding-block:11px}.activity .entry:last-child{padding-bottom:0}.chart{height:102px}.portfolio{padding-block:17px}.desktopplot{margin:14px 0 20px;height:98px}.dashboard{gap:16px}.flow,.activity,.allocation{padding-block:20px}}
+
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#app{--rose:#ff9aa9;--edge:#3a3e61;--step:12px}
+#app .pos,.dir.in,.pill.gain{color:var(--aqua)}
+#app .neg,.dir.out,.pill.loss{color:var(--rose)}
+.value{flex-wrap:wrap;row-gap:6px}
+.value .gain.neg{background:#4e2e45}
+.value .gain.neg .icon{transform:scaleY(-1)}
+.gain.flat{background:#363557;color:#ded9ff}
+.portfolio{display:flex;flex-direction:column;justify-content:space-between}
+.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pair b,.legend b,.net b,.amount{overflow-wrap:anywhere}
+.coverage{font-size:12px;color:#c6c5e4;margin-top:7px;line-height:1.4}
+.bar{grid-template-columns:76px minmax(10px,1fr) auto}
+.entry .spot{flex-shrink:0}
+.entry .name{min-width:0;overflow-wrap:anywhere}
+.entry .name b,.entry .name small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.entry>b{flex-shrink:0}
+.area{min-width:0}
+.legend{min-width:0;gap:5px}
+.legend button{grid-template-columns:8px minmax(30px,1fr) auto;min-height:30px}
+.legend button .group-count{display:block;font-weight:400;color:var(--muted);font-size:11px}
+#allocation-detail{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;margin-top:12px;border-top:1px solid var(--line);font-size:13px}
+.legend button span{overflow-wrap:anywhere;white-space:normal}
+.legend button:hover span,.legend button:focus span{color:var(--ink)}
+.ring label{display:block}
+.ring label small{max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.textbtn{min-height:28px}
+.range button,.toggle button{min-height:27px}
+.chart{margin-inline:4px;width:calc(100% - 8px)}
+.chart .end{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:#76f4dc;border:2px solid #272746;width:11px;height:11px;box-shadow:0 0 0 5px #63dfca36;pointer-events:none}
+.chart-empty{margin:auto;color:#b6b2d4;text-align:center;font-size:13px}
+.chart .point{cursor:crosshair}
+.months.one{justify-content:center}
+.period-dates{font-size:11px;color:var(--muted);margin-left:auto}
+.net{flex-wrap:wrap}
+.period-label{margin-left:auto}
+#jump{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#jump a,.chip-btn{min-height:36px;display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:6px 10px;color:#d4caff;background:#252541;border:1px solid #373a5a;font-weight:600;font-size:13px;overflow-wrap:anywhere}
+#jump a:hover,.chip-btn[aria-pressed=true]{background:#38345b;color:#efeaff;border-color:#7d719f}
+#generated{color:var(--muted);font-size:12px;margin:0 0 0 auto}
+.tools,.chips,.section-title,.podium h3,.meta,.trend-legend li,.tk,.key,.key span,.hbar-head,.loc,.totals>div{display:flex;align-items:center;gap:8px}
+.section-title,.hbar-head,.trend-legend li{justify-content:space-between}
+.section-title,.tools,.chips,.meta,.key{flex-wrap:wrap}
+.ledger,.podium,.totals{display:grid;gap:var(--step);grid-template-columns:minmax(0,1fr)}
+.ledger{margin-top:var(--step)}
+#app :is(section,h2){scroll-margin-top:18px}
+.sub,.meta,.trend-d,.note,.notes,.key,.footnote{font-size:12px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+.sub{margin-top:5px;margin-bottom:12px}
+.totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:12px}
+.totals>div{align-items:stretch;flex-direction:column;gap:4px}
+.totals b{font-size:17px;overflow-wrap:anywhere}
+.totals .spark{height:27px;margin-top:6px}
+.spark svg{width:100%;height:100%}
+#trend svg,#months svg{display:block;width:100%;max-width:620px;margin:0 auto}
+.axis{fill:#b6bada;font-size:10.5px}
+.trend-legend,.hl{margin:0;padding:0;list-style:none}
+.trend-legend li,.hl li,.hbar{border-top:1px solid var(--line);padding-block:12px}
+.trend-legend li:last-child,.hl li:last-child,.hbar:last-child{padding-bottom:0}
+.trend-legend li>span+span{text-align:right}
+.trend-d{display:block}
+.tk i,.key i,.chip-btn .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.podium h3{font-size:14px;line-height:24px;margin-bottom:6px}
+.podium svg{width:17px;height:17px}
+.hl li{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px}
+.hl .rank,.kind,.loc,.est,.pill,.dir{border-radius:7px;padding:4px 6px;font-size:12px;font-weight:600;background:#2a2b49;color:#d4d6f4;text-align:center;display:inline-flex;justify-content:center;gap:4px;align-items:center}
+.hl .nm,.hbar .nm,.cardname{font-weight:600;overflow-wrap:anywhere}
+.meta{margin-top:4px}
+.kind,.est{font-size:11px;padding:2px 5px}
+.kind.held{color:var(--purple)}
+.kind.sold{color:var(--aqua)}
+.hl .amt,.hbar .pl{font-weight:600;text-align:right}
+.hl small,.pill small{display:block;color:inherit;font-weight:400}
+.hl .amt small{margin-top:2px}
+.hbars,.scroll{max-height:min(70vh,640px);overflow:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.key{margin:10px 0}
+.key i{border-radius:3px}
+.hbar,.hl li{padding-right:4px}
+.hbar-head{margin-bottom:6px}
+.track{height:7px;background:#292e4c;border-radius:8px;overflow:hidden}
+.track+.track{margin-top:4px}
+.track i{width:0;display:block;height:100%;background:var(--purple);border-radius:inherit}
+.track.val i{background:#8ba3f7}
+.track.val.gain i{background:var(--aqua)}
+.track.val.loss i{background:var(--rose)}
+.tools{margin-block:14px}
+.tools input,.tools select{min-height:40px;padding:7px 10px;border:1px solid #393d5f;border-radius:10px;background:#111426;min-width:0}
+.tools select{max-width:45%;font-size:13px}
+.tools input{flex:1;width:100%;font-size:16px}
+.tools input::placeholder{color:#969fc3}
+.tools .count{margin-left:auto}
+.chips{gap:6px}
+.chip-btn .n{color:var(--muted);font-weight:400}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px}
+th{text-align:left;position:sticky;top:0;background:#232640;z-index:1;color:#d8dbee;font-weight:600}
+th button,td{padding:11px 9px}
+th button{white-space:nowrap;width:100%;text-align:inherit}
+th[aria-sort=ascending] button:after{content:" ↑"}
+th[aria-sort=descending] button:after{content:" ↓"}
+td{border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+td.num,td.nowrap,.pill{white-space:nowrap}
+.num{text-align:right}
+.cardname,.notes{min-width:105px}
+.note,.notes div,.cardname{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+tr.open :is(.note,.notes div,.cardname){-webkit-line-clamp:unset}
+.note{margin-top:3px}
+tbody tr:hover{background:#1e233c}
+.est{margin-left:5px;color:var(--purple)}
+.pill{font-size:13px;flex-direction:column;gap:1px}
+.pill.gain,.dir.in{background:#1b383e}
+.pill.loss,.dir.out{background:#412a40}
+#tip{position:fixed;top:0;left:0;max-width:min(300px,90vw);padding:10px 12px;border-radius:10px;background:#101326;color:#ebeaff;border:1px solid #675796;box-shadow:0 5px 24px #0006;opacity:0;pointer-events:none;z-index:999;font-size:13px;white-space:pre-line;overflow-wrap:anywhere}
+#tip.on{opacity:1}
+[data-tip]{cursor:help}
+[tabindex]:focus-visible{outline:2px solid var(--aqua);outline-offset:-2px}
+.masked #tip{display:none!important}
+.masked #app{user-select:none;-webkit-user-select:none}
+.masked :is(.num:not(th),.note,.notes div,.amt,.pl,#sold-sub,#mon-total,#mon-sub,.trend-v,.trend-d,.axis,.legend .wide,.ring .share,.entry .name,.cardname){filter:blur(7px);pointer-events:none}
+.masked :is(.desktopplot,.chart svg,.chart .end,.rail,.track,.spark,#trend svg,#months svg,.ring svg){visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .6s ease}}
+@media(max-width:759px){
+ .scroll{max-height:min(70svh,640px);overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;scrollbar-color:#65678e #262942;border-bottom:1px solid var(--line)}
+ table,tbody,td{display:block}
+ thead{display:none}
+ tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-block:15px}
+ td{border:0;padding:0}
+ .num{text-align:left}
+ td[data-label]:before{content:attr(data-label);font-size:11px;color:var(--muted);font-weight:400;display:block;margin-bottom:3px}
+ td[data-label=Card]::before{display:none}
+ td[data-label=Card],td.notes,.empty-row td{grid-column:1/-1}
+ td.num,td.nowrap,.pill{white-space:normal}
+ .pill{flex-direction:row;gap:5px;flex-wrap:wrap}
+ .tools .count{flex-basis:100%;border-radius:0;background:transparent;padding:0}
+ .tools input{flex-basis:48%}
+ #generated{margin:4px 0 0}
+}
+@media(min-width:760px){
+ #app{--step:16px}
+ .legend{gap:6px}
+ .legend button{grid-template-columns:10px minmax(45px,1fr) 42px minmax(88px,max-content);min-height:27px}
+ .bar{grid-template-columns:auto auto;gap:10px}
+ .bars{gap:10px}
+ .bar b{font-size:clamp(14px,1.34vw,17px)}
+ .period-dates{font-size:12px}
+ .week{gap:4px}
+ .week span{max-width:38%}
+ .week small{white-space:nowrap}
+ .podium{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+ .totals{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .totals b{font-size:20px}
+ .tools input{max-width:400px;font-size:14px}
+ .tools select{min-width:155px}
+ #trend-sec:not([hidden]){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);column-gap:24px}
+ #trend-sec .section-title,#trend-sub{grid-column:1/-1}
+ .trend-legend{align-self:center}
+}
+@media(max-width:899px) and (min-width:760px){.bars{display:flex;flex-wrap:wrap;justify-content:space-between}.bar .row{font-size:12px}.bar{gap:5px}.bar b{font-size:13px}.week small{font-size:10px}}
+@media(max-width:360px){.bar{grid-template-columns:72px 1fr auto}.pair b{font-size:15px}.pair div+div{padding-left:12px}.amount{font-size:27px}.legend button{font-size:11px}.legend b{font-size:12px}.period-dates{font-size:10px}.net b{font-size:15px}}
+
+</style>
+<style>
+/* Card Hunt navigation. Do not put account data in the header. */
+[hidden]{display:none!important}
+.ch-bar,.ch-bar *,#lock-view,#lock-view *{box-sizing:border-box}
+.ch-bar{position:relative;z-index:30;background:#101225;color:#f5f6ff;border-bottom:1px solid #282a44;text-align:left;font:14px/1.35 "Segoe UI",Arial,sans-serif}
+.ch-bar svg,#lock-view .ch-glyph{flex:none;vertical-align:middle}
+.ch-bar a,.ch-bar button,.ch-bar summary{margin:0;text-decoration:none;border:0;font:inherit;color:inherit;letter-spacing:normal;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ch-bar a:hover{text-decoration:none;color:#fff}
+.ch-bar :is(a,button,summary):focus-visible,#lock-view button:focus-visible{outline:3px solid #60e4ca;outline-offset:2px}
+.ch-wrap,.ch-logo,.ch-tools,.ch-nav,.ch-nav a,.ch-tools button,.ch-more summary,.ch-more a{display:flex;align-items:center}
+.ch-wrap{width:min(100% - 32px,1376px);margin:auto;justify-content:space-between;height:59px}
+.ch-wrap .ch-logo{gap:9px;font-size:19px;font-weight:700;letter-spacing:-.6px;white-space:nowrap;color:#f5f6ff}
+.ch-logo svg{width:30px;height:30px}
+.ch-glyph{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.ch-tools{gap:1px;margin-right:-7px}
+.ch-tools button,.ch-tools summary{position:relative;justify-content:center;width:44px;height:44px;padding:0;color:#c0c6e4;background:transparent;border-radius:11px;box-shadow:none}
+.ch-tools button:is(:hover,[aria-pressed=true]),.ch-more[open] summary,.ch-tools summary:hover{color:#7cf7de;background:#28294b}
+#mask-btn .ch-cross{display:none}
+#mask-btn[aria-pressed=true] .ch-cross{display:inline}
+.ch-bar .lbl-t,#lock-view .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ch-nav{position:fixed;z-index:32;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:6px;background:rgba(19,21,41,.985);border-top:1px solid #303350;padding:6px 8px max(8px,env(safe-area-inset-bottom))}
+.ch-nav a{position:relative;justify-content:center;flex:1;flex-direction:column;gap:4px;min-height:48px;padding:3px 10px;color:#aeb5d1;font-size:12px;font-weight:600}
+.ch-nav a[aria-current]{color:#c3afff}
+.ch-nav a[aria-current]::before{content:"";position:absolute;top:-7px;left:calc(50% - 22px);background:#b59cff;width:44px;height:3px;border-radius:0 0 4px 4px;box-shadow:0 0 22px #ad90ffbd}
+.ch-more{position:relative;margin:0;border:0;padding:0;background:none;overflow:visible}
+.ch-more summary{list-style:none}
+.ch-more summary::-webkit-details-marker{display:none}
+.ch-more summary::before,.ch-more summary::after{display:none}
+.ch-more nav{position:absolute;right:0;top:calc(100% + 6px);padding:5px;min-width:172px;box-shadow:0 12px 30px #06091588;border:1px solid #3c4163;background:#1b1e36;border-radius:13px}
+.ch-more nav a{gap:12px;padding:12px 15px;min-height:46px;border-radius:9px;font-weight:600;color:#eff0ff}
+.ch-more .ch-glyph{color:#c5b4ff}
+.ch-more nav a:hover,.ch-more nav a:focus-visible{background:#302e54}
+@media(min-width:760px){
+ .ch-wrap{width:min(100% - 64px,1376px);display:grid;grid-template-columns:1fr auto 1fr;height:72px}
+ .ch-wrap .ch-logo{font-size:21px;justify-self:start}.ch-logo svg{width:34px;height:34px}
+ .ch-tools{gap:9px;margin:0;justify-self:end}
+ .ch-tools button,.ch-tools summary{height:38px;width:38px;background:#1a1d36;border:1px solid #303350}
+ .ch-tools .ch-glyph{width:19px;height:19px}
+ .ch-nav{position:static;gap:8px;padding:0;border:0;background:transparent}
+ .ch-nav a{flex:none;flex-direction:row;gap:9px;padding:10px 17px;min-height:44px;font-size:14px;border-radius:11px}
+ .ch-nav .ch-glyph{width:19px;height:19px}
+ .ch-nav a[aria-current]{background:#302b53;color:#c8b8ff}
+ .ch-nav a[aria-current]::before{display:none}
+}
+@media(max-width:350px){.ch-wrap{width:calc(100% - 22px)}.ch-wrap .ch-logo{font-size:17px;gap:5px}.ch-tools{gap:0}}
+/* The original form controls and status IDs stay in the DOM. */
+#lock-view{font:15px/1.45 "Segoe UI",Arial,sans-serif;display:grid;place-items:center;min-height:calc(100svh - 70px);padding:24px 0 max(88px,env(safe-area-inset-bottom));margin:0 auto;width:100%;color:#f5f6ff}
+#lock-view .lock-card{width:min(394px,100%);position:relative;isolation:isolate;border-radius:24px;border:1px solid #3a3b60;background:radial-gradient(ellipse at 50% 0%,#302a54 0%,transparent 65%),#171a30;padding:32px 28px 26px;box-shadow:0 18px 65px #07081959;text-align:center;overflow:hidden}
+#lock-view .lock-card::before,#lock-view .lock-card::after{display:none}
+#lock-view .ch-lock-mark{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border:1px solid #61558f;border-radius:18px;background:#473d73;color:#d4c6ff}
+#lock-view .ch-lock-mark .ch-glyph{width:29px;height:29px}
+#lock-view .ch-lock-title{font:700 27px/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.7px;margin:0 0 10px;color:#faf9ff}
+#lock-view .ch-lock-sub{font:14px/1.5 "Segoe UI",Arial,sans-serif;margin:0 auto 21px;color:#bfc3e0;max-width:275px}
+#lock-view form{display:grid;gap:12px;margin:0}
+#lock-view #pw,#lock-view #unlock-btn{font:16px/1.25 "Segoe UI",Arial,sans-serif;min-height:49px;width:100%;margin:0;padding:12px 15px;border-radius:12px;letter-spacing:0}
+#lock-view #pw{border:1px solid #484b70;background:#101225;color:#f5f6ff}
+#lock-view #pw::placeholder{color:#a7abc7}
+#lock-view #pw:focus{border-color:#baabff;outline:0;box-shadow:0 0 0 3px #ab99ff2e}
+#lock-view #unlock-btn{background:#bfaeff;border:0;color:#1d153d;font-weight:700;box-shadow:none;cursor:pointer;text-transform:none}
+#lock-view #unlock-btn:disabled{opacity:.65;cursor:progress}
+#lock-view #busy,#lock-view #err{font:14px/1.4 "Segoe UI",Arial,sans-serif;margin:3px 0 0;text-align:center}
+#lock-view #busy{color:#cac6ea;display:flex;align-items:center;justify-content:center;gap:8px}
+#lock-view #err{color:#ffacbd}
+#lock-view .ch-lock-foot{margin:19px 0 0;font:13px/1.5 "Segoe UI",Arial,sans-serif;color:#aeb5d1}
+@media(max-width:759px){#lock-view .lock-card{padding:28px 22px 23px}#lock-view{min-height:calc(100svh - 140px);padding:30px 0}}
+@media(max-width:759px){
+ .ch-nav{background:#131529}
+ #lock-view{padding-inline:16px}
+ html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+#app[hidden] ~ footer{display:none}
+@media(prefers-reduced-motion:reduce){#lock-view *,#app *{animation-duration:.001s!important;transition-duration:.001s!important}}
+
+
+</style>
+<style>
+/* Only the fixed mobile bar needs room below the final row. */
+@media (max-width: 759.98px) {
+  html {
+    --ch-nav-inset: max(8px, env(safe-area-inset-bottom, 0px));
+    /* Border + top padding + tap target + safe inset + breathing room. */
+    --ch-nav-space: calc(1px + 6px + 48px + var(--ch-nav-inset) + 32px);
+    scroll-padding-bottom: var(--ch-nav-space);
+  }
+  .ch-nav { padding-bottom: var(--ch-nav-inset); }
+  #app, #lock-view { padding-bottom: var(--ch-nav-space); }
+  #lock-view { min-height: calc(100svh - 60px); }
+}
+</style>
+</head>
+<body>
+<header class="ch-bar">
+  <div class="ch-wrap">
+    <a class="ch-logo" href="../app/#hunt" aria-label="Card Hunt home"><svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect x="2" y="6" width="20" height="24" rx="5" fill="#60e4ca" transform="rotate(-11 12 18)"/><rect x="11" y="3" width="20" height="25" rx="5" fill="#aa90fd" stroke="#101225" stroke-width="2.1" transform="rotate(11 21 15)"/><path fill="#201d42" d="M21 7.5c.7 5.2 2.1 6.8 7.2 7.5-5.1.7-6.5 2.4-7.2 7.6-.7-5.2-2-6.9-7.2-7.6 5.2-.7 6.5-2.3 7.2-7.5Z"/></svg>Card Hunt</a>
+    <nav class="ch-nav" aria-label="Primary">
+      <a href="../app/#hunt"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>Hunt</a>
+      <a href="tracker/"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 8v8m4-8v5m4-5v7"/></svg>Tracker</a>
+      <a href="./" aria-current="page"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9V6a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h13a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2H6a2 2 0 0 1 0-4"/><path d="M21 12h-5a2 2 0 1 0 0 4h5"/></svg>Money</a>
+    </nav>
+    <div class="ch-tools">
+      <button type="button" id="mask-btn" hidden aria-pressed="false" title="Hide or show amounts"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.2"/><path class="ch-cross" d="M3 3l18 18"/></svg><span class="lbl-t">Hide amounts</span></button>
+      <button type="button" id="lock-btn" hidden title="Lock" aria-label="Lock"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></button>
+      <details class="ch-more">
+        <summary title="More" aria-label="More options"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3.4" d="M5 12h.01M12 12h.01M19 12h.01"/></svg></summary>
+        <nav aria-label="More Card Hunt tools">
+          <a href="../app/#short"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3.1 6.3 7 1-5 4.9 1.2 7L12 18l-6.3 3.2 1.2-7-5-4.9 7-1Z"/></svg>Must Bid</a>
+          <a href="../app/#pipeline"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h13M3 19h8"/><circle cx="19" cy="18" r="3"/></svg>Pipeline</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+    <section class="lock-stage" id="lock-view" aria-labelledby="lock-title">
+      <div class="lock-card">
+        <div class="ch-lock-mark"><svg class="ch-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></div>
+        <h1 id="lock-title" class="ch-lock-title">Unlock Money</h1>
+        <p class="ch-lock-sub">Use your Money password to open Tracker and Money in this tab.</p>
+        <form id="unlock-form" autocomplete="off">
+          <label for="pw" class="sr-only">Password</label>
+          <input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button type="submit" class="unlock" id="unlock-btn">Unlock</button>
+          <p class="status" id="busy" hidden><span class="spinner" aria-hidden="true"></span><span id="busy-text">Decrypting…</span></p>
+          <p class="err" id="err" role="alert" hidden></p>
+        </form>
+        <p class="ch-lock-foot">Data is decrypted only in this tab.</p>
+      </div>
+    </section>
+<main id="app" class="shell" hidden>
+  <div id="money-heading" class="heading"></div>
+  <div id="tiles" class="dashboard"></div>
+  <div class="ledger">
+    <div id="jump">
+      <a href="#inv-h">Inventory</a>
+      <a href="#sold-h">Sold cards</a>
+      <a href="#txn-h">Transactions</a>
+      <p id="generated"></p>
+    </div>
+    <section class="panel" aria-labelledby="totals-h">
+      <div class="section-title"><h2 id="totals-h">All-time totals</h2></div>
+      <div id="all-time" class="totals"></div>
+    </section>
+      <section class="panel trend" aria-labelledby="trend-h" id="trend-sec" hidden>
+        <div class="section-title"><h2 id="trend-h">Trend</h2><span class="sub" id="trend-days" style="margin:0"></span></div>
+        <p class="sub" id="trend-sub"></p>
+        <div id="trend"></div>
+        <ul class="trend-legend" id="trend-legend"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="hl-h">
+        <div class="section-title"><h2 id="hl-h">Winners &amp; losers</h2></div>
+        <p class="sub">Biggest gains and losses in dollars, across held (unrealized) and sold (realized) cards.</p>
+        <div class="podium">
+          <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#8AD6C3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Top 3 winners</h3><ol class="hl win" id="winners"></ol></div>
+          <div><h3><svg viewBox="0 0 24 24" fill="none" stroke="#D97F86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg>Top 3 losers</h3><ol class="hl lose" id="losers"></ol></div>
+        </div>
+      </section>
+        <section class="panel" aria-labelledby="bars-h">
+          <div class="section-title"><h2 id="bars-h">Cost vs value</h2></div>
+          <p class="sub">Each held card, best P/L first.</p>
+          <div class="key"><span><i style="background:var(--purple)"></i>Cost</span><span><i style="background:var(--aqua)"></i>Value above cost</span><span><i style="background:var(--rose)"></i>Value below cost</span></div>
+          <div class="hbars" id="hbars"></div>
+        </section>
+      <section class="panel realized" aria-labelledby="mon-h">
+        <div class="section-title"><h2 id="mon-h">Realized profit by month</h2><span class="sub" id="mon-total" style="margin:0"></span></div>
+        <p class="sub" id="mon-sub"></p>
+        <div id="months"></div>
+      </section>
+
+      <section class="panel inv" aria-labelledby="inv-h">
+        <div class="section-title"><h2 id="inv-h">Held inventory</h2></div>
+        <p class="sub" id="inv-sub"></p>
+        <div class="chips" id="loc-chips" role="group" aria-label="Filter by location"></div>
+        <div id="inv"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="sold-h">
+        <div class="section-title"><h2 id="sold-h">Sold cards</h2></div>
+        <p class="sub" id="sold-sub"></p>
+        <div id="sold"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="txn-h">
+        <div class="section-title"><h2 id="txn-h">Transactions</h2></div>
+        <p class="sub" id="txn-sub"></p>
+        <div id="txn"></div>
+      </section>
+  </div>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+  "use strict";
+  // GitHub Pages serves /money and /money/; relative URLs need the trailing slash.
+  if (!/\/$|\.html$/.test(location.pathname)) {
+    location.replace(location.pathname + "/" + location.search);
+    return;
+  }
+
+  const DATA_URL = "../data/money.enc.json";
+  const SS_KEY = "mint11-money-key-v1"; // shared by /money/ and /money/tracker/
+  const $ = (id) => document.getElementById(id);
+  const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- crypto (see FORMAT: PBKDF2-SHA256 -> AES-256-GCM) ----------
+  const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const b64e = (u8) => { let s = ""; for (const b of u8) s += String.fromCharCode(b); return btoa(s); };
+
+  async function fetchEnc() {
+    const res = await fetch(DATA_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error("Could not load the data file (HTTP " + res.status + ").");
+    const enc = await res.json();
+    if (enc.v !== 1 || enc.kdf !== "PBKDF2-SHA256") throw new Error("Unsupported data format.");
+    return enc;
+  }
+  // One unlock for /money/ and /money/tracker/: both blobs share the same salt and iteration
+  // count, so one derived AES-256-GCM key opens both. Only that key (never the password or the
+  // data) is kept, in sessionStorage (this tab only), with the salt/iter it was derived for.
+  async function deriveKey(enc, password) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64d(enc.salt_b64), iterations: enc.iter },
+      base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+  }
+  async function decryptWith(enc, key) {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(enc.iv_b64) }, key, b64d(enc.ct_b64));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  const ss = {
+    get() { try { const v = JSON.parse(sessionStorage.getItem(SS_KEY) || "null"); return v && v.key_b64 ? v : null; } catch { return null; } },
+    async save(enc, key) {
+      try {
+        const raw = new Uint8Array(await crypto.subtle.exportKey("raw", key));
+        sessionStorage.setItem(SS_KEY, JSON.stringify({ key_b64: b64e(raw), salt_b64: enc.salt_b64, iter: enc.iter }));
+        raw.fill(0);
+      } catch { /* private mode: this page only */ }
+    },
+    load(s) { return crypto.subtle.importKey("raw", b64d(s.key_b64), { name: "AES-GCM" }, false, ["decrypt"]); },
+    clear() { try { sessionStorage.removeItem(SS_KEY); } catch { /* ignore */ } },
+  };
+  try { sessionStorage.removeItem("mint11.money.session"); sessionStorage.removeItem("mint11.tracker.session"); } catch { /* ignore */ }
+
+  // ---------- formatting ----------
+  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const usdK = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 });
+  const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+  const money = (v) => isNum(v) ? usd.format(v) : "—";
+  const signed = (v) => isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + usd.format(Math.abs(v)) : "—";
+  const pctTxt = (v) => isNum(v) ? (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "%" : "";
+  const cls = (v) => isNum(v) ? (v > 0 ? "pos" : v < 0 ? "neg" : "") : "";
+  const tone = (v) => isNum(v) ? (v > 0 ? "gain" : v < 0 ? "loss" : "flat") : "flat";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // No cert numbers: drop cert/slab/label columns and mask cert-like numbers in free text.
+  const BLOCKED_KEY = /cert|slab|label/i;
+  function scrubRow(row) {
+    const out = {};
+    for (const [k, v] of Object.entries(row || {})) if (!BLOCKED_KEY.test(k)) out[k] = v;
+    return out;
+  }
+  const maskText = (s) => String(s ?? "")
+    .replace(/\b(cert(?:ificate)?\.?\s*(?:#|no\.?|number)?\s*:?\s*)[A-Z0-9-]{5,}/gi, "$1[hidden]")
+    .replace(/\b\d{8,10}\b/g, "[hidden]");
+
+  const ESTIMATE_RE = /estimat|\best\b|approx|assum|guess|no (?:recent )?(?:comp|sale)|proxy|placeholder|~\s*\$/i;
+  const isEstimate = (note) => ESTIMATE_RE.test(String(note || ""));
+
+  const LOC_COLORS = ["#b497ff","#60e6ca","#ffb075","#77bcff","#ee92bb","#a4c179","#99a3ff","#e6d787","#8ed7e5","#dd97e0"];
+  const NO_LOC = "No location";
+  let locColor = new Map();
+  const locOf = (r) => { const l = maskText(String(r.location ?? "").trim()); return l || ""; };
+  function locChip(loc) {
+    if (!loc) return `<span class="loc none">—</span>`;
+    const c = locColor.get(loc) || "#b497ff";
+    return `<span class="loc" style="background:${c}22;border-color:${c}66;color:${shade(c)}" title="${esc(loc)}"><span style="width:7px;height:7px;border-radius:50%;background:${c};flex:none"></span>${esc(loc)}</span>`;
+  }
+  function shade(hex) { // lighter text tone of a chip colour for contrast on the dark base
+    const n = parseInt(hex.slice(1), 16), f = 0.55, L = [242, 234, 248];
+    const mix = (c, i) => Math.round(c + (L[i] - c) * f);
+    const r = mix((n >> 16) & 255, 0), g = mix((n >> 8) & 255, 1), b = mix(n & 255, 2);
+    return `rgb(${r},${g},${b})`;
+  }
+
+  // ---------- tooltip (hover + tap) ----------
+  const tip = $("tip");
+  let tipOwner = null;
+  function showTip(el, x, y) {
+    tip.textContent = document.body.classList.contains("masked") ? "Amounts hidden" : (el.dataset.tip || "");
+    tip.classList.add("on");
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = x + 12, top = y - h - 12;
+    if (left + w > innerWidth - 8) left = Math.max(8, x - w - 12);
+    if (top < 8) top = y + 16;
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+    if (tipOwner && tipOwner !== el) tipOwner.classList.remove("on");
+    tipOwner = el; el.classList.add("on");
+  }
+  function hideTip() { tip.classList.remove("on"); if (tipOwner) tipOwner.classList.remove("on"); tipOwner = null; }
+  document.addEventListener("pointermove", (ev) => {
+    if (ev.pointerType !== "mouse") return;
+    const el = ev.target.closest && ev.target.closest("[data-tip]");
+    if (el) showTip(el, ev.clientX, ev.clientY); else if (tipOwner) hideTip();
+  });
+  document.addEventListener("click", (ev) => {
+    const el = ev.target.closest && ev.target.closest("[data-tip]");
+    if (el && ev.pointerType !== "mouse") { const r = el.getBoundingClientRect(); showTip(el, ev.clientX || r.left + r.width / 2, ev.clientY || r.top); }
+    else if (!el) hideTip();
+  });
+  document.addEventListener("focusin", (ev) => {
+    const el = ev.target.closest && ev.target.closest("[data-tip]");
+    if (el && el.matches(":focus-visible")) { const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); }
+  });
+  document.addEventListener("focusout", (ev) => { if (tipOwner && ev.target === tipOwner) hideTip(); });
+  // Hide on real page scrolls (not the tiny scroll-into-view nudges a tap can cause).
+  let lastY = scrollY;
+  addEventListener("scroll", () => { if (tipOwner && Math.abs(scrollY - lastY) > 40) hideTip(); lastY = scrollY; }, { passive: true });
+
+  function sparkline(vals, color, label) {
+    if (!vals || vals.length < 2) return "";
+    const W = 200, H = 30, min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+    const pts = vals.map((v, i) => [i * (W / (vals.length - 1)), H - 3 - ((v - min) / span) * (H - 6)]);
+    const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+    const id = "sp" + Math.random().toString(36).slice(2, 8);
+    const last = pts[pts.length - 1];
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+      <path d="${d} L${W} ${H} L0 ${H} Z" fill="url(#${id})"/>
+      <path d="${d}" fill="none" stroke="${color}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="${color}"/></svg>`;
+  }
+  const monthKey = (d) => (typeof d === "string" && /^\d{4}-\d{2}/.test(d)) ? d.slice(0, 7) : null;
+  const monthLabel = (k) => { const [y, m] = k.split("-").map(Number); return new Date(Date.UTC(y, m - 1, 1)).toLocaleString("en-GB", { month: "short", timeZone: "UTC" }) + " " + String(y).slice(2); };
+  function monthRange(keys) {
+    if (!keys.length) return [];
+    const s = [...keys].sort(); let [y, m] = s[0].split("-").map(Number); const [ey, em] = s[s.length - 1].split("-").map(Number);
+    const out = []; while (y < ey || (y === ey && m <= em)) { out.push(`${y}-${String(m).padStart(2, "0")}`); m++; if (m > 12) { m = 1; y++; } }
+    return out;
+  }
+
+  // ---------- generic sortable / searchable table ----------
+  // cols: {key, label, num?, get?(row), render?(row), cls?, label2?}
+  function makeTable(host, { cols, rows, defaultSort, searchLabel, countNoun, filter, rowAttrs }) {
+    let sortKey = defaultSort?.key ?? null, sortDir = defaultSort?.dir ?? 1, query = "";
+    let extFilter = filter || (() => true);
+    const uid = host.id;
+    host.innerHTML = `
+      <div class="tools" role="search">
+        <label class="sr-only" for="${uid}-q">${esc(searchLabel)}</label>
+        <input type="search" id="${uid}-q" placeholder="${esc(searchLabel)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+        <label class="sr-only" for="${uid}-sort">Sort by</label>
+        <select id="${uid}-sort">${cols.filter((c) => !c.nosort).map((c) => `<option value="${c.key}|-1">${esc(c.label)} ↓</option><option value="${c.key}|1">${esc(c.label)} ↑</option>`).join("")}</select>
+        <span class="count" id="${uid}-count" aria-live="polite"></span>
+      </div>
+      <div class="scroll" role="region" aria-labelledby="${uid}-h" tabindex="0"><table>
+        <thead><tr>${cols.map((c) => `<th scope="col" class="${c.num ? "num" : ""}" data-key="${c.key}" aria-sort="none">${c.nosort ? `<button type="button" disabled style="cursor:default">${esc(c.label)}</button>` : `<button type="button">${esc(c.label)}</button>`}</th>`).join("")}</tr></thead>
+        <tbody></tbody>
+      </table></div>`;
+    const tbody = host.querySelector("tbody");
+    const sel = host.querySelector("select");
+    const val = (c, r) => (c.get ? c.get(r) : r[c.key]);
+    const haystack = rows.map((r) => cols.map((c) => { const v = val(c, r); return v == null ? "" : String(v); }).join(" \u0001 ").toLowerCase());
+
+    function draw() {
+      host.querySelector(".scroll").scrollTop=0;
+      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+      let idx = rows.map((_, i) => i).filter((i) => extFilter(rows[i]) && terms.every((t) => haystack[i].includes(t)));
+      const col = cols.find((c) => c.key === sortKey);
+      if (col) {
+        idx.sort((a, b) => {
+          const va = val(col, rows[a]), vb = val(col, rows[b]);
+          const na = va == null || va === "", nb = vb == null || vb === "";
+          if (na || nb) return na === nb ? 0 : na ? 1 : -1;
+          if (col.num) return (va - vb) * sortDir;
+          return String(va).localeCompare(String(vb), undefined, { numeric: true, sensitivity: "base" }) * sortDir;
+        });
+      }
+      tbody.innerHTML = idx.length
+        ? idx.map((i) => `<tr ${rowAttrs ? rowAttrs(rows[i]) : ""}>${cols.map((c) => `<td class="${[c.num ? "num" : "", c.cls || ""].join(" ").trim()}" data-label="${esc(c.mlabel || c.label)}">${c.render ? c.render(rows[i]) : esc(maskText(val(c, rows[i])))}</td>`).join("")}</tr>`).join("")
+        : `<tr class="empty-row"><td colspan="${cols.length}">No rows match.</td></tr>`;
+      host.querySelectorAll("th").forEach((th) => {
+        th.setAttribute("aria-sort", th.dataset.key === sortKey ? (sortDir === 1 ? "ascending" : "descending") : "none");
+      });
+      if (sortKey) sel.value = `${sortKey}|${sortDir}`;
+      $(uid + "-count").textContent = (idx.length === rows.length ? "" : idx.length + " of ") + rows.length + " " + countNoun;
+    }
+    host.querySelector("thead").addEventListener("click", (ev) => {
+      const th = ev.target.closest("th"); if (!th) return;
+      const col = cols.find((c) => c.key === th.dataset.key); if (!col || col.nosort) return;
+      if (sortKey === th.dataset.key) sortDir = -sortDir;
+      else { sortKey = th.dataset.key; sortDir = col.num ? -1 : 1; }
+      draw();
+    });
+    sel.addEventListener("change", () => { const [k, d] = sel.value.split("|"); sortKey = k; sortDir = Number(d); draw(); });
+    host.querySelector("input").addEventListener("input", (ev) => { query = ev.target.value; draw(); });
+    tbody.addEventListener("click", (ev) => { // tap a row to expand clamped text
+      if (ev.target.closest("[data-tip]")) return;
+      const tr = ev.target.closest("tr"); if (tr && tr.querySelector(".note, .cardname")) tr.classList.toggle("open");
+    });
+    draw();
+    return { setFilter(f) { extFilter = f; draw(); } };
+  }
+
+  // ---------- data prep ----------
+  function prep(data) {
+    const s = {...(data.summary || {})};
+    const norm = x => String(x ?? "").normalize("NFKC").toLowerCase().replace(/\s+/g," ").trim();
+    const idOf = r => norm(r.item_id ?? r.card_id ?? r.inventory_id ?? r.id);
+    const isSold = r => [r.status,r.listing_status,r.sale_status,r.location,r.stage,r.workflow_stage].some(v=>/^sold(?:\b|_)/i.test(String(v || "").trim()));
+    const profitRows = (data.cards_profit || []).map(scrubRow);
+    const soldRows = profitRows.filter(isSold);
+    // Only an exact inventory ID can contribute additional status information.
+    const profitById = new Map(profitRows.filter(r=>idOf(r)).map(r=>[idOf(r),r]));
+    const soldIds = new Set(soldRows.map(idOf).filter(Boolean));
+    const soldNames = new Set(soldRows.map(r => norm(r.card)).filter(Boolean));
+    const noIdNames = new Set(soldRows.filter(r => !idOf(r)).map(r => norm(r.card)).filter(Boolean));
+    // Two copies of a card with distinct inventory IDs are different holdings.
+    const isHeld = r => !isSold(r) && !soldIds.has(idOf(r)) && !(idOf(r) ? noIdNames : soldNames).has(norm(r.card));
+    const inv = (data.inventory || []).map(scrubRow).filter(isHeld).map((r) => {
+      const cost = isNum(r.all_in_cost_usd) ? r.all_in_cost_usd : null;
+      const value = isNum(r.current_value_usd) ? r.current_value_usd : null;
+      const pl = cost != null && value != null ? value-cost : null;
+      return { ...r, _name: maskText(r.card), _loc: locOf(r), _group: allocationGroup(r,profitById.get(idOf(r))), _cost: cost, _value: value, _pl: pl,
+        _pct: pl != null && cost ? (pl / cost) * 100 : null, _est: isEstimate(r.evidence_note), _note: maskText(r.evidence_note) };
+    });
+    const txns = (data.transactions || []).map(scrubRow).filter(t => t.counted === "Y").map(t => {
+      const direction = String(t.direction || "").trim().toUpperCase();
+      const amount = isNum(t.amount_usd) && ["IN","OUT"].includes(direction) ?
+          Math.abs(t.amount_usd) * (direction === "OUT" ? -1 : 1) : null;
+      return {...t, direction, amount_usd:amount, date:isoDay(t.date) || null};
+    });
+    // Prefer a recorded sale date. For missing dates use only a counted receipt on the same card.
+    const byId = new Map(), byName = new Map(), unlinked = new Map();
+    const record = (map, key, date) => { if(key && (!map.has(key) || map.get(key)<date)) map.set(key,date); };
+    for(const t of txns){
+      if(t.direction !== "IN" || !t.date) continue;
+      const id=norm(t.item_id), name=norm(t.card_ref);
+      record(byId,id,t.date); record(byName,name,t.date);
+      if(!id) record(unlinked,name,t.date);
+    }
+    const sold = soldRows.map(r => {
+      const date = [r.sold_on,r.sold_date,r.date_sold,r.sale_date,r.date].map(isoDay).find(Boolean) ||
+        byId.get(idOf(r)) || (idOf(r) ? unlinked : byName).get(norm(r.card)) || null;
+      const pct = isNum(r.net_pct) ? r.net_pct : null;
+      return { ...r, _name: maskText(r.card), _date: date, _net: isNum(r.net_usd) ? r.net_usd : null, _pctRaw: pct };
+    });
+    const pctIsFraction = sold.every((r) => r._pctRaw == null || Math.abs(r._pctRaw) <= 3);
+    for (const r of sold) {
+      r._pct = r._net != null && isNum(r.all_in_cost) && r.all_in_cost > 0 ?
+          r._net/r.all_in_cost*100 : r._pctRaw == null ? null : (pctIsFraction ? r._pctRaw*100 : r._pctRaw);
+    }
+    // Compute totals from the same rows as the ledger. Unknown values stay unknown.
+    const completeSum = (rows, field) => rows.every(r=>isNum(r[field])) ? rows.reduce((n,r)=>n+r[field],0) : null;
+    if(Array.isArray(data.inventory)){
+      // A portfolio can include unpriced cards. Keep coverage and P&L bases explicit.
+      const priced=inv.filter(r=>isNum(r._value));
+      const costed=inv.filter(r=>isNum(r._cost));
+      const matched=priced.filter(r=>isNum(r._cost));
+      const subtotal=(rows,key)=>inv.length && !rows.length ? null : completeSum(rows,key);
+      s.held_cost=subtotal(costed,"_cost");
+      s.held_value=subtotal(priced,"_value");
+      s.unrealized=subtotal(matched,"_pl");
+      s.coverage={priced:priced.length,costed:costed.length,matched:matched.length,basis:subtotal(matched,"_cost")};
+    }
+    if(Array.isArray(data.cards_profit)){
+      const priced=sold.filter(r=>isNum(r._net));
+      s.realized=sold.length && !priced.length ? null : completeSum(priced,"_net");
+    }
+    if(Array.isArray(data.transactions)){
+      const all=totals(txns);
+      s.cash_in=all.incoming; s.cash_out=all.outgoing; s.net=all.net;
+    }
+    // Location colours by held value share.
+    const byLoc = new Map();
+    for (const r of inv) { const k = r._loc || NO_LOC; byLoc.set(k, (byLoc.get(k) || 0) + (r._value || 0)); }
+    const locs = [...byLoc.entries()].sort((a, b) => b[1] - a[1]);
+    locColor = new Map(); let ci = 0;
+    for (const [k] of locs) locColor.set(k, k === NO_LOC ? "#8C84A8" : LOC_COLORS[ci++ % LOC_COLORS.length]);
+
+    // Monthly counted cash flows for sparklines.
+    const mIn = new Map(), mOut = new Map();
+    for (const t of txns) {
+      const k = monthKey(t.date); if (!k || !isNum(t.amount_usd)) continue;
+      if (t.direction === "IN") mIn.set(k, (mIn.get(k) || 0) + t.amount_usd);
+      else if (t.direction === "OUT") mOut.set(k, (mOut.get(k) || 0) + Math.abs(t.amount_usd));
+    }
+    const mRealized = new Map(); let undatedRealized = 0, undatedCount = 0;
+    for (const r of sold) {
+      if (r._net == null) continue;
+      const k = monthKey(r._date);
+      if (k) mRealized.set(k, (mRealized.get(k) || 0) + r._net); else { undatedRealized += r._net; undatedCount++; }
+    }
+    return { s, inv, txns, sold, locs, mIn, mOut, mRealized, undatedRealized, undatedCount };
+  }
+
+  // ---------- render ----------
+  function render(data) {
+    const D = prep(data), s = D.s;
+    if (data.generated_at) {
+      const d = new Date(data.generated_at);
+      $("generated").textContent = "Data generated " + (isNaN(d) ? data.generated_at :
+        d.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }) + " Asia/Bangkok (ICT)");
+    }
+    renderOverview(D, data);
+    renderTrend(data.history);
+    renderHighlights(D);
+    renderBars(D);
+    renderMonths(D);
+    renderTables(D);
+  }
+
+  // Trend from the encrypted payload's history only (one entry per real Asia/Bangkok day).
+  // Nothing is interpolated or recomputed: one day shows as one point per series.
+  const TREND = [
+    { k: "held_value", label: "Held value", color: "#bcabff" },
+    { k: "net_cash", label: "Net cash", color: "#77bcff" },
+    { k: "realized", label: "Realized", color: "#61e6cc" },
+  ];
+  const dayTxt = (d) => { const t = new Date(d + "T00:00:00Z"); return isNaN(t) ? d : t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); };
+  function renderTrend(history) {
+    const H = (Array.isArray(history) ? history : [])
+      .filter((h) => h && typeof h.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(h.date) && TREND.some((t) => isNum(h[t.k])))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    $("trend-sec").hidden = !H.length;
+    if (!H.length) return;
+    const n = H.length, first = H[0], last = H[n - 1];
+    $("trend-days").textContent = n === 1 ? "1 day so far" : `${n} days`;
+    $("trend-sub").textContent = n === 1
+      ? `${dayTxt(last.date)} is the only day recorded so far. A line appears once a second day is added.`
+      : `${dayTxt(first.date)} – ${dayTxt(last.date)}, one point per recorded day.`;
+    const vals = H.flatMap((h) => TREND.map((t) => h[t.k]).filter(isNum));
+    const maxV = Math.max(0, ...vals), minV = Math.min(0, ...vals), span = (maxV - minV) || 1;
+    const W = 360, Ht = 170, padL = 50, padR = 14, padT = 12, padB = 26;
+    const x = (i) => n === 1 ? padL + (W - padL - padR) / 2 : padL + (i / (n - 1)) * (W - padL - padR);
+    const y = (v) => padT + ((maxV - v) / span) * (Ht - padT - padB);
+    let svg = [maxV, minV].filter((v, i, a) => a.indexOf(v) === i)
+      .map((t) => `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="#393d5f" stroke-dasharray="3 4"/><text class="axis" x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${esc(usdK.format(t))}</text>`).join("");
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(0)}" y2="${y(0)}" stroke="#bcabff" stroke-width="1.1"/>`;
+    TREND.forEach((t, ti) => {
+      const nudge = n === 1 ? (ti - 1) * 16 : 0; // one day: keep the three dots side by side, not stacked
+      const pts = H.map((h, i) => isNum(h[t.k]) ? [x(i) + nudge, y(h[t.k]), h] : null).filter(Boolean);
+      if (pts.length > 1) svg += `<path d="${pts.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" ")}" fill="none" stroke="${t.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      for (const [cx, cy, h] of pts) svg += `<circle class="dot" tabindex="0" cx="${cx}" cy="${cy}" r="${n === 1 ? 6 : 4}" fill="${t.color}" stroke="#171a30" stroke-width="2" data-tip="${esc(`${t.label} · ${dayTxt(h.date)}\n${t.k === "held_value" ? money(h[t.k]) : signed(h[t.k])}`)}"/>`;
+    });
+    const xl = n === 1 ? [[x(0), "middle", last.date]] : [[x(0), "start", first.date], [x(n - 1), "end", last.date]];
+    svg += xl.map(([cx, a, d]) => `<text class="axis" x="${cx}" y="${Ht - 6}" text-anchor="${a}">${esc(dayTxt(d))}</text>`).join("");
+    $("trend").innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Held value, net cash and realized profit by day">${svg}</svg>`;
+    $("trend-legend").innerHTML = TREND.map((t) => {
+      const v = last[t.k], f = first[t.k];
+      const delta = n > 1 && isNum(v) && isNum(f) ? `${signed(v - f)} since ${dayTxt(first.date)}` : dayTxt(last.date);
+      return `<li><span class="tk"><i style="background:${t.color}"></i>${esc(t.label)}</span><span><span class="trend-v ${t.k === "held_value" ? "" : cls(v)}">${isNum(v) ? (t.k === "held_value" ? money(v) : signed(v)) : "—"}</span><span class="trend-d">${esc(delta)}</span></span></li>`;
+    }).join("");
+  }
+const iconPaths={
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/>',
+ chevron:'<path d="m6 9 6 6 6-6"/>',arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+ right:'<path d="m9 6 6 6-6 6"/>',close:'<path d="M6 6l12 12M18 6 6 18"/>',
+ up:'<path d="M5 17 18 4m-9 0h9v9"/>',down:'<path d="M18 5 5 18m9 0H5V9"/>',
+ trend:'<path d="m3 17 6-6 4 4 8-9m-7 0h7v7"/>',
+ plus:'<path d="M12 4v16m-8-8h16"/>'
+};
+function icon(n){return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+iconPaths[n]+'</svg>'}
+  function isoDay(raw){
+    const text=String(raw || "");
+    if(!/^\d{4}-\d{2}-\d{2}/.test(text)) return "";
+    const stamp = new Date(text);
+    if(isNaN(stamp)) return "";
+    if(text.length === 10) return stamp.toISOString().slice(0,10) === text ? text : "";
+    return stamp.toLocaleDateString("sv-SE",{timeZone:"Asia/Bangkok"});
+  }
+  const dayMs = 86400000;
+  const toDate = d => new Date(d+"T00:00:00Z");
+  const dayKey = d => d.toISOString().slice(0,10);
+  const shortDate = d => toDate(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+  function totals(rows){
+    let incoming=0,outgoing=0;
+    for(const t of rows){
+      if(t.direction==="IN") incoming=isNum(incoming)&&isNum(t.amount_usd)?incoming+Math.abs(t.amount_usd):null;
+      else if(t.direction==="OUT") outgoing=isNum(outgoing)&&isNum(t.amount_usd)?outgoing+Math.abs(t.amount_usd):null;
+      else return {incoming:null,outgoing:null,net:null};
+    }
+    return {incoming,outgoing,net:isNum(incoming)&&isNum(outgoing)?incoming-outgoing:null};
+  }
+
+  function renderOverview(D, data){
+    const s=D.s;
+    const history=(Array.isArray(data.history)?data.history:[]).filter(h=>h && isoDay(h.date) && isNum(h.held_value))
+      .map(h=>({date:isoDay(h.date),v:h.held_value})).sort((a,b)=>a.date.localeCompare(b.date));
+    const recorded=D.txns.filter(t=>t.date).map(t=>t.date);
+    const asOf=isoDay(data.generated_at) || [...recorded,...history.map(h=>h.date)].sort().at(-1) || null;
+    const keys=[...new Set([monthKey(asOf),...recorded.map(monthKey)])].filter(k=>k && k<=monthKey(asOf)).sort().reverse();
+    const options=keys.map(k=>`<option value="${k}">${toDate(k+"-01").toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"})}</option>`).join("");
+    $("money-heading").innerHTML=`<h1>Money</h1><span class="count">USD</span>${options?
+      `<label class="period">${icon("calendar")}<span id="month"></span>${icon("chevron")}<select aria-label="Cash flow and activity month" id="money-month">${options}</select></label>`:""}`;
+    const coverage=s.coverage,held=D.inv.length;
+    const basis=coverage?coverage.basis:s.held_cost;
+    const roi=isNum(s.unrealized) && basis>0 ? s.unrealized/basis*100 : null;
+    const valueLabel=coverage && coverage.priced<held ? `Known value · ${coverage.priced} of ${held}` : "Portfolio value";
+    const costLabel=coverage && coverage.costed<held ? `Known cost · ${coverage.costed} of ${held}` : "Total cost";
+    const footnote=coverage && coverage.matched<held ?
+      (coverage.matched ? `Unrealized P&amp;L and return cover the ${coverage.matched} of ${held} cards with both cost and value.` :
+       "Unrealized P&amp;L needs both a cost and a value for the same card.") : "";
+    $("tiles").innerHTML=`
+      <section class="panel portfolio" aria-labelledby="portfolio-h">
+        <div class="eyeline"><span id="portfolio-h">${valueLabel}</span>
+          <div class="range" role="group" aria-label="Portfolio history">
+            <button data-range="6" aria-label="Last six months">6M</button>
+            <button data-range="12" aria-label="Last year">1Y</button>
+          </div>
+        </div>
+        <div class="value">
+          <b id="held-value" class="amount" data-private>${money(s.held_value)}</b>
+          ${isNum(roi)?`<span class="gain ${cls(roi)||"flat"}">${icon("trend")}<span data-private>${pctTxt(roi)}</span></span>`:""}
+        </div>
+        <div class="chart" id="line"></div><div class="months" id="line-dates"></div>
+        <div class="pair"><div><small>${costLabel}</small><b data-private id="held-cost">${money(s.held_cost)}</b></div>
+          <div><small>Unrealized P&amp;L</small><b id="held-pl" class="${cls(s.unrealized)}" data-private>${signed(s.unrealized)}</b></div></div>
+        ${footnote?`<p class="coverage">${footnote}</p>`:""}
+      </section>
+      <section class="panel allocation" aria-labelledby="donut-h">
+        <div class="sum"><h2 id="donut-h">Allocation</h2><span id="breakdown"></span></div>
+        <div class="area" aria-label="Held value by status"><div id="donut" class="ring"></div><div class="legend" id="donut-legend"></div></div>
+        <div id="allocation-detail" hidden></div>
+        <p id="donut-sub" class="footnote"></p>
+      </section>
+      <section class="panel flow" aria-labelledby="flow-h">
+        <div class="sum"><h2 id="flow-h">Cash flow</h2><div class="toggle" role="group" aria-label="Cash flow period">
+          <button data-period="month">Month</button><button data-period="week">Week</button>
+        </div></div>
+        <div id="cash-chart" aria-live="polite"></div>
+      </section>
+      <section class="panel activity" aria-labelledby="activity-h">
+        <div class="sum"><h2 id="activity-h">Recent activity</h2><a class="textbtn" href="#txn-h">View all ${icon("right")}</a></div>
+        <div id="recent"></div>
+      </section>`;
+    renderAllocation(D);
+    renderAllTime(D);
+    const switches=(key,initial,fn)=>{
+      const buttons=$("tiles").querySelectorAll("[data-"+key+"]");
+      const activate=val=>{
+        buttons.forEach(b=>{const selected=b.dataset[key]===val;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",String(selected))});
+        fn(val);
+      };
+      buttons.forEach(b=>b.onclick=()=>activate(b.dataset[key]));
+      activate(initial);
+    };
+    switches("range","6",n=>renderLine(history,asOf,Number(n)));
+    const pick=$("money-month");
+    let interval="month";
+    const update=()=>{
+      const endOfMonth=pick && new Date(Date.UTC(+pick.value.slice(0,4),+pick.value.slice(5),0));
+      const end=pick && (pick.value===monthKey(asOf)?asOf:dayKey(endOfMonth));
+      if(pick) $("month").textContent=pick.selectedOptions[0].text;
+      const start=pick && (interval==="week"?dayKey(new Date(+toDate(end)-6*dayMs)):pick.value+"-01");
+      const lines=D.txns.filter(t=>t.date && t.date>=start && t.date<=end).sort((a,b)=>b.date.localeCompare(a.date));
+      renderCash(lines,start,end,interval);
+      renderActivity(lines);
+    };
+    if(pick) pick.onchange=update;
+    switches("period","month",val=>{interval=val;update()});
+  }
+  function renderLine(history,asOf,n){
+    const chart=$("line"),labels=$("line-dates");
+    const end=asOf && toDate(asOf);
+    const start=end && dayKey(new Date(Date.UTC(end.getUTCFullYear(),end.getUTCMonth()-n+1,1)));
+    const points=history.filter(h=>h.date>=start && h.date<=asOf);
+    labels.textContent="";
+    if(!points.length){chart.innerHTML='<p class="chart-empty">No recorded values in this period.</p>';return;}
+    const first=points[0],last=points.at(-1),base=+toDate(first.date),span=+toDate(last.date)-base;
+    const low=Math.min(...points.map(h=>h.v)),high=Math.max(...points.map(h=>h.v));
+    const xs=points.map(h=>span?600*(+toDate(h.date)-base)/span:300);
+    const ys=points.map(h=>high>low?89-76*(h.v-low)/(high-low):50);
+    let curve="M"+xs[0]+" "+ys[0];
+    for(let i=1;i<points.length;i++){
+      const step=xs[i]-xs[i-1];
+      curve+=" C"+(xs[i]-step*.65)+" "+ys[i-1]+" "+(xs[i]-step*.35)+" "+ys[i]+" "+xs[i]+" "+ys[i];
+    }
+    const hit=points.map((h,i)=>{
+      const left=i?(xs[i-1]+xs[i])/2:0,right=i===points.length-1?600:(xs[i]+xs[i+1])/2;
+      return `<rect class="point" tabindex="0" x="${left}" width="${right-left}" height="100" fill="transparent" data-tip="${esc(dayTxt(h.date)+" · "+money(h.v))}"/>`;
+    }).join("");
+    chart.innerHTML=`<svg viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="Recorded portfolio value">
+      <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b795ff" stop-opacity=".43"/><stop offset="1" stop-color="#9a84fc" stop-opacity="0"/></linearGradient>
+      <linearGradient id="glow"><stop stop-color="#a997f7"/><stop offset=".68" stop-color="#c4abff"/><stop offset="1" stop-color="#74eada"/></linearGradient></defs>
+      <path d="M0 26H600M0 60H600M0 94H600" stroke="#877cb4" stroke-opacity=".22" stroke-dasharray="4 6"/>
+      ${span?`<path d="${curve} L600 100H0Z" fill="url(#fade)"/><path d="${curve}" fill="none" stroke="url(#glow)" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linecap="round"/>`:""}
+      ${hit}</svg><span class="end" style="left:${xs.at(-1)/6}%;top:${ys.at(-1)}%"></span>`;
+    labels.classList.toggle("one",!span);
+    const count=Math.min(6,points.length);
+    const dates=span ? Array.from({length:count},(_,i)=>dayKey(new Date(base+Math.round(i*span/dayMs/(count-1))*dayMs))) : [first.date];
+    labels.innerHTML=dates.map(d=>`<span>${span?shortDate(d):dayTxt(d)+" · One snapshot"}</span>`).join("");
+  }
+
+  // Use status, location and listing notes for held cards only.
+  const ALLOCATION = [
+    {name:"Unlisted",color:"#b59cfe"},
+    {name:"Listed",color:"#60e4ca"},
+    {name:"In transit",color:"#819aff"}
+  ];
+  function allocationGroup(r,related={}){
+    // Read the holding and its exact-ID match only. Never infer a listing
+    // from the card title, valuation, purchase cost or a historical sale.
+    const clean=x=>String(x ?? "").normalize("NFKC").toLowerCase()
+      .replace(/[_‐‑–—]+|-(?![$฿\d])/g," ").replace(/\s+/g," ").trim();
+    // Only the current holding can establish movement. Purchase notes,
+    // previous sales and historical shipment legs are never transit signals.
+    const location=clean(r.location);
+    const shipment=clean(r.shipping?.current?.status || r.shipping?.current?.status_label ||
+      r.shipping_status || r.tracking_status || r.shipment_status || r.shipping?.status);
+    const arrived=v=>/^(?:delivered|received|arrived|returned|cancelled|canceled)\b/.test(v);
+    const moving=v=>{
+      if(/\b(?:not(?: yet| currently)?|no longer|was|previously) (?:in transit|shipping|returning|preparing to ship|shipped)\b/.test(v))return false;
+      if(/\b(?:in transit|returning|preparing to ship|out for delivery|on the way|en route)\b/.test(v))return true;
+      return /(?:^|\()\s*shipping(?:$|\)| (?:to|from|via|back|with)\b)/.test(v);
+    };
+    const dispatched=v=>/^(?:transit|shipped)(?:$| (?:to|from|via|back|at|with|for)\b| *[→:(])/.test(v);
+    if(moving(location)) return 2;
+    if(!arrived(shipment)){
+      const status=clean(r.status);
+      if(moving(shipment) || dispatched(shipment) || dispatched(location) ||
+        moving(status) || dispatched(status))return 2;
+    }
+
+    // Listing evidence can also come from the purchase venue or an exact-ID
+    // match in the profit ledger. In particular, the bought field may name
+    // the active listing when location is unknown.
+    const rows=[r,related].filter(Boolean).map(row=>({row,text:[
+      row.location,row.status,row.workflow_stage,row.stage_label,row.stage,row.sale_status,
+      row.listing_status,row.listing?.status,row.bought,row.bought_on,row.bought_at,
+      row.bought_from,row.venue_bought,row.where_bought,row.notes,row.note,
+      row.evidence_note,row.listing_note,row.status_note
+    ].map(clean).filter(Boolean)}));
+    const positive=x=>{
+      if(typeof x==="number")return Number.isFinite(x) && x>0;
+      const amount=String(x ?? "").trim().replace(/^(?:(?:usd|us|thb)\s*)?[$฿]?\s*/i,"")
+        .replace(/\s*(?:usd|thb)$/i,"").replace(/,/g,"");
+      return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(amount) && Number(amount)>0;
+    };
+    const inactive=v=>/\b(?:un ?listed|unlist|de ?listed|pending listing|awaiting listing)\b/.test(v) ||
+      /\b(?:not(?: yet| currently)?|no longer) (?:listed|for sale|on sale|on consignment|consigned)\b/.test(v) ||
+      /\b(?:listing|consignment) (?:ended|removed|expired|cancelled|canceled|inactive|closed)\b/.test(v) ||
+      /\b(?:ended|removed|expired|cancelled|canceled|inactive|closed) (?:listing|consignment)\b/.test(v);
+    const active=v=>{
+      const text=v.replace(/\b(?:was|formerly|previous(?:ly)?|to be|will be|last|prior|old|no) (?:listed|consigned|consignment|asking|ask|list price)\b/g,"");
+      if(/\b(?:listed|consignment|consigned|for sale|on sale|live listing|active listing|listing active|auction live|live auction)\b/.test(text))return true;
+      const ask=text.match(/\b(?:ask(?:ing)?(?: price)?|list(?:ing)? price)\b\s*(?:is|of|at|[:=])?\s*((?:(?:usd|us|thb)\s*)?[$฿]?\s*[\d,]+(?:\.\d+)?)/);
+      return !!ask && positive(ask[1]);
+    };
+    for(const {row,text} of rows){
+      const listing=clean(row.listing_status || row.listing?.status);
+      const flags=[row.is_listed,row.listed,row.listing_active,row.listing?.active].map(clean);
+      if(flags.some(v=>/^(?:false|no|n|0)$/.test(v)) ||
+        /^(?:ended|inactive|draft|expired|cancelled|canceled|removed|closed)\b/.test(listing) ||
+        text.some(inactive)) return 0;
+      if(flags.some(v=>/^(?:true|yes|y|1|listed|active|live)$/.test(v)) ||
+        /^(?:active|live|published)\b/.test(listing) || text.some(active)) return 1;
+      const asks=[row.ask,row.ask_usd,row.ask_price,row.ask_price_usd,row.asking,row.asking_usd,
+        row.asking_price,row.asking_price_usd,row.list_price,row.list_price_usd,row.listed_price,
+        row.listed_price_usd,row.listing_price,row.listing_price_usd,row.listing?.asking_price,row.listing?.price];
+      if(asks.some(positive)) return 1;
+    }
+    return 0;
+  }
+
+  function renderAllocation(D){
+    const groups=ALLOCATION.map(g=>({...g,count:0,priced:0,value:0}));
+    for(const row of D.inv){
+      const g=groups[row._group];
+      g.count++;
+      if(isNum(row._value)){g.priced++;g.value+=row._value;}
+    }
+    const total=groups.reduce((sum,g)=>sum+g.value,0);
+    const known=g=>g.priced>0 || g.count===0;
+    const pct=g=>total>0 && known(g)?Math.round(100*g.value/total)+"%":"—";
+    const headcount=n=>n+" "+(n===1?"card":"cards");
+    const shareDetails=groups.map(g=>g.name+" · "+headcount(g.count)).join(", ");
+    $("breakdown").innerHTML=`<button class="textbtn" aria-controls="donut-legend allocation-detail" aria-expanded="false">Breakdown ${icon("right")}</button>`;
+    const detail=$("allocation-detail");
+    detail.innerHTML=`<span>${headcount(D.inv.length)} held</span><a class="textbtn" href="#inv-h">View inventory ${icon("right")}</a>`;
+    const toggle=$("breakdown").firstElementChild;
+    toggle.onclick=()=>{
+      detail.hidden=!detail.hidden;
+      toggle.setAttribute("aria-expanded",String(!detail.hidden));
+      toggle.innerHTML=detail.hidden?`Breakdown ${icon("right")}`:`Show less ${icon("chevron")}`;
+      $("donut-legend").querySelectorAll(".group-count").forEach(el=>el.hidden=detail.hidden);
+    };
+
+    let offset=0;
+    const arcs=groups.map(g=>{
+      const share=total>0?100*Math.max(0,g.value)/total:0;
+      const length=share===100?100:Math.max(0,share-Math.min(1.1,share/10));
+      const arc=`<circle cx="60" cy="60" r="49" pathLength="100" stroke="${g.color}" stroke-width="14" fill="none" stroke-dasharray="${length} ${100-length}" stroke-dashoffset="${-offset}"/>`;
+      offset+=share;
+      return arc;
+    }).join("");
+    $("donut").innerHTML=`<svg role="img" aria-label="Held value by status. ${esc(shareDetails)}" viewBox="0 0 120 120"><circle cx="60" cy="60" r="49" stroke="#2d304f" stroke-width="14" fill="none"/>${arcs}</svg><label><b></b><small></small></label>`;
+    $("donut-legend").innerHTML=groups.map((g,i)=>`<button data-alloc="${i}" style="--clr:${g.color}" aria-pressed="false">
+      <i></i><span>${g.name}<small class="group-count" hidden>${headcount(g.count)}</small></span><small class="wide">${pct(g)}</small>
+      <b data-private>${known(g)?money(g.value):"—"}${g.priced<g.count?"*":""}</b></button>`).join("");
+    $("donut-sub").textContent=groups.some(g=>g.priced<g.count)?"* Some cards lack a valuation. Only known amounts are shown.":"";
+    let focus=-1;
+    const list=$("donut-legend").querySelectorAll("button");
+    const draw=()=>{
+      list.forEach((b,i)=>{b.classList.toggle("dim",focus>=0&&focus!==i);b.setAttribute("aria-pressed",String(focus===i))});
+      $("donut").querySelectorAll("circle").forEach((arc,i)=>{arc.style.opacity=i===0 || focus<0 || focus===i-1?1:.2});
+      const amount=$("donut").querySelector("b");
+      amount.classList.toggle("share",focus>=0);
+      amount.textContent=focus<0 ? D.inv.length : pct(groups[focus]);
+      $("donut").querySelector("small").textContent=focus<0 ? D.inv.length===1?"card":"cards" : groups[focus].name;
+    };
+    list.forEach((b,i)=>b.onclick=()=>{focus=focus===i?-1:i;draw()});
+    draw();
+  }
+  function renderCash(lines,start,end,interval){
+    if(!start || !end){$("cash-chart").innerHTML='<p class="sub">No dated transactions yet.</p>';return;}
+    const {incoming:a,outgoing:b,net}=totals(lines);
+    const bar=(key,label,v,color,arrow)=>`<div class="bar" style="--clr:${color};--part:${100*(v||0)/Math.max(a||0,b||0,.01)}%">
+      <span class="row">${icon(arrow)}${label}</span><span class="rail"><span></span></span>
+      <b data-private id="cash-${key}">${money(v)}</b></div>`;
+    const blocks=[];
+    const day=interval==="week",step=day?1:7;
+    for(let d=+toDate(start);d<=+toDate(end);d+=step*dayMs){
+      const left=dayKey(new Date(d)),right=dayKey(new Date(Math.min(+toDate(end),d+(step-1)*dayMs)));
+      const rows=lines.filter(t=>t.date>=left && t.date<=right);
+      blocks.push({left,right,...totals(rows)});
+    }
+    const peak=Math.max(.01,...blocks.flatMap(x=>[x.incoming||0,x.outgoing||0]));
+    const plot=blocks.map(({left,right,incoming,outgoing,net})=>{
+      const days=left===right?shortDate(left):String(+left.slice(8))+"–"+String(+right.slice(8));
+      const detail=shortDate(left)+(left===right?"":" – "+shortDate(right))+"\nCash in "+money(incoming)+"\nCash out "+money(outgoing)+"\nNet cash flow "+signed(net);
+      return `<button class="week" aria-label="Cash flow ${days}" data-tip="${esc(detail)}"><span style="background:var(--aqua);height:${(incoming||0)/peak*100}%"></span><span style="background:var(--purple);height:${(outgoing||0)/peak*100}%"></span><small>${days}</small></button>`;
+    }).join("");
+    $("cash-chart").innerHTML=`<div class="net">Net cash flow <b id="cash-net" data-private class="${cls(net)}">${signed(net)}</b>
+      <span class="period-dates">${shortDate(start)} – ${shortDate(end)}</span></div>
+      <div class="bars">${bar("in","Cash in",a,"var(--aqua)","down")}${bar("out","Cash out",b,"var(--purple)","up")}</div>
+      <div class="desktopplot" style="grid-template-columns:repeat(${blocks.length},minmax(0,1fr))">${plot}</div>`;
+  }
+  function renderActivity(lines){
+    $("recent").innerHTML=lines.slice(0,4).map(t=>{
+      const incoming=t.direction==="IN";
+      const title=maskText(t.card_ref || t.category || t.venue || t.direction);
+      const detail=[shortDate(t.date),maskText(t.category!==title?t.category:t.venue)].filter(Boolean).join(" · ");
+      return `<div class="entry"><span class="spot ${incoming?"":"out"}">${icon(incoming?"down":"up")}</span>
+        <span class="name"><b>${esc(title)}</b><small>${esc(detail)}</small></span>
+        <b data-private class="${incoming?"positive":""}">${signed(t.amount_usd)}</b></div>`;
+    }).join("") || '<p class="sub">No counted transactions for this period.</p>';
+  }
+  function renderAllTime(D){
+    const s=D.s;
+    const keys=monthRange([...D.mIn.keys(),...D.mOut.keys()]);
+    const a=keys.map(k=>D.mIn.get(k)||0),b=keys.map(k=>D.mOut.get(k)||0);
+    const cumulative=values=>{let n=0;return values.map(v=>(n+=v))};
+    const values=[
+      ["total-in","Cash in",s.cash_in,money,a,"#61e6cc"],
+      ["total-out","Cash out",s.cash_out,money,b,"#bcabff"],
+      ["total-net","Net cash flow",s.net,signed,cumulative(a.map((v,i)=>v-b[i]))],
+      ["realized","Realized P&L",s.realized,signed,cumulative(monthRange([...D.mRealized.keys()]).map(k=>D.mRealized.get(k)||0))]
+    ];
+    $("all-time").innerHTML=values.map(([id,label,v,fmt,series,color])=>`<div><small>${esc(label)}</small>
+      <b id="${id}" data-private class="${color?"":cls(v)}">${fmt(v)}</b>
+      ${series.length>1?`<div class="spark">${sparkline(series,color||(v<0?"#ff9aa9":"#61e6cc"),label+" by recorded month")}</div>`:""}</div>`).join("");
+  }
+
+  function renderHighlights(D) {
+    const items = [
+      ...D.inv.filter((r) => r._pl != null).map((r) => ({ name: r._name, pl: r._pl, pct: r._pct, kind: "held", extra: r._loc })),
+      ...D.sold.filter((r) => r._net != null).map((r) => ({ name: r._name, pl: r._net, pct: r._pct, kind: "sold", extra: r._date ? "sold " + r._date : "" })),
+    ];
+    const li = (x, i) => `<li data-tip="${esc(`${x.name}\n${x.kind === "held" ? "Held · unrealized" : "Sold · realized"} ${signed(x.pl)}${x.pct != null ? " (" + pctTxt(x.pct) + ")" : ""}`)}">
+      <span class="rank">${i + 1}</span>
+      <div><div class="nm">${esc(x.name)}</div><div class="meta"><span class="kind ${x.kind}">${x.kind}</span>${x.extra ? `<span>${esc(x.extra)}</span>` : ""}</div></div>
+      <div class="amt ${cls(x.pl)}">${signed(x.pl)}${x.pct != null ? `<small>${pctTxt(x.pct)}</small>` : ""}</div></li>`;
+    const win = items.filter((x) => x.pl > 0).sort((a, b) => b.pl - a.pl).slice(0, 3);
+    const lose = items.filter((x) => x.pl < 0).sort((a, b) => a.pl - b.pl).slice(0, 3);
+    $("winners").innerHTML = win.length ? win.map(li).join("") : `<li><span></span><div class="nm">No gains yet</div><span></span></li>`;
+    $("losers").innerHTML = lose.length ? lose.map(li).join("") : `<li><span></span><div class="nm">No losses</div><span></span></li>`;
+  }
+
+  function renderBars(D) {
+    const rows = D.inv.filter((r) => r._cost != null || r._value != null).sort((a, b) => (b._pl ?? -Infinity) - (a._pl ?? -Infinity));
+    const max = Math.max(1, ...rows.map((r) => Math.max(r._cost || 0, r._value || 0)));
+    $("hbars").innerHTML = rows.map((r) => `
+      <div class="hbar" tabindex="0" data-tip="${esc(`${r._name}\nCost ${money(r._cost)} · Value ${money(r._value)}${r._est ? " (est.)" : ""}\nP/L ${signed(r._pl)}${r._pct != null ? " (" + pctTxt(r._pct) + ")" : ""}${r._loc ? "\n" + r._loc : ""}`)}">
+        <div class="hbar-head"><span class="nm">${esc(r._name)}</span><span class="pl ${cls(r._pl)}">${signed(r._pl)}</span></div>
+        <div class="track cost"><i data-w="${((r._cost || 0) / max) * 100}"></i></div>
+        <div class="track val ${tone(r._pl)}"><i data-w="${((r._value || 0) / max) * 100}"></i></div>
+      </div>`).join("") || `<p class="sub">No held cards.</p>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $("hbars").querySelectorAll(".track > i").forEach((i) => { i.style.width = i.dataset.w + "%"; });
+    }));
+  }
+
+  function renderMonths(D) {
+    const keys = monthRange([...D.mRealized.keys()]);
+    const total = D.s.realized;
+    $("mon-total").innerHTML = `Total <b class="${cls(total)}">${esc(signed(total))}</b>`;
+    $("mon-sub").textContent = D.undatedCount
+      ? `${D.undatedCount} sold card(s) without a sale date (${signed(D.undatedRealized)}) are not in the chart.`
+      : "From each sold card's sale date.";
+    if (!keys.length) { $("months").innerHTML = `<p class="sub">No dated sales yet.</p>`; return; }
+    const vals = keys.map((k) => D.mRealized.get(k) || 0);
+    const W = Math.max(360, keys.length * 56), H = 200, padL = 46, padB = 26, padT = 14;
+    const maxV = Math.max(0, ...vals), minV = Math.min(0, ...vals), span = (maxV - minV) || 1;
+    const y = (v) => padT + (maxV - v) / span * (H - padT - padB);
+    const bw = Math.min(34, ((W - padL) / keys.length) * 0.6);
+    const ticks = [maxV, (maxV + minV) / 2, minV].filter((v, i, a) => a.indexOf(v) === i);
+    let svg = ticks.map((t) => `<line x1="${padL}" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="#393d5f" stroke-dasharray="${t === 0 ? "0" : "3 4"}"/><text class="axis" x="${padL - 6}" y="${y(t) + 4}" text-anchor="end">${esc(usdK.format(t))}</text>`).join("");
+    svg += `<line x1="${padL}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#bcabff" stroke-width="1.2"/>`;
+    keys.forEach((k, i) => {
+      const v = vals[i], cx = padL + ((W - padL) / keys.length) * (i + 0.5);
+      const y0 = y(Math.max(v, 0)), h = Math.max(1.5, Math.abs(y(v) - y(0)));
+      const n = D.sold.filter((r) => monthKey(r._date) === k && r._net != null).length;
+      svg += `<rect class="month-bar" tabindex="0" data-tip="${esc(`${monthLabel(k)}\n${signed(v)} realized · ${n} sale${n === 1 ? "" : "s"}`)}" x="${cx - bw / 2}" y="${y0}" width="${bw}" height="${h}" rx="5" fill="${v >= 0 ? "url(#mg)" : "url(#ml)"}"><animate attributeName="height" from="0" to="${h}" dur="${reduceMotion ? "0.01s" : ".8s"}" fill="freeze"/></rect>`;
+      if (keys.length <= 14 || i % 2 === 0) svg += `<text class="axis" x="${cx}" y="${H - 8}" text-anchor="middle">${esc(monthLabel(k))}</text>`;
+    });
+    $("months").innerHTML = `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.min(W, 640)}px" role="img" aria-label="Realized profit by month">
+      <defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AD6C3"/><stop offset="1" stop-color="#61e6cc"/></linearGradient>
+      <linearGradient id="ml" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9aa9"/><stop offset="1" stop-color="#cc586e"/></linearGradient></defs>${svg}</svg></div>`;
+  }
+
+  let invTable = null;
+  function renderTables(D) {
+    // Held inventory
+    const est = D.inv.filter((r) => r._est).length;
+    $("inv-sub").textContent = `${D.inv.length} cards held` + (est ? ` · ${est} with estimated value (est.)` : "") + " · tap a row for the full note";
+    const counts = new Map(); for (const r of D.inv) { const k = r._loc || NO_LOC; counts.set(k, (counts.get(k) || 0) + 1); }
+    let current = "ALL";
+    $("loc-chips").innerHTML = `<button type="button" class="chip-btn" data-loc="ALL" aria-pressed="true">All <span class="n">${D.inv.length}</span></button>` +
+      D.locs.map(([k]) => `<button type="button" class="chip-btn" data-loc="${esc(k)}" aria-pressed="false"><span class="dot" style="background:${locColor.get(k)}"></span>${esc(k)} <span class="n">${counts.get(k) || 0}</span></button>`).join("");
+    invTable = makeTable($("inv"), {
+      rows: D.inv, searchLabel: "Search held cards", countNoun: "cards",
+      defaultSort: { key: "pl", dir: -1 },
+      cols: [
+        { key: "card", label: "Card", cls: "c-card", get: (r) => r._name + " " + r._note,
+          render: (r) => `<div class="cardname">${esc(r._name)}${r._est ? `<span class="est" tabindex="0" data-tip="${esc("Estimated value\n" + r._note)}">est.</span>` : ""}</div>${r._note ? `<div class="note">${esc(r._note)}</div>` : ""}` },
+        { key: "cost", label: "Cost", num: true, cls: "c-cost", mlabel: "Cost", get: (r) => r._cost, render: (r) => money(r._cost) },
+        { key: "value", label: "Value", num: true, cls: "c-val", mlabel: "Value", get: (r) => r._value, render: (r) => money(r._value) + (r._est ? "*" : "") },
+        { key: "pl", label: "P/L", num: true, cls: "c-pl", mlabel: "P/L", get: (r) => r._pl,
+          render: (r) => r._pl == null ? "—" : `<span class="pill ${tone(r._pl)}">${signed(r._pl)}${r._pct != null ? `<small>${pctTxt(r._pct)}</small>` : ""}</span>` },
+        { key: "loc", label: "Location", cls: "c-loc", mlabel: "Location", get: (r) => r._loc || null, render: (r) => locChip(r._loc) },
+        { key: "bought_on", label: "Bought", cls: "nowrap c-bought", mlabel: "Bought" },
+      ],
+    });
+    $("loc-chips").onclick = (ev) => {
+      const b = ev.target.closest(".chip-btn"); if (!b) return;
+      current = b.dataset.loc;
+      $("loc-chips").querySelectorAll(".chip-btn").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      invTable.setFilter(current === "ALL" ? () => true : (r) => (r._loc || NO_LOC) === current);
+    };
+
+    // Sold cards
+    const net = D.s.realized;
+    $("sold-sub").textContent = `${D.sold.length} sold · realized P&L ${signed(net)}` +
+      (D.sold.some(r=>r._net==null) ? " · A dash indicates no individual net, including pooled sales." : "");
+    makeTable($("sold"), {
+      rows: D.sold, searchLabel: "Search sold cards", countNoun: "cards",
+      defaultSort: { key: "net", dir: -1 },
+      cols: [
+        { key: "card", label: "Card", get: (r) => r._name, render: (r) => `<div class="cardname">${esc(r._name)}</div>` },
+        { key: "date", label: "Sold", cls: "nowrap", get: (r) => r._date },
+        { key: "venue_bought", label: "Bought at", cls: "nowrap" },
+        { key: "all_in_cost", label: "Cost", num: true, render: (r) => money(r.all_in_cost) },
+        { key: "sale_price", label: "Sale", num: true, render: (r) => money(r.sale_price) },
+        { key: "fees", label: "Fees", num: true, render: (r) => money(r.fees) },
+        { key: "proceeds", label: "Proceeds", num: true, render: (r) => money(r.proceeds) },
+        { key: "net", label: "Net", num: true, get: (r) => r._net,
+          render: (r) => r._net == null ? "—" : `<span class="pill ${tone(r._net)}">${signed(r._net)}${r._pct != null ? `<small>${pctTxt(r._pct)}</small>` : ""}</span>` },
+        { key: "evidence_note", label: "Note", cls: "notes", get: (r) => maskText(r.evidence_note), render: (r) => `<div>${esc(maskText(r.evidence_note))}</div>` },
+      ],
+    });
+
+    // Transactions (counted == "Y" only)
+    const undated = D.txns.filter(t=>!t.date).length;
+    $("txn-sub").textContent = `${D.txns.length} counted transactions${undated ? " · "+undated+" undated and excluded from period totals" : ""}`;
+    makeTable($("txn"), {
+      rows: D.txns, searchLabel: "Search transactions", countNoun: "rows",
+      defaultSort: { key: "date", dir: -1 },
+      cols: [
+        { key: "date", label: "Date", cls: "nowrap" },
+        { key: "direction", label: "Dir", render: (r) => r.direction === "IN" ? `<span class="dir in">IN</span>` : r.direction === "OUT" ? `<span class="dir out">OUT</span>` : esc(r.direction) },
+        { key: "amount_usd", label: "Amount", num: true, render: (r) => `<span class="${cls(r.amount_usd)}">${signed(r.amount_usd)}</span>` },
+        { key: "venue", label: "Venue", cls: "nowrap" },
+        { key: "category", label: "Category", cls: "nowrap" },
+        { key: "card_ref", label: "Card", get: (r) => maskText(r.card_ref), render: (r) => `<div class="cardname">${esc(maskText(r.card_ref))}</div>` },
+        { key: "status", label: "Status", cls: "nowrap" },
+        { key: "notes", label: "Notes", cls: "notes", get: (r) => maskText(r.notes), render: (r) => `<div>${esc(maskText(r.notes))}</div>` },
+      ],
+    });
+  }
+
+  // ---------- UI state ----------
+  let busy = false;
+  function setBusy(on, text) {
+    busy = on;
+    $("unlock-btn").disabled = on; $("pw").disabled = on;
+    $("busy").hidden = !on; if (text) $("busy-text").textContent = text;
+  }
+  function showError(msg) { const e = $("err"); e.hidden = true; e.textContent = msg; if (msg) { void e.offsetWidth; e.hidden = false; } }
+  function showUnlocked(data, animate) {
+    render(data);
+    const go = () => {
+      $("lock-view").hidden = true; $("lock-view").classList.remove("leaving");
+      $("app").hidden = false; $("lock-btn").hidden = false; $("mask-btn").hidden = false; touch();
+      requestAnimationFrame(() => requestAnimationFrame(() => $("app").classList.add("shown")));
+    };
+    if (animate && !reduceMotion) { $("lock-view").classList.add("leaving"); setTimeout(go, 330); } else go();
+  }
+  function lock(auto) {
+    clearTimeout(idleTimer); idleTimer = null; maskedBeforeHide = null; setMasked(false); $("mask-btn").hidden = true;
+    ss.clear(); try { sessionStorage.removeItem(ACT_KEY); } catch { /* ignore */ } hideTip();
+    $("app").classList.remove("shown"); $("app").hidden = true; $("lock-btn").hidden = true; $("lock-view").hidden = false;
+    $("loc-chips").onclick=null;
+    tip.textContent="";
+    invTable=null;
+    locColor.clear();
+    for(const id of ["money-heading","generated","all-time","tiles","inv","sold","txn","inv-sub","sold-sub","txn-sub","winners","losers","hbars","months","loc-chips","mon-sub","mon-total","trend","trend-legend","trend-sub","trend-days"]) $(id).textContent="";
+    $("trend-sec").hidden = true;
+    $("generated").textContent = "Private. Unlock with the password to view.";
+    $("pw").value = ""; showError(""); if (auto !== true) $("pw").focus();
+  }
+
+  async function unlock(password) {
+    if (!window.crypto || !crypto.subtle) { showError("This page needs a secure (https) connection to decrypt."); return; }
+    setBusy(true, "Deriving key… (this takes a second)"); showError("");
+    try {
+      const enc = await fetchEnc();
+      const key = await deriveKey(enc, password);
+      setBusy(true, "Decrypting…");
+      let data;
+      try { data = await decryptWith(enc, key); }
+      catch { showError("Wrong password. Try again."); setBusy(false); $("pw").select(); return; }
+      await ss.save(enc, key);
+      $("pw").value = "";
+      setBusy(false);
+      showUnlocked(data, true);
+    } catch (err) {
+      showError(err && err.message ? err.message : "Could not unlock.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resume() {
+    const sess = ss.get();
+    if (!sess || !window.crypto || !crypto.subtle) return;
+    if (idleExpired()) { ss.clear(); try { sessionStorage.removeItem(ACT_KEY); } catch { /* ignore */ } showError(IDLE_MSG); return; }
+    setBusy(true, "Unlocking…");
+    try {
+      const enc = await fetchEnc();
+      if (enc.salt_b64 !== sess.salt_b64 || enc.iter !== sess.iter) { ss.clear(); showError("The data was updated. Enter the password again."); return; }
+      showUnlocked(await decryptWith(enc, await ss.load(sess)), false);
+    } catch {
+      ss.clear();
+    } finally { setBusy(false); }
+  }
+
+  $("unlock-form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (busy) return;
+    const pw = $("pw").value;
+    if (pw) unlock(pw);
+  });
+
+  // ---------- auto-lock: 24 hours without activity (time spent hidden counts) ----------
+  // The key survives reloads and Money <-> Tracker; only real idle time deletes it. The last
+  // activity time is shared by both pages in this tab (a timestamp only, nothing secret).
+  const IDLE_MS = 24 * 60 * 60 * 1000, ACT_KEY = "mint11-money-active-at";
+  const IDLE_MSG = "Locked after 24 hours without activity.";
+  let idleTimer = null, maskedBeforeHide = null, lastTouch = 0;
+  const isOpen = () => !$("app").hidden;
+  const lastActive = () => { try { return Number(sessionStorage.getItem(ACT_KEY)) || 0; } catch { return 0; } };
+  const idleExpired = () => { const t = lastActive(); return t > 0 && Date.now() - t >= IDLE_MS; };
+  function touch() { lastTouch = Date.now(); try { sessionStorage.setItem(ACT_KEY, String(lastTouch)); } catch { /* ignore */ } armIdle(); }
+  function armIdle() {
+    clearTimeout(idleTimer);
+    idleTimer = isOpen() ? setTimeout(checkIdle, Math.max(1000, IDLE_MS - (Date.now() - lastActive()))) : null;
+  }
+  function idleLock() { lock(true); showError(IDLE_MSG); }
+  function checkIdle() { if (idleExpired()) { if (isOpen() || ss.get()) idleLock(); } else armIdle(); }
+  for (const t of ["pointerdown", "keydown", "touchstart", "scroll"]) {
+    addEventListener(t, () => { if (isOpen() && Date.now() - lastTouch > 1000) touch(); }, { passive: true, capture: true });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      // Hide the figures while the tab is in the background (app switcher previews).
+      if (isOpen() && maskedBeforeHide === null) { maskedBeforeHide = document.body.classList.contains("masked"); setMasked(true); }
+    } else if (idleExpired()) {
+      maskedBeforeHide = null;
+      if (isOpen() || ss.get()) idleLock();
+    } else if (maskedBeforeHide !== null) {
+      setMasked(maskedBeforeHide); maskedBeforeHide = null; armIdle();
+    }
+  });
+  addEventListener("pageshow", (ev) => { if (ev.persisted) checkIdle(); });
+
+  // ---------- hide amounts (tap to blur / reveal; in memory only) ----------
+  function setMasked(on) {
+    document.body.classList.toggle("masked", on);
+    const b = $("mask-btn"); b.setAttribute("aria-pressed", String(on));
+    b.querySelector(".lbl-t").textContent = on ? "Show amounts" : "Hide amounts";
+  }
+  $("mask-btn").addEventListener("click", () => setMasked(!document.body.classList.contains("masked")));
+  $("lock-btn").addEventListener("click", () => lock());
+  resume();
+})();
+</script>
+<script>
+(() => {
+  const menu = document.querySelector('.ch-more');
+  const summary = menu.querySelector('summary');
+  const close = e => { if (menu.open && !menu.contains(e.target)) menu.open = false; };
+  document.addEventListener('click', close);
+  document.addEventListener('focusin', close);
+  menu.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.open) {
+      e.preventDefault();
+      menu.open = false;
+      summary.focus();
+    }
+  });
+  window.addEventListener('pagehide', () => { menu.open = false; });
+})();
+</script>
+</body>
+</html>
